@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SERD v5 · ML Scam Detection Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <div class="tb-brand">
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <span class="tb-title">SERD<em>.ai</em> <span class="tb-sub">ML SCAM DETECTION v5</span></span>
+  </div>
+  <div class="tb-live"><span class="pulse"></span>LIVE ML MONITOR</div>
+  <div class="tb-right">
+    <span class="tb-clock" id="clk">—</span>
+    <span class="api-badge" id="apiBadge">● CONNECTING…</span>
+  </div>
+</header>
+
+<!-- ══ LAYOUT ══ -->
+<div class="page">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sb-label">// SCAN MESSAGE</div>
+
+    <!-- Mode Toggle -->
+    <div class="mode-row">
+      <button class="mode-btn active" id="mSingle" onclick="setMode('single')">Single</button>
+      <button class="mode-btn"        id="mBatch"  onclick="setMode('batch')">Batch</button>
+      <button class="mode-btn"        id="mUrl"    onclick="setMode('url')">URL Check</button>
+    </div>
+
+    <div id="inputArea">
+      <div class="inp-label" id="inpLabel">PASTE MESSAGE</div>
+      <textarea id="msgInput" class="inp-textarea"
+        placeholder="URGENT: Your SBI account is SUSPENDED. Verify OTP at http://sbi-kyc.xyz immediately…"
+      ></textarea>
+    </div>
+
+    <button class="btn-scan" id="scanBtn" onclick="doScan()">
+      <span class="spin" id="spin"></span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Analyze with ML
+    </button>
+
+    <!-- Demo Messages -->
+    <div class="demo-row">
+      <div class="sb-label" style="margin-bottom:4px">// DEMO</div>
+      <button class="demo-btn" onclick="loadDemo('scam')">🔴 Scam SMS</button>
+      <button class="demo-btn" onclick="loadDemo('phish')">🎣 Phishing URL</button>
+      <button class="demo-btn" onclick="loadDemo('job')">💼 Fake Job</button>
+      <button class="demo-btn" onclick="loadDemo('legit')">🟢 Legit Message</button>
+    </div>
+
+    <!-- Result Box -->
+    <div class="result-box idle" id="resultBox">
+      <span class="result-idle">Awaiting analysis…</span>
+    </div>
+
+    <!-- Model Info -->
+    <div class="sb-model">
+      <div class="sb-label">// MODEL INFO</div>
+      <div class="model-row"><span>Engine</span><span style="color:var(--c)">SERD-v5</span></div>
+      <div class="model-row"><span>Type</span><span style="color:var(--b)" id="mType">—</span></div>
+      <div class="model-row"><span>Status</span><span id="mStatus" style="color:var(--r)">● Offline</span></div>
+      <div class="model-row"><span>URL Engine</span><span style="color:var(--g)">15 checks</span></div>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <!-- KPI Strip -->
+    <div class="kpi-strip" id="kpiStrip">
+      <div class="kcard" style="--ka:linear-gradient(90deg,var(--r),#ff7849)">
+        <div class="kc-icon" style="background:var(--r10);color:var(--r)">📊</div>
+        <div class="kc-val" id="kv1" style="color:var(--r)">0</div>
+        <div class="kc-lbl">Total Analyzed</div>
+        <div class="kc-sub">Session total</div>
+      </div>
+      <div class="kcard" style="--ka:linear-gradient(90deg,var(--r),var(--r))">
+        <div class="kc-icon" style="background:var(--r10);color:var(--r)">🛡</div>
+        <div class="kc-val" id="kv2" style="color:var(--r)">0</div>
+        <div class="kc-lbl">Scams Detected</div>
+        <div class="kc-sub" id="kScamRate">—</div>
+      </div>
+      <div class="kcard" style="--ka:linear-gradient(90deg,var(--g),var(--c))">
+        <div class="kc-icon" style="background:var(--g10);color:var(--g)">✓</div>
+        <div class="kc-val" id="kv3" style="color:var(--g)">0</div>
+        <div class="kc-lbl">Safe Messages</div>
+        <div class="kc-sub">Legitimate</div>
+      </div>
+      <div class="kcard" style="--ka:linear-gradient(90deg,var(--y),#ff7849)">
+        <div class="kc-icon" style="background:var(--y10);color:var(--y)">🔗</div>
+        <div class="kc-val" id="kv4" style="color:var(--y)">0</div>
+        <div class="kc-lbl">URLs Flagged</div>
+        <div class="kc-sub">Phishing URLs</div>
+      </div>
+      <div class="kcard" style="--ka:linear-gradient(90deg,var(--b),var(--p))">
+        <div class="kc-icon" style="background:var(--b10);color:var(--b)">⚠</div>
+        <div class="kc-val" id="kv5" style="color:var(--b)">0</div>
+        <div class="kc-lbl">High Risk</div>
+        <div class="kc-sub">Risk ≥ 80%</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="chart-row">
+      <div class="panel">
+        <div class="ph"><span class="ph-t">Risk Distribution</span><span class="ph-tag">LIVE</span></div>
+        <div class="pb"><div style="height:180px"><canvas id="cRisk"></canvas></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="ph-t">Attack Types</span><span class="ph-tag">SESSION</span></div>
+        <div class="pb"><div style="height:180px"><canvas id="cAtk"></canvas></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="ph-t">Hourly Threat Volume</span><span class="ph-tag">TODAY</span></div>
+        <div class="pb"><div style="height:180px"><canvas id="cHour"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- Probability Explainer + Recent Alerts -->
+    <div class="bottom-row">
+
+      <!-- Probability Breakdown (shown after each scan) -->
+      <div class="panel prob-panel" id="probPanel">
+        <div class="ph"><span class="ph-t">ML Probability Breakdown</span><span class="ph-tag">model.predict_proba()</span></div>
+        <div class="pb" id="probBody">
+          <div class="prob-idle">Run a scan to see detailed probability analysis</div>
+        </div>
+      </div>
+
+      <!-- Recent Alerts Table -->
+      <div class="panel">
+        <div class="ph">
+          <span class="ph-t">Recent Alerts</span>
+          <span class="ph-tag" id="recentTag">0 SCANNED</span>
+        </div>
+        <div class="pb" style="padding-bottom:0">
+          <table class="tbl">
+            <thead><tr>
+              <th>Message</th><th>Prob</th><th>Risk</th><th>Attack</th><th>URLs</th>
+            </tr></thead>
+            <tbody id="recentBody">
+              <tr><td colspan="5" style="text-align:center;color:var(--t3);font-family:var(--fm);font-size:.68rem;padding:20px">No scans yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/static/charts.js"></script>
+<script>
+/* ════════════════════════════════════════
+   CONFIG + CLOCK
+════════════════════════════════════════ */
+const API = "";   // Same origin — Flask serves this page
+
+function tick(){
+  document.getElementById('clk').textContent =
+    new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+tick(); setInterval(tick,1000);
+
+/* ════════════════════════════════════════
+   API HEALTH
+════════════════════════════════════════ */
+async function checkAPI(){
+  try{
+    const r = await fetch("/");
+    const d = await r.json();
+    const el = document.getElementById('apiBadge');
+    const ms = document.getElementById('mStatus');
+    if(d.model_ok){
+      el.textContent='● API ONLINE'; el.className='api-badge ok';
+      ms.textContent='● Online'; ms.style.color='var(--g)';
+      const mi = await (await fetch("/model-info")).json();
+      document.getElementById('mType').textContent = mi.model_type || '—';
+    } else {
+      el.textContent='● MODEL NOT TRAINED'; el.className='api-badge err';
+    }
+  } catch(e){
+    document.getElementById('apiBadge').className='api-badge err';
+    document.getElementById('apiBadge').textContent='● API OFFLINE';
+  }
+}
+checkAPI(); setInterval(checkAPI, 15000);
+
+/* ════════════════════════════════════════
+   SCAN MODE
+════════════════════════════════════════ */
+let mode = 'single';
+const DEMOS = {
+  scam:  "URGENT: Your SBI account SUSPENDED. Verify OTP at http://sbi-kyc.xyz now or account will be deleted permanently",
+  phish: "http://hdfc-bank-kyc-update.xyz/verify?user=you&otp=reset",
+  job:   "Hi, I am HR from TCS. Your resume selected for WFH job Rs.50,000/month. No experience needed. Send Aadhaar to register at bit.ly/tcs-job-apply",
+  legit: "Your HDFC account was debited Rs.2,500 on 15 Mar 2025. Available balance: Rs.45,230. Reference: TXN8842211. Contact 1800-258-3838 for disputes.",
+};
+
+function setMode(m){
+  mode = m;
+  ['single','batch','url'].forEach(n=>{
+    document.getElementById('m'+n.charAt(0).toUpperCase()+n.slice(1)).classList.toggle('active',n===m);
+  });
+  const ta = document.getElementById('msgInput');
+  const lb = document.getElementById('inpLabel');
+  if(m==='single'){ta.placeholder='Paste SMS, email or chat message…';lb.textContent='PASTE MESSAGE';}
+  else if(m==='batch'){ta.placeholder='One message per line…\nLine 1\nLine 2\n…';lb.textContent='BATCH (ONE PER LINE)';}
+  else{ta.placeholder='https://suspicious-link.xyz/verify?otp=reset';lb.textContent='PASTE URL TO CHECK';}
+  clearResult();
+}
+
+function loadDemo(type){ document.getElementById('msgInput').value = DEMOS[type]||''; clearResult(); }
+function clearResult(){
+  const b=document.getElementById('resultBox');
+  b.className='result-box idle';
+  b.innerHTML='<span class="result-idle">Awaiting analysis…</span>';
+  document.getElementById('probBody').innerHTML='<div class="prob-idle">Run a scan to see detailed probability analysis</div>';
+}
+
+/* ════════════════════════════════════════
+   SCAN
+════════════════════════════════════════ */
+async function doScan(){
+  const input = document.getElementById('msgInput').value.trim();
+  if(!input) return;
+  const btn=document.getElementById('scanBtn');
+  const sp =document.getElementById('spin');
+  btn.disabled=true; sp.style.display='inline-block';
+
+  try{
+    if(mode==='url'){
+      const r = await fetch('/analyze-url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:input})});
+      const d = await r.json();
+      renderURLResult(d);
+    } else if(mode==='batch'){
+      const msgs = input.split('\n').map(l=>l.trim()).filter(Boolean);
+      const r = await fetch('/batch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});
+      const d = await r.json();
+      renderBatchResult(d);
+    } else {
+      const r = await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:input})});
+      const d = await r.json();
+      renderSingleResult(d);
+    }
+  } catch(e){
+    document.getElementById('resultBox').innerHTML=`<span style="color:var(--r);font-family:var(--fm);font-size:.75rem">⚠ API error: ${e.message}</span>`;
+  }
+  btn.disabled=false; sp.style.display='none';
+  refreshAnalytics();
+}
+
+/* ════════════════════════════════════════
+   RENDER — SINGLE RESULT
+════════════════════════════════════════ */
+function renderSingleResult(d){
+  const prob  = d.probability || {};
+  const risk  = d.risk        || {};
+  const urlA  = d.url_analysis|| {};
+  const pct   = prob.scam_pct || d.scam_probability || 0;
+  const safePct = prob.safe_pct || (100 - pct);
+  const cls   = risk.level==='HIGH'?'danger':risk.level==='MEDIUM'?'warn':'safe';
+  const rColor= risk.color || (cls==='danger'?'#ff4466':cls==='warn'?'#ffb830':'#00d68f');
+
+  // Result box
+  const box = document.getElementById('resultBox');
+  box.className = 'result-box ' + cls;
+  box.innerHTML = `
+    <div class="rv" style="color:${rColor}">
+      ${cls==='danger'?'🔴':cls==='warn'?'🟡':'🟢'}
+      ${risk.label || (d.is_scam?'SCAM DETECTED':'SAFE')}
+    </div>
+    <div class="r2g">
+      <div class="ri"><span class="rl">Scam Probability</span>
+        <span class="rv2" style="color:${rColor}">${pct.toFixed(2)}%</span>
+        <div class="pbt"><div class="pbf" style="width:${pct}%;background:${rColor}"></div></div>
+      </div>
+      <div class="ri"><span class="rl">Safe Probability</span>
+        <span class="rv2" style="color:var(--g)">${safePct.toFixed(2)}%</span>
+        <div class="pbt"><div class="pbf" style="width:${safePct}%;background:var(--g)"></div></div>
+      </div>
+    </div>
+    <div class="r2g">
+      <div class="ri"><span class="rl">Risk Level</span><span class="rv2" style="color:${rColor}">${risk.level||'—'}</span></div>
+      <div class="ri"><span class="rl">Attack Type</span><span class="rv2" style="color:var(--b)">${d.attack_type||'—'}</span></div>
+    </div>
+    ${urlA.url_count>0?`<div class="ri"><span class="rl">URLs Found</span>
+      <span class="rv2" style="color:${urlA.is_suspicious?'var(--r)':'var(--g)'}">
+        ${urlA.url_count} ${urlA.is_suspicious?'⚠ SUSPICIOUS':'✓ CLEAN'}
+      </span></div>`:''}
+    ${d.triggered_keywords&&d.triggered_keywords.length?`
+    <div class="kw-row"><span class="rl" style="margin-bottom:5px;display:block">TRIGGERED KEYWORDS</span>
+      <div class="kw-tags">${d.triggered_keywords.map(k=>`<span class="kw-tag">${k}</span>`).join('')}</div>
+    </div>`:''}
+    <div style="font-family:var(--fm);font-size:.62rem;color:var(--t2);margin-top:6px">${risk.description||''}</div>
+  `;
+
+  // Probability breakdown panel
+  renderProbPanel(d);
+  addToRecentTable(d);
+}
+
+/* ════════════════════════════════════════
+   RENDER — PROBABILITY PANEL
+════════════════════════════════════════ */
+function renderProbPanel(d){
+  const prob   = d.probability || {};
+  const risk   = d.risk        || {};
+  const pct    = prob.scam_pct || d.scam_probability || 0;
+  const safe   = prob.safe_pct || (100-pct);
+  const raw    = prob.scam_prob || (pct/100);
+  const rColor = risk.color || '#ff4466';
+  const urlA   = d.url_analysis || {};
+
+  document.getElementById('probBody').innerHTML = `
+    <div class="prob-code">
+<pre style="font-family:var(--fm);font-size:.72rem;color:var(--c);background:rgba(0,0,0,.4);padding:10px;border-radius:6px;border-left:3px solid var(--c);overflow-x:auto">
+<span style="color:var(--t2)"># model.predict_proba() output</span>
+prob = model.predict_proba(text_vector)[0]
+
+<span style="color:var(--g)">prob[0]</span> = <span style="color:var(--g)">${safe.toFixed(4)}%</span>  <span style="color:var(--t2)"># P(Legitimate)</span>
+<span style="color:${rColor}">prob[1]</span> = <span style="color:${rColor}">${pct.toFixed(4)}%</span>  <span style="color:var(--t2)"># P(Scam)  ← used for risk</span>
+
+<span style="color:var(--y)">if</span> prob[1] <span style="color:var(--y)">>=</span> <span style="color:var(--c)">0.80</span>:  risk = <span style="color:var(--r)">"HIGH"</span>
+<span style="color:var(--y)">elif</span> prob[1] <span style="color:var(--y)">>=</span> <span style="color:var(--c)">0.50</span>: risk = <span style="color:var(--y)">"MEDIUM"</span>
+<span style="color:var(--y)">else</span>:              risk = <span style="color:var(--g)">"LOW"</span>
+
+<span style="color:var(--t2)"># Result for this message:</span>
+risk = <span style="color:${rColor}">"${risk.level||'—'}"</span>  <span style="color:var(--t2)"># ← ${risk.description||''}</span>
+</pre>
+    </div>
+
+    <div class="prob-bars">
+      <div class="pb-row">
+        <span class="pb-label" style="color:var(--r)">Scam Probability</span>
+        <div class="pb-track"><div class="pb-fill" style="width:${pct}%;background:${rColor};box-shadow:0 0 8px ${rColor}"></div></div>
+        <span class="pb-val" style="color:${rColor}">${pct.toFixed(2)}%</span>
+      </div>
+      <div class="pb-row">
+        <span class="pb-label" style="color:var(--g)">Safe Probability</span>
+        <div class="pb-track"><div class="pb-fill" style="width:${safe}%;background:var(--g);box-shadow:0 0 8px var(--g)"></div></div>
+        <span class="pb-val" style="color:var(--g)">${safe.toFixed(2)}%</span>
+      </div>
+    </div>
+
+    ${urlA.details && urlA.details.length ? `
+    <div style="margin-top:12px">
+      <div class="rl" style="margin-bottom:7px">URL PHISHING ANALYSIS</div>
+      ${urlA.details.map(u=>`
+        <div class="url-result ${u.is_suspicious?'url-bad':'url-ok'}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-family:var(--fm);font-size:.68rem;color:var(--t2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:200px">${u.url}</span>
+            <span style="font-family:var(--fm);font-size:.65rem;color:${u.is_suspicious?'var(--r)':'var(--g)'}">Score: ${u.score}/100</span>
+          </div>
+          ${u.reasons.slice(0,3).map(r=>`<div style="font-family:var(--fm);font-size:.62rem;color:var(--y)">⚠ ${r}</div>`).join('')}
+        </div>`).join('')}
+    </div>` : ''}
+  `;
+}
+
+/* ════════════════════════════════════════
+   RENDER — URL RESULT
+════════════════════════════════════════ */
+function renderURLResult(d){
+  const cls = d.risk_level==='High'?'danger':d.risk_level==='Medium'?'warn':'safe';
+  const col = d.risk_level==='High'?'var(--r)':d.risk_level==='Medium'?'var(--y)':'var(--g)';
+  document.getElementById('resultBox').className='result-box '+cls;
+  document.getElementById('resultBox').innerHTML=`
+    <div class="rv" style="color:${col}">${d.is_suspicious?'🔴 PHISHING URL DETECTED':'🟢 URL APPEARS SAFE'}</div>
+    <div class="r2g">
+      <div class="ri"><span class="rl">Threat Score</span><span class="rv2" style="color:${col}">${d.score}/100</span>
+        <div class="pbt"><div class="pbf" style="width:${d.score}%;background:${col}"></div></div>
+      </div>
+      <div class="ri"><span class="rl">Risk Level</span><span class="rv2" style="color:${col}">${d.risk_level}</span></div>
+    </div>
+    <div class="ri" style="margin-top:6px"><span class="rl">Hostname</span><span class="rv2" style="color:var(--b);font-size:.72rem">${d.hostname||'—'}</span></div>
+    ${d.reasons&&d.reasons.length?`
+    <div style="margin-top:8px">
+      <div class="rl" style="margin-bottom:5px">THREAT SIGNALS</div>
+      ${d.reasons.map(r=>`<div style="font-family:var(--fm);font-size:.65rem;color:var(--y);margin-bottom:3px">⚠ ${r}</div>`).join('')}
+    </div>`:'<div style="font-family:var(--fm);font-size:.68rem;color:var(--g);margin-top:6px">✓ No threat signals detected</div>'}
+  `;
+  document.getElementById('probBody').innerHTML=`
+    <div class="prob-bars">
+      <div class="pb-row"><span class="pb-label" style="color:${col}">Threat Score</span>
+        <div class="pb-track"><div class="pb-fill" style="width:${d.score}%;background:${col}"></div></div>
+        <span class="pb-val" style="color:${col}">${d.score}/100</span>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-family:var(--fm);font-size:.65rem;color:var(--t2)">
+      ${(d.reasons||[]).map(r=>`<div style="margin-bottom:3px">• ${r}</div>`).join('')}
+    </div>
+  `;
+}
+
+/* ════════════════════════════════════════
+   RENDER — BATCH
+════════════════════════════════════════ */
+function renderBatchResult(d){
+  if(!d.results) return;
+  const s = d.summary||{};
+  const box = document.getElementById('resultBox');
+  box.className='result-box '+(s.high>0?'danger':s.medium>0?'warn':'safe');
+  box.innerHTML=`
+    <div class="rv" style="color:var(--c)">BATCH: ${s.total} MESSAGES</div>
+    <div class="r2g">
+      <div class="ri"><span class="rl">Scams</span><span class="rv2" style="color:var(--r)">${s.scam}</span></div>
+      <div class="ri"><span class="rl">Safe</span><span class="rv2" style="color:var(--g)">${s.legit}</span></div>
+      <div class="ri"><span class="rl">High Risk</span><span class="rv2" style="color:var(--r)">${s.high}</span></div>
+      <div class="ri"><span class="rl">Medium</span><span class="rv2" style="color:var(--y)">${s.medium}</span></div>
+    </div>
+    <div style="max-height:180px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:4px;">
+      ${d.results.map((r,i)=>{
+        const pct=(r.probability?.scam_pct||r.scam_probability||0).toFixed(1);
+        const col=r.risk?.level==='HIGH'?'var(--r)':r.risk?.level==='MEDIUM'?'var(--y)':'var(--g)';
+        return `<div style="display:grid;grid-template-columns:18px 1fr 50px 55px;gap:6px;align-items:center;
+          font-family:var(--fm);font-size:.67rem;padding:5px 8px;border-radius:4px;background:rgba(255,255,255,.03);">
+          <span style="color:var(--t3)">${i+1}</span>
+          <span style="color:var(--t2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${r.message}</span>
+          <span style="color:${col};text-align:right">${pct}%</span>
+          <span style="color:${col};text-align:right">${r.risk?.level||r.risk_level||'—'}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+/* ════════════════════════════════════════
+   RECENT TABLE
+════════════════════════════════════════ */
+function addToRecentTable(d){
+  const tbody = document.getElementById('recentBody');
+  const prob  = d.probability || {};
+  const risk  = d.risk        || {};
+  const pct   = (prob.scam_pct || d.scam_probability || 0).toFixed(1);
+  const col   = risk.color || (d.is_scam?'var(--r)':'var(--g)');
+  const urlA  = d.url_analysis || {};
+
+  // Remove placeholder if present
+  const ph = tbody.querySelector('td[colspan]');
+  if(ph) ph.closest('tr').remove();
+
+  const tr = document.createElement('tr');
+  tr.innerHTML=`
+    <td class="mcell" title="${d.message}">${d.message}</td>
+    <td><span style="font-family:var(--fm);font-size:.7rem;color:${col}">${pct}%</span></td>
+    <td><span class="badge ${risk.level==='HIGH'?'br':risk.level==='MEDIUM'?'by':'bg'}">${risk.level||'—'}</span></td>
+    <td><span class="badge bb" style="font-size:.55rem">${d.attack_type||'—'}</span></td>
+    <td><span style="font-family:var(--fm);font-size:.68rem;color:${urlA.is_suspicious?'var(--r)':'var(--t2)'}">${urlA.url_count||0} ${urlA.is_suspicious?'⚠':''}</span></td>
+  `;
+  tbody.insertBefore(tr, tbody.firstChild);
+  // Keep max 20 rows
+  while(tbody.rows.length > 20) tbody.deleteRow(tbody.rows.length-1);
+
+  // Update tag
+  document.getElementById('recentTag').textContent = tbody.rows.length + ' SCANNED';
+}
+
+/* ════════════════════════════════════════
+   LIVE ANALYTICS REFRESH
+════════════════════════════════════════ */
+async function refreshAnalytics(){
+  try{
+    const d = await (await fetch('/analytics')).json();
+    animNum('kv1', d.total_analyzed);
+    animNum('kv2', d.scam_detected);
+    animNum('kv3', d.safe_messages);
+    animNum('kv4', d.url_flagged);
+    animNum('kv5', d.risk_counts?.High||0);
+    document.getElementById('kScamRate').textContent = (d.scam_rate||0).toFixed(1)+'% scam rate';
+    updateCharts(d);
+  }catch(e){}
+}
+
+function animNum(id, val){
+  const el=document.getElementById(id); if(!el)return;
+  let cur=parseInt(el.textContent)||0;
+  if(cur===val)return;
+  const step=Math.max(1,Math.round((val-cur)/20));
+  const t=setInterval(()=>{
+    cur=Math.min(cur+step,val);
+    el.textContent=cur.toLocaleString('en-IN');
+    if(cur>=val)clearInterval(t);
+  },30);
+}
+
+setInterval(refreshAnalytics, 5000);
+refreshAnalytics();
+</script>
+</body>
+</html>

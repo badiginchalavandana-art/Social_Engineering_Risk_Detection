@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SERD · API Explorer — All Endpoints</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --ink:#060911; --ink2:#0b0f1a; --ink3:#0e1322; --ink4:#141a2e;
+  --glass:rgba(14,19,34,.88);
+  --c:#00f0c8; --c10:rgba(0,240,200,.10); --c20:rgba(0,240,200,.20); --c40:rgba(0,240,200,.40);
+  --b:#4d8aff; --b10:rgba(77,138,255,.10); --b20:rgba(77,138,255,.20);
+  --p:#c084fc; --p10:rgba(192,132,252,.10); --p20:rgba(192,132,252,.20);
+  --r:#ff4466; --r10:rgba(255,68,102,.10);  --r20:rgba(255,68,102,.20);
+  --y:#ffb830; --y10:rgba(255,184,48,.10);  --y20:rgba(255,184,48,.20);
+  --g:#00d68f; --g10:rgba(0,214,143,.10);   --g20:rgba(0,214,143,.20);
+  --o:#ff7849; --o10:rgba(255,120,73,.10);
+  --t1:#e2e8f8; --t2:#5c6b8a; --t3:#2a3455;
+  --bd:rgba(255,255,255,.055); --bdc:rgba(0,240,200,.14); --bdh:rgba(0,240,200,.36);
+  --rad:10px; --rads:6px; --tr:.2s cubic-bezier(.4,0,.2,1);
+  --fh:'Syne',sans-serif; --fb:'DM Sans',sans-serif; --fm:'IBM Plex Mono',monospace;
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  background-image:
+    linear-gradient(rgba(0,240,200,.038) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,200,.038) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:var(--t1);font-family:var(--fb);font-size:14px;line-height:1.6;overflow-x:hidden;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 40% at 5% 15%,rgba(0,240,200,.045) 0%,transparent 70%),
+    radial-gradient(ellipse 45% 35% at 90% 80%,rgba(77,138,255,.05) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 30% at 50% 100%,rgba(255,68,102,.03) 0%,transparent 70%);
+}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--c20);border-radius:2px;}
+
+/* ═══════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════ */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;height:52px;
+  background:rgba(5,8,16,.97);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--bdc);
+}
+.topbar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--c),var(--b),var(--p),transparent);opacity:.75;
+}
+.tb-left{display:flex;align-items:center;gap:10px;}
+.tb-icon{
+  width:30px;height:30px;border-radius:var(--rads);
+  background:var(--c10);border:1px solid var(--c20);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c);box-shadow:0 0 10px rgba(0,240,200,.14);
+}
+.tb-icon svg{width:15px;height:15px;}
+.tb-title{font-family:var(--fh);font-size:.9rem;font-weight:800;letter-spacing:3px;}
+.tb-title em{color:var(--c);font-style:normal;}
+.tb-center{
+  font-family:var(--fm);font-size:.6rem;color:var(--c);
+  background:var(--c10);border:1px solid var(--c20);
+  padding:3px 11px;border-radius:20px;letter-spacing:2px;
+}
+.tb-right{display:flex;align-items:center;gap:10px;}
+.tb-clock{font-family:var(--fm);font-size:.67rem;color:var(--t2);}
+.tb-nav{display:flex;gap:6px;}
+.nav-btn{
+  padding:4px 12px;border-radius:var(--rads);
+  font-family:var(--fm);font-size:.62rem;letter-spacing:1.5px;
+  text-decoration:none;border:1px solid var(--bd);color:var(--t2);
+  transition:all var(--tr);
+}
+.nav-btn:hover{border-color:var(--c20);color:var(--c);}
+.nav-btn.active{border-color:var(--c40);color:var(--c);background:var(--c10);}
+.api-dot{
+  padding:3px 10px;border-radius:4px;
+  font-family:var(--fm);font-size:.58rem;letter-spacing:1.5px;border:1px solid;
+}
+.api-dot.ok{background:var(--g10);border-color:var(--g20);color:var(--g);}
+.api-dot.err{background:var(--r10);border-color:var(--r20);color:var(--r);}
+
+/* ═══════════════════════════════════════════
+   LAYOUT : 3-COLUMN
+═══════════════════════════════════════════ */
+.wrap{
+  display:grid;
+  grid-template-columns:220px 1fr 380px;
+  min-height:calc(100vh - 52px);
+  position:relative;z-index:1;
+}
+
+/* ═══════════════════════════════════════════
+   LEFT SIDEBAR — endpoint list
+═══════════════════════════════════════════ */
+.ep-nav{
+  background:rgba(8,10,18,.75);
+  border-right:1px solid var(--bdc);
+  padding:18px 12px;
+  display:flex;flex-direction:column;gap:6px;
+  overflow-y:auto;
+}
+.ep-section{
+  font-family:var(--fm);font-size:.57rem;color:var(--t3);
+  letter-spacing:3px;text-transform:uppercase;
+  padding:6px 0 4px;margin-top:4px;
+  border-bottom:1px solid var(--bd);
+}
+.ep-item{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 10px;border-radius:var(--rads);
+  cursor:pointer;border:1px solid transparent;
+  transition:all var(--tr);
+  user-select:none;
+}
+.ep-item:hover{background:rgba(0,240,200,.04);border-color:var(--bdc);}
+.ep-item.active{background:var(--c10);border-color:var(--c20);}
+.ep-method{
+  font-family:var(--fm);font-size:.58rem;font-weight:600;
+  padding:2px 6px;border-radius:3px;letter-spacing:.8px;flex-shrink:0;
+}
+.get{background:var(--g10);color:var(--g);border:1px solid var(--g20);}
+.post{background:var(--b10);color:var(--b);border:1px solid var(--b20);}
+.ep-path{font-family:var(--fm);font-size:.68rem;color:var(--t1);}
+.ep-desc{font-family:var(--fm);font-size:.58rem;color:var(--t2);margin-top:1px;}
+
+/* Status strip in sidebar */
+.status-strip{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);
+  display:flex;flex-direction:column;gap:7px;
+}
+.ss-row{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.63rem;}
+.ss-row span:first-child{color:var(--t2);}
+
+/* ═══════════════════════════════════════════
+   MIDDLE — endpoint detail + tester
+═══════════════════════════════════════════ */
+.ep-detail{
+  padding:22px 24px;
+  display:flex;flex-direction:column;gap:16px;
+  overflow-y:auto;
+}
+
+.detail-header{
+  display:flex;align-items:flex-start;gap:12px;
+  padding-bottom:14px;border-bottom:1px solid var(--bd);
+}
+.detail-method{
+  font-family:var(--fm);font-size:.7rem;font-weight:600;
+  padding:4px 10px;border-radius:var(--rads);letter-spacing:1px;flex-shrink:0;margin-top:3px;
+}
+.detail-info{display:flex;flex-direction:column;gap:4px;}
+.detail-path{font-family:var(--fm);font-size:1rem;color:var(--c);font-weight:500;}
+.detail-desc{font-size:.82rem;color:var(--t2);}
+
+.section-title{
+  font-family:var(--fm);font-size:.6rem;color:var(--p);
+  letter-spacing:2.5px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--p20),transparent);}
+
+/* Params table */
+.params-table{width:100%;border-collapse:collapse;}
+.params-table th{
+  font-family:var(--fm);font-size:.58rem;color:var(--t3);
+  letter-spacing:2px;text-transform:uppercase;text-align:left;
+  padding:6px 10px;border-bottom:1px solid var(--bd);
+}
+.params-table td{
+  padding:8px 10px;font-size:.76rem;
+  border-bottom:1px solid rgba(255,255,255,.025);
+  vertical-align:top;
+}
+.params-table tr:last-child td{border-bottom:none;}
+.param-name{font-family:var(--fm);font-size:.72rem;color:var(--c);}
+.param-type{font-family:var(--fm);font-size:.62rem;color:var(--p);}
+.param-req{font-family:var(--fm);font-size:.6rem;color:var(--r);}
+.param-opt{font-family:var(--fm);font-size:.6rem;color:var(--t3);}
+.param-desc{color:var(--t2);font-size:.76rem;}
+
+/* Request body editor */
+.req-box{
+  background:rgba(4,6,13,.9);border:1px solid var(--bd);border-radius:var(--rads);
+  padding:12px 14px;font-family:var(--fm);font-size:.78rem;color:var(--t1);
+  min-height:80px;resize:vertical;width:100%;outline:none;
+  transition:border-color var(--tr);
+}
+.req-box:focus{border-color:var(--c40);box-shadow:0 0 0 2px rgba(0,240,200,.06);}
+
+/* Demo presets */
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;}
+.preset{
+  padding:4px 11px;border-radius:20px;
+  font-family:var(--fm);font-size:.6rem;letter-spacing:.8px;
+  cursor:pointer;border:1px solid var(--bd);color:var(--t2);
+  background:transparent;transition:all var(--tr);
+}
+.preset:hover{border-color:var(--c20);color:var(--c);}
+
+/* Send button */
+.btn-send{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 22px;
+  background:var(--c10);border:1px solid var(--c20);border-radius:var(--rads);
+  color:var(--c);font-family:var(--fm);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all var(--tr);
+}
+.btn-send:hover{background:var(--c20);border-color:var(--c40);box-shadow:0 0 18px rgba(0,240,200,.15);transform:translateY(-1px);}
+.btn-send:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.spin{display:none;width:12px;height:12px;border:2px solid var(--c20);border-top-color:var(--c);border-radius:50%;animation:rot .6s linear infinite;}
+@keyframes rot{to{transform:rotate(360deg);}}
+
+/* Curl command */
+.curl-box{
+  background:rgba(0,0,0,.5);border:1px solid var(--bd);border-radius:var(--rads);
+  padding:10px 12px;font-family:var(--fm);font-size:.68rem;color:var(--t2);
+  overflow-x:auto;white-space:pre;
+}
+.curl-box em{color:var(--c);font-style:normal;}
+.curl-box strong{color:var(--y);}
+
+/* ═══════════════════════════════════════════
+   RIGHT SIDEBAR — response viewer
+═══════════════════════════════════════════ */
+.response-panel{
+  border-left:1px solid var(--bdc);
+  background:rgba(8,10,18,.6);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.resp-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-bottom:1px solid var(--bd);
+  background:rgba(5,7,14,.5);flex-shrink:0;
+}
+.resp-title{font-family:var(--fh);font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.resp-status{
+  font-family:var(--fm);font-size:.62rem;padding:3px 9px;
+  border-radius:20px;letter-spacing:1px;
+}
+.status-ok{background:var(--g10);border:1px solid var(--g20);color:var(--g);}
+.status-err{background:var(--r10);border:1px solid var(--r20);color:var(--r);}
+.status-idle{background:rgba(255,255,255,.04);border:1px solid var(--bd);color:var(--t3);}
+
+.resp-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--bd);flex-shrink:0;
+}
+.resp-tab{
+  padding:8px 16px;font-family:var(--fm);font-size:.62rem;letter-spacing:1px;
+  color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;transition:all var(--tr);
+}
+.resp-tab:hover{color:var(--c);}
+.resp-tab.active{color:var(--c);border-bottom-color:var(--c);}
+
+.resp-body{flex:1;overflow-y:auto;padding:14px 16px;}
+
+/* JSON viewer */
+.json-view{
+  font-family:var(--fm);font-size:.72rem;line-height:1.7;
+  white-space:pre-wrap;word-break:break-word;
+}
+.json-key{color:var(--c);}
+.json-str{color:var(--y);}
+.json-num{color:var(--p);}
+.json-bool-t{color:var(--g);}
+.json-bool-f{color:var(--r);}
+.json-null{color:var(--t2);}
+.json-punc{color:var(--t3);}
+
+/* Visual card view */
+.card-view{display:flex;flex-direction:column;gap:10px;}
+.cv-card{
+  background:rgba(4,6,12,.75);border:1px solid var(--bd);border-radius:var(--rads);
+  padding:12px;
+}
+.cv-card.danger{border-color:var(--r20);background:rgba(255,68,102,.05);}
+.cv-card.warn{border-color:var(--y20);background:rgba(255,184,48,.05);}
+.cv-card.safe{border-color:var(--g20);background:rgba(0,214,143,.05);}
+
+.cv-verdict{font-family:var(--fh);font-size:.92rem;font-weight:700;letter-spacing:2px;margin-bottom:8px;}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.cv-item{display:flex;flex-direction:column;gap:2px;}
+.cv-label{font-family:var(--fm);font-size:.55rem;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;}
+.cv-val{font-family:var(--fm);font-size:.76rem;font-weight:500;}
+
+/* Prob bar */
+.prob-outer{margin-top:6px;}
+.prob-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.prob-name{font-family:var(--fm);font-size:.62rem;min-width:105px;color:var(--t2);}
+.prob-track{flex:1;height:7px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;}
+.prob-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.prob-pct{font-family:var(--fm);font-size:.68rem;min-width:42px;text-align:right;font-weight:500;}
+
+/* KW tags */
+.kw-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.kw-tag{padding:2px 7px;border-radius:3px;border:1px solid var(--y20);color:var(--y);background:var(--y10);font-family:var(--fm);font-size:.6rem;}
+
+/* URL signals */
+.url-sig{
+  display:flex;align-items:flex-start;gap:6px;
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,.03);
+  font-family:var(--fm);font-size:.65rem;color:var(--y);
+}
+.url-sig:last-child{border-bottom:none;}
+
+/* Analytics cards */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.an-card{
+  background:rgba(4,6,12,.75);border:1px solid var(--bd);border-radius:var(--rads);
+  padding:10px 12px;text-align:center;
+}
+.an-val{font-family:var(--fh);font-size:1.6rem;font-weight:800;line-height:1;margin-bottom:2px;}
+.an-label{font-family:var(--fm);font-size:.58rem;color:var(--t2);letter-spacing:1px;text-transform:uppercase;}
+
+/* Idle state */
+.resp-idle{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:12px;color:var(--t3);text-align:center;padding:30px;
+}
+.resp-idle svg{opacity:.3;}
+.resp-idle p{font-family:var(--fm);font-size:.7rem;line-height:1.8;}
+
+/* History log */
+.hist-log{display:flex;flex-direction:column;gap:6px;}
+.hist-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:var(--rads);
+  background:rgba(4,6,12,.6);border:1px solid var(--bd);
+  cursor:pointer;transition:border-color var(--tr);
+}
+.hist-item:hover{border-color:var(--c20);}
+.hist-method{font-family:var(--fm);font-size:.58rem;font-weight:600;padding:2px 5px;border-radius:3px;flex-shrink:0;}
+.hist-path{font-family:var(--fm);font-size:.68rem;color:var(--t2);flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.hist-status{font-family:var(--fm);font-size:.62rem;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.ep-detail > *{animation:fadeUp .35s ease both;}
+</style>
+</head>
+<body>
+
+<!-- ═══════ TOPBAR ═══════ -->
+<header class="topbar">
+  <div class="tb-left">
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <span class="tb-title">SERD<em>.ai</em></span>
+  </div>
+  <div class="tb-center">API EXPLORER — ALL ENDPOINTS</div>
+  <div class="tb-right">
+    <div class="tb-nav">
+      <a href="/dashboard" class="nav-btn">📊 Dashboard</a>
+      <a href="/explorer"  class="nav-btn active">🔌 Explorer</a>
+    </div>
+    <span class="tb-clock" id="clk">—</span>
+    <span class="api-dot err" id="apiBadge">● CONNECTING</span>
+  </div>
+</header>
+
+<!-- ═══════ 3-COLUMN WRAP ═══════ -->
+<div class="wrap">
+
+  <!-- ══ LEFT: Endpoint List ══ -->
+  <nav class="ep-nav">
+    <div class="ep-section">GET ENDPOINTS</div>
+
+    <div class="ep-item active" onclick="selectEP('health')" id="nav-health">
+      <span class="ep-method get">GET</span>
+      <div><div class="ep-path">/</div><div class="ep-desc">Health check</div></div>
+    </div>
+
+    <div class="ep-item" onclick="selectEP('dashboard')" id="nav-dashboard">
+      <span class="ep-method get">GET</span>
+      <div><div class="ep-path">/dashboard</div><div class="ep-desc">Open live dashboard</div></div>
+    </div>
+
+    <div class="ep-item" onclick="selectEP('analytics')" id="nav-analytics">
+      <span class="ep-method get">GET</span>
+      <div><div class="ep-path">/analytics</div><div class="ep-desc">Session counters</div></div>
+    </div>
+
+    <div class="ep-item" onclick="selectEP('model-info')" id="nav-model-info">
+      <span class="ep-method get">GET</span>
+      <div><div class="ep-path">/model-info</div><div class="ep-desc">Model metadata</div></div>
+    </div>
+
+    <div class="ep-item" onclick="selectEP('stats')" id="nav-stats">
+      <span class="ep-method get">GET</span>
+      <div><div class="ep-path">/stats</div><div class="ep-desc">Training report</div></div>
+    </div>
+
+    <div class="ep-section">POST ENDPOINTS</div>
+
+    <div class="ep-item" onclick="selectEP('predict')" id="nav-predict">
+      <span class="ep-method post">POST</span>
+      <div><div class="ep-path">/predict</div><div class="ep-desc">Analyze one message</div></div>
+    </div>
+
+    <div class="ep-item" onclick="selectEP('batch')" id="nav-batch">
+      <span class="ep-method post">POST</span>
+      <div><div class="ep-path">/batch</div><div class="ep-desc">Analyze many messages</div></div>
+    </div>
+
+    <div class="ep-item" onclick="selectEP('analyze-url')" id="nav-analyze-url">
+      <span class="ep-method post">POST</span>
+      <div><div class="ep-path">/analyze-url</div><div class="ep-desc">URL phishing check</div></div>
+    </div>
+
+    <div class="status-strip">
+      <div style="font-family:var(--fm);font-size:.57rem;color:var(--t3);letter-spacing:2.5px;text-transform:uppercase;border-bottom:1px solid var(--bd);padding-bottom:4px;">// STATUS</div>
+      <div class="ss-row"><span>API</span><span id="sbApi" style="color:var(--r)">● Offline</span></div>
+      <div class="ss-row"><span>Model</span><span id="sbModel" style="color:var(--r)">Not loaded</span></div>
+      <div class="ss-row"><span>Total calls</span><span id="sbCalls" style="color:var(--c)">0</span></div>
+    </div>
+  </nav>
+
+  <!-- ══ MIDDLE: Endpoint Detail + Tester ══ -->
+  <div class="ep-detail" id="epDetail">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- ══ RIGHT: Response Viewer ══ -->
+  <div class="response-panel">
+    <div class="resp-head">
+      <span class="resp-title">Response</span>
+      <span class="resp-status status-idle" id="respStatus">WAITING</span>
+    </div>
+    <div class="resp-tabs">
+      <div class="resp-tab active" onclick="setRespTab('visual')"  id="tab-visual">Visual</div>
+      <div class="resp-tab"        onclick="setRespTab('json')"    id="tab-json">JSON</div>
+      <div class="resp-tab"        onclick="setRespTab('history')" id="tab-history">History</div>
+    </div>
+    <div class="resp-body" id="respBody">
+      <div class="resp-idle">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>Select an endpoint from the left<br/>and click <strong style="color:var(--c)">Send Request</strong><br/>to see the live response here.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CLOCK
+═══════════════════════════════════════════ */
+function tick(){
+  document.getElementById('clk').textContent =
+    new Date().toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+tick(); setInterval(tick,1000);
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let currentEP   = 'health';
+let respTab     = 'visual';
+let callCount   = 0;
+let lastResp    = null;
+let history     = [];   // [{method,path,status,data,ts}]
+
+/* ═══════════════════════════════════════════
+   ENDPOINT DEFINITIONS
+═══════════════════════════════════════════ */
+const ENDPOINTS = {
+  'health': {
+    method:'GET', path:'/', color:'var(--g)',
+    title:'Health Check',
+    desc:'Returns API status, model state, and available endpoints. Run this first to confirm the server is up.',
+    params:[],
+    body:null,
+    presets:[],
+    curl:`curl <em>http://localhost:5000/</em>`,
+  },
+  'dashboard': {
+    method:'GET', path:'/dashboard', color:'var(--c)',
+    title:'Live Dashboard',
+    desc:'Opens the full SERD analytics dashboard with KPI cards, live charts, and ML scanner. Opens in a new tab.',
+    params:[],
+    body:null,
+    presets:[],
+    curl:`curl <em>http://localhost:5000/dashboard</em>`,
+    linkOnly: true,
+  },
+  'analytics': {
+    method:'GET', path:'/analytics', color:'var(--c)',
+    title:'Session Analytics',
+    desc:'Returns live counters: total messages analyzed, scams detected, safe messages, URLs flagged, risk distribution, attack type breakdown, and hourly threat volume.',
+    params:[],
+    body:null,
+    presets:[],
+    curl:`curl <em>http://localhost:5000/analytics</em>`,
+  },
+  'model-info': {
+    method:'GET', path:'/model-info', color:'var(--b)',
+    title:'Model Information',
+    desc:'Returns model type, number of scam keywords, all attack type categories, URL engine stats, and risk thresholds used by predict_proba().',
+    params:[],
+    body:null,
+    presets:[],
+    curl:`curl <em>http://localhost:5000/model-info</em>`,
+  },
+  'stats': {
+    method:'GET', path:'/stats', color:'var(--p)',
+    title:'Training Stats Report',
+    desc:'Returns the full model training report including accuracy, F1-score, ROC-AUC for all models (Logistic Regression, Random Forest, Gradient Boosting, SVM, Ensemble), and the classification report.',
+    params:[],
+    body:null,
+    presets:[],
+    curl:`curl <em>http://localhost:5000/stats</em>`,
+  },
+  'predict': {
+    method:'POST', path:'/predict', color:'var(--b)',
+    title:'Predict Single Message',
+    desc:'Analyzes one SMS, email, or chat message using the trained ML model. Returns scam probability from model.predict_proba(), risk level, attack type, triggered keywords, and URL analysis.',
+    params:[
+      {name:'message', type:'string', req:true,  desc:'The message text to analyze (max 300 chars used)'},
+    ],
+    body:'',
+    placeholder:'{\n  "message": "Type your message here…"\n}',
+    presets:[
+      {label:'🔴 Scam SMS',    body:'{\n  "message": "URGENT: Your SBI account SUSPENDED. Verify OTP at http://sbi-kyc.xyz immediately or account deleted"\n}'},
+      {label:'🎣 Phishing',   body:'{\n  "message": "Dear customer your HDFC bank KYC expired click http://hdfc-kyc-update.xyz/verify to update now"\n}'},
+      {label:'💼 Fake Job',   body:'{\n  "message": "Hi I am HR from TCS. Your resume selected. WFH job Rs 50000 per month. Send Aadhaar to register at bit.ly/tcs-job"\n}'},
+      {label:'🏆 Lottery',    body:'{\n  "message": "CONGRATULATIONS you won Rs 5 lakh in Amazon lucky draw. Claim prize at amazon-prize-2025.tk before 24 hours"\n}'},
+      {label:'🟢 Legit',      body:'{\n  "message": "Your HDFC account was debited Rs 2500 on 15 Mar 2025. Available balance Rs 45230. Ref TXN8842211"\n}'},
+      {label:'🏦 Legit Bank', body:'{\n  "message": "Your SBI FD of Rs 50000 has been renewed for 12 months at 7.1% per annum. Maturity date 15 Mar 2026"\n}'},
+    ],
+    curl:`curl -X <strong>POST</strong> <em>http://localhost:5000/predict</em> \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "URGENT: Verify OTP now"}'`,
+  },
+  'batch': {
+    method:'POST', path:'/batch', color:'var(--b)',
+    title:'Batch Predict (Multiple Messages)',
+    desc:'Analyzes up to 100 messages at once. Returns a summary (total, scam count, safe count, risk breakdown) plus individual results for each message.',
+    params:[
+      {name:'messages', type:'array',  req:true,  desc:'Array of message strings (max 100)'},
+    ],
+    body:'',
+    placeholder:'{\n  "messages": [\n    "message 1 here",\n    "message 2 here",\n    "message 3 here"\n  ]\n}',
+    presets:[],
+    curl:`curl -X <strong>POST</strong> <em>http://localhost:5000/batch</em> \\
+  -H "Content-Type: application/json" \\
+  -d '{"messages": ["msg1", "msg2", "msg3"]}'`,
+  },
+  'analyze-url': {
+    method:'POST', path:'/analyze-url', color:'var(--r)',
+    title:'URL Phishing Detection',
+    desc:'Deep URL analysis using 15 signal checks: suspicious TLDs, raw IP, URL shorteners, subdomain depth, hex obfuscation, Punycode/homoglyphs, brand typosquatting, phishing path keywords, port anomalies, and more.',
+    params:[
+      {name:'url', type:'string', req:true, desc:'The URL to analyze for phishing signals'},
+    ],
+    body:'',
+    placeholder:'{\n  "url": "Paste a URL here to check…"\n}',
+    presets:[
+      {label:'🔴 Phishing URL',  body:'{\n  "url": "http://hdfc-bank-kyc-update.xyz/verify?otp=reset&user=you"\n}'},
+      {label:'🔴 IP URL',        body:'{\n  "url": "http://192.168.1.1/verify-account?otp=true&bank=sbi"\n}'},
+      {label:'🔴 Shortener',     body:'{\n  "url": "https://bit.ly/3xK9mP2"\n}'},
+      {label:'🔴 Typosquat',     body:'{\n  "url": "https://amaz0n-prize-claim.top/win?id=8842"\n}'},
+      {label:'🟢 Trusted SBI',   body:'{\n  "url": "https://onlinesbi.sbi/personal/login.htm"\n}'},
+      {label:'🟢 Trusted HDFC',  body:'{\n  "url": "https://hdfcbank.com/htdocs/common/hdfcbank-netbanking"\n}'},
+    ],
+    curl:`curl -X <strong>POST</strong> <em>http://localhost:5000/analyze-url</em> \\
+  -H "Content-Type: application/json" \\
+  -d '{"url": "http://sbi-kyc.xyz/verify"}'`,
+  },
+};
+
+/* ═══════════════════════════════════════════
+   SELECT ENDPOINT
+═══════════════════════════════════════════ */
+function selectEP(id){
+  currentEP = id;
+  // Update nav highlight
+  document.querySelectorAll('.ep-item').forEach(el=>el.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+id);
+  if(navEl) navEl.classList.add('active');
+  renderDetail();
+}
+
+function renderDetail(){
+  const ep = ENDPOINTS[currentEP];
+  const mClass = ep.method==='GET' ? 'get' : 'post';
+  const isGet  = ep.method === 'GET';
+
+  let paramsHTML = '';
+  if(ep.params && ep.params.length){
+    paramsHTML = `
+      <div class="section-title">// Request Body Parameters</div>
+      <table class="params-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+        <tbody>
+          ${ep.params.map(p=>`<tr>
+            <td><span class="param-name">${p.name}</span></td>
+            <td><span class="param-type">${p.type}</span></td>
+            <td><span class="${p.req?'param-req':'param-opt'}">${p.req?'Required':'Optional'}</span></td>
+            <td class="param-desc">${p.desc}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  let presetsHTML = '';
+  if(ep.presets && ep.presets.length){
+    presetsHTML = `
+      <div>
+        <div class="section-title">// Quick Send — click to instantly run example</div>
+        <div class="preset-row">
+          ${ep.presets.map((p,i)=>`<button class="preset" onclick="quickSend(${i})">${p.label}</button>`).join('')}
+        </div>
+        <div style="font-family:var(--fm);font-size:.58rem;color:var(--t3);margin-top:5px">↑ Sends instantly without touching the box below</div>
+      </div>`;
+  }
+
+  let bodyHTML = '';
+  if(!isGet && ep.body !== null){
+    bodyHTML = `
+      <div>
+        <div class="section-title">// Request Body (JSON) — type below or click a preset</div>
+        <textarea class="req-box" id="reqBody" spellcheck="false" rows="8" placeholder="${(ep.placeholder||'').replace(/"/g,'&quot;')}">${ep.body}</textarea>
+      </div>`;
+  }
+
+  let sendBtn = '';
+  if(ep.linkOnly){
+    sendBtn = `<a href="/dashboard" target="_blank" class="btn-send" style="text-decoration:none">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Open Dashboard
+    </a>`;
+  } else {
+    sendBtn = `<button class="btn-send" id="sendBtn" onclick="sendRequest()">
+      <span class="spin" id="spin"></span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Send Request
+    </button>`;
+  }
+
+  document.getElementById('epDetail').innerHTML = `
+    <div class="detail-header">
+      <span class="detail-method ${mClass}">${ep.method}</span>
+      <div class="detail-info">
+        <span class="detail-path">${ep.path}</span>
+        <span class="detail-desc">${ep.desc}</span>
+      </div>
+    </div>
+    ${paramsHTML}
+    ${presetsHTML}
+    ${bodyHTML}
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      ${sendBtn}
+      ${!ep.linkOnly?`<span style="font-family:var(--fm);font-size:.62rem;color:var(--t3)">← response appears in right panel</span>`:''}
+    </div>
+    <div>
+      <div class="section-title">// cURL Command</div>
+      <div class="curl-box">${ep.curl}</div>
+    </div>
+  `;
+}
+
+// quickSend: sends a preset DIRECTLY — never touches the textarea
+async function quickSend(i){
+  const ep  = ENDPOINTS[currentEP];
+  const p   = ep.presets[i];
+  if(!p) return;
+
+  document.getElementById('respStatus').textContent = 'LOADING…';
+  document.getElementById('respStatus').className   = 'resp-status status-idle';
+
+  try{
+    const res  = await fetch(ep.path, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: p.body
+    });
+    const data = await res.json();
+
+    callCount++;
+    document.getElementById('sbCalls').textContent = callCount;
+    lastResp = {method:'POST', path:ep.path, status:res.status, data, ts:new Date()};
+    history.unshift(lastResp);
+
+    document.getElementById('respStatus').textContent = `${res.status} OK`;
+    document.getElementById('respStatus').className   = 'resp-status status-ok';
+    renderResponse(data, ep.path);
+  } catch(e){
+    document.getElementById('respStatus').textContent = 'ERROR';
+    document.getElementById('respStatus').className   = 'resp-status status-err';
+    document.getElementById('respBody').innerHTML =
+      `<div style="font-family:var(--fm);font-size:.75rem;color:var(--r);padding:20px">${e.message}</div>`;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SEND REQUEST
+═══════════════════════════════════════════ */
+async function sendRequest(){
+  const ep  = ENDPOINTS[currentEP];
+  const btn = document.getElementById('sendBtn');
+  const sp  = document.getElementById('spin');
+  if(btn) btn.disabled = true;
+  if(sp)  sp.style.display = 'inline-block';
+
+  document.getElementById('respStatus').textContent = 'LOADING…';
+  document.getElementById('respStatus').className   = 'resp-status status-idle';
+
+  try{
+    let res, data;
+    if(ep.method==='GET'){
+      res  = await fetch(ep.path);
+      data = await res.json();
+    } else {
+      const bodyEl = document.getElementById('reqBody');
+      const body   = bodyEl ? bodyEl.value : '{}';
+      res  = await fetch(ep.path, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: body
+      });
+      data = await res.json();
+    }
+
+    callCount++;
+    document.getElementById('sbCalls').textContent = callCount;
+    lastResp = {method:ep.method, path:ep.path, status:res.status, data, ts:new Date()};
+    history.unshift(lastResp);
+    if(history.length>20) history.pop();
+
+    document.getElementById('respStatus').textContent = `${res.status} OK`;
+    document.getElementById('respStatus').className   = 'resp-status status-ok';
+
+    renderResponse(data, ep.path);
+  } catch(e){
+    document.getElementById('respStatus').textContent = 'ERROR';
+    document.getElementById('respStatus').className   = 'resp-status status-err';
+    document.getElementById('respBody').innerHTML =
+      `<div style="font-family:var(--fm);font-size:.75rem;color:var(--r);padding:20px">${e.message}</div>`;
+  }
+
+  if(btn) btn.disabled = false;
+  if(sp)  sp.style.display = 'none';
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSE TABS
+═══════════════════════════════════════════ */
+function setRespTab(t){
+  respTab = t;
+  ['visual','json','history'].forEach(n=>{
+    document.getElementById('tab-'+n).classList.toggle('active', n===t);
+  });
+  if(t==='history') renderHistory();
+  else if(lastResp) renderResponse(lastResp.data, lastResp.path);
+}
+
+/* ═══════════════════════════════════════════
+   RENDER RESPONSE
+═══════════════════════════════════════════ */
+function renderResponse(data, path){
+  if(respTab === 'json'){
+    document.getElementById('respBody').innerHTML =
+      `<div class="json-view">${colorizeJSON(JSON.stringify(data, null, 2))}</div>`;
+    return;
+  }
+  if(respTab === 'history'){
+    renderHistory(); return;
+  }
+
+  // Visual renderers per endpoint
+  if(path==='/predict')      { renderVisualPredict(data); return; }
+  if(path==='/analyze-url')  { renderVisualURL(data);     return; }
+  if(path==='/analytics')    { renderVisualAnalytics(data); return; }
+  if(path==='/batch')        { renderVisualBatch(data);   return; }
+  if(path==='/model-info')   { renderVisualModelInfo(data); return; }
+  if(path==='/stats')        { renderVisualStats(data);   return; }
+
+  // Default: JSON
+  document.getElementById('respBody').innerHTML =
+    `<div class="json-view">${colorizeJSON(JSON.stringify(data, null, 2))}</div>`;
+}
+
+/* ── Visual: /predict ─────────────────────────────────── */
+function renderVisualPredict(d){
+  const prob   = d.probability || {};
+  const risk   = d.risk        || {};
+  const urlA   = d.url_analysis|| {};
+  const pct    = prob.scam_pct || d.scam_probability || 0;
+  const safe   = prob.safe_pct || (100-pct);
+  const cls    = risk.level==='HIGH'?'danger':risk.level==='MEDIUM'?'warn':'safe';
+  const rCol   = risk.color || (d.is_scam ? 'var(--r)' : 'var(--g)');
+
+  document.getElementById('respBody').innerHTML = `
+    <div class="card-view">
+      <div class="cv-card ${cls}">
+        <div class="cv-verdict" style="color:${rCol}">
+          ${cls==='danger'?'🔴':cls==='warn'?'🟡':'🟢'}
+          ${risk.label || (d.is_scam ? 'SCAM DETECTED' : 'LEGITIMATE')}
+        </div>
+        <div class="cv-grid">
+          <div class="cv-item">
+            <span class="cv-label">Risk Level</span>
+            <span class="cv-val" style="color:${rCol}">${risk.level||'—'}</span>
+          </div>
+          <div class="cv-item">
+            <span class="cv-label">Attack Type</span>
+            <span class="cv-val" style="color:var(--b)">${d.attack_type||'—'}</span>
+          </div>
+        </div>
+        <div class="prob-outer">
+          <div class="prob-row">
+            <span class="prob-name" style="color:var(--r)">Scam Probability</span>
+            <div class="prob-track"><div class="prob-fill" style="width:${pct}%;background:var(--r);box-shadow:0 0 7px var(--r)"></div></div>
+            <span class="prob-pct" style="color:var(--r)">${pct.toFixed(2)}%</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-name" style="color:var(--g)">Safe Probability</span>
+            <div class="prob-track"><div class="prob-fill" style="width:${safe}%;background:var(--g);box-shadow:0 0 7px var(--g)"></div></div>
+            <span class="prob-pct" style="color:var(--g)">${safe.toFixed(2)}%</span>
+          </div>
+        </div>
+        ${d.triggered_keywords&&d.triggered_keywords.length?`
+        <div style="margin-top:8px"><div class="cv-label" style="margin-bottom:4px">TRIGGERED KEYWORDS</div>
+          <div class="kw-row">${d.triggered_keywords.map(k=>`<span class="kw-tag">${k}</span>`).join('')}</div>
+        </div>`:''}
+        ${urlA.url_count>0?`
+        <div style="margin-top:8px">
+          <div class="cv-label" style="margin-bottom:4px">URLS FOUND: ${urlA.url_count}</div>
+          ${(urlA.details||[]).map(u=>`
+            <div class="cv-card ${u.is_suspicious?'danger':'safe'}" style="margin-top:5px;padding:8px">
+              <div style="font-family:var(--fm);font-size:.65rem;color:var(--t2);margin-bottom:4px">${u.url}</div>
+              <div style="font-family:var(--fm);font-size:.65rem;color:${u.is_suspicious?'var(--r)':'var(--g)'}">
+                Score: ${u.score}/100 — ${u.risk_level}
+              </div>
+              ${(u.reasons||[]).slice(0,2).map(r=>`<div class="url-sig">⚠ ${r}</div>`).join('')}
+            </div>`).join('')}
+        </div>`:''}
+        <div style="margin-top:8px;font-family:var(--fm);font-size:.62rem;color:var(--t2)">${risk.description||''}</div>
+      </div>
+
+      <!-- Code block: predict_proba output -->
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">MODEL.PREDICT_PROBA() OUTPUT</div>
+        <pre style="font-family:var(--fm);font-size:.7rem;line-height:1.7;color:var(--t2);background:rgba(0,0,0,.4);padding:10px;border-radius:5px;overflow-x:auto;border-left:3px solid var(--c)"><span style="color:var(--t2)"># Scikit-learn probability output</span>
+proba = model.predict_proba(X)[0]
+
+<span style="color:var(--g)">proba[0]</span> = <span style="color:var(--g)">${safe.toFixed(6)}</span>  <span style="color:var(--t3)"># P(Legitimate)</span>
+<span style="color:var(--r)">proba[1]</span> = <span style="color:var(--r)">${(pct/100).toFixed(6)}</span>  <span style="color:var(--t3)"># P(Scam)</span>
+
+<span style="color:var(--y)">if</span>   proba[1] <span style="color:var(--y)">&gt;=</span> 0.80: risk = <span style="color:var(--r)">"HIGH"</span>
+<span style="color:var(--y)">elif</span> proba[1] <span style="color:var(--y)">&gt;=</span> 0.50: risk = <span style="color:var(--y)">"MEDIUM"</span>
+<span style="color:var(--y)">else</span>:              risk = <span style="color:var(--g)">"LOW"</span>
+
+<span style="color:var(--t2)"># → Result: </span><span style="color:${rCol}">"${risk.level||'—'}"</span></pre>
+      </div>
+    </div>`;
+}
+
+/* ── Visual: /analyze-url ─────────────────────────────── */
+function renderVisualURL(d){
+  const col = d.risk_level==='High'?'var(--r)':d.risk_level==='Medium'?'var(--y)':'var(--g)';
+  const cls = d.risk_level==='High'?'danger':d.risk_level==='Medium'?'warn':'safe';
+  document.getElementById('respBody').innerHTML = `
+    <div class="card-view">
+      <div class="cv-card ${cls}">
+        <div class="cv-verdict" style="color:${col}">
+          ${d.is_suspicious?'🔴 PHISHING URL':'🟢 URL SAFE'}
+        </div>
+        <div class="cv-grid">
+          <div class="cv-item">
+            <span class="cv-label">Threat Score</span>
+            <div class="prob-track" style="margin-top:4px"><div class="prob-fill" style="width:${d.score}%;background:${col}"></div></div>
+            <span class="cv-val" style="color:${col};margin-top:4px">${d.score} / 100</span>
+          </div>
+          <div class="cv-item">
+            <span class="cv-label">Risk Level</span>
+            <span class="cv-val" style="color:${col}">${d.risk_level}</span>
+          </div>
+        </div>
+        <div class="cv-item" style="margin-top:6px">
+          <span class="cv-label">Hostname</span>
+          <span class="cv-val" style="color:var(--b);font-size:.72rem">${d.hostname||'—'}</span>
+        </div>
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">THREAT SIGNALS DETECTED</div>
+        ${d.reasons && d.reasons.length
+          ? d.reasons.map(r=>`<div class="url-sig">⚠ ${r}</div>`).join('')
+          : `<div style="font-family:var(--fm);font-size:.68rem;color:var(--g)">✓ No threat signals detected</div>`
+        }
+      </div>
+    </div>`;
+}
+
+/* ── Visual: /analytics ───────────────────────────────── */
+function renderVisualAnalytics(d){
+  const rc = d.risk_counts || {};
+  const ac = d.attack_counts || {};
+  document.getElementById('respBody').innerHTML = `
+    <div class="card-view">
+      <div class="analytics-grid">
+        <div class="an-card"><div class="an-val" style="color:var(--c)">${d.total_analyzed||0}</div><div class="an-label">Total Analyzed</div></div>
+        <div class="an-card"><div class="an-val" style="color:var(--r)">${d.scam_detected||0}</div><div class="an-label">Scams Detected</div></div>
+        <div class="an-card"><div class="an-val" style="color:var(--g)">${d.safe_messages||0}</div><div class="an-label">Safe Messages</div></div>
+        <div class="an-card"><div class="an-val" style="color:var(--y)">${d.url_flagged||0}</div><div class="an-label">URLs Flagged</div></div>
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">RISK DISTRIBUTION</div>
+        ${[['High',rc.High||0,'var(--r)'],['Medium',rc.Medium||0,'var(--y)'],['Low',rc.Low||0,'var(--g)']].map(([l,v,c])=>`
+          <div class="prob-row" style="margin-bottom:8px">
+            <span class="prob-name" style="color:${c}">${l}</span>
+            <div class="prob-track"><div class="prob-fill" style="width:${d.total_analyzed?v/d.total_analyzed*100:0}%;background:${c}"></div></div>
+            <span class="prob-pct" style="color:${c}">${v}</span>
+          </div>`).join('')}
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">ATTACK TYPES</div>
+        ${Object.entries(ac).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`
+          <div class="prob-row" style="margin-bottom:6px">
+            <span class="prob-name" style="color:var(--b)">${k}</span>
+            <div class="prob-track"><div class="prob-fill" style="width:${d.scam_detected?v/d.scam_detected*100:0}%;background:var(--b)"></div></div>
+            <span class="prob-pct" style="color:var(--b)">${v}</span>
+          </div>`).join('')||'<div style="font-family:var(--fm);font-size:.68rem;color:var(--t3)">No data yet — run some scans first</div>'}
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:4px">SCAM RATE</div>
+        <div class="cv-val" style="color:var(--r);font-size:1.4rem">${d.scam_rate||0}%</div>
+        <div style="font-family:var(--fm);font-size:.62rem;color:var(--t2);margin-top:2px">of all messages analyzed</div>
+      </div>
+    </div>`;
+}
+
+/* ── Visual: /batch ───────────────────────────────────── */
+function renderVisualBatch(d){
+  const s = d.summary||{};
+  document.getElementById('respBody').innerHTML = `
+    <div class="card-view">
+      <div class="analytics-grid">
+        <div class="an-card"><div class="an-val" style="color:var(--c)">${s.total||0}</div><div class="an-label">Total</div></div>
+        <div class="an-card"><div class="an-val" style="color:var(--r)">${s.scam||0}</div><div class="an-label">Scam</div></div>
+        <div class="an-card"><div class="an-val" style="color:var(--g)">${s.legit||0}</div><div class="an-label">Safe</div></div>
+        <div class="an-card"><div class="an-val" style="color:var(--y)">${s.high||0}</div><div class="an-label">High Risk</div></div>
+      </div>
+      ${(d.results||[]).map((r,i)=>{
+        const p   = r.probability || {};
+        const rk  = r.risk || {};
+        const pct = (p.scam_pct||r.scam_probability||0).toFixed(1);
+        const col = rk.level==='HIGH'?'var(--r)':rk.level==='MEDIUM'?'var(--y)':'var(--g)';
+        return `<div class="cv-card" style="padding:9px 11px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-family:var(--fm);font-size:.6rem;color:var(--t3)">#${i+1}</span>
+            <span style="font-family:var(--fm);font-size:.62rem;color:${col}">${rk.level||'LOW'}  ${pct}%</span>
+          </div>
+          <div style="font-family:var(--fm);font-size:.68rem;color:var(--t2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${r.message}</div>
+          <div class="prob-track" style="margin-top:5px"><div class="prob-fill" style="width:${pct}%;background:${col}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+/* ── Visual: /model-info ──────────────────────────────── */
+function renderVisualModelInfo(d){
+  document.getElementById('respBody').innerHTML = `
+    <div class="card-view">
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">MODEL DETAILS</div>
+        <div class="cv-grid">
+          <div class="cv-item"><span class="cv-label">Type</span><span class="cv-val" style="color:var(--c)">${d.model_type||'—'}</span></div>
+          <div class="cv-item"><span class="cv-label">Keywords</span><span class="cv-val" style="color:var(--y)">${d.n_keywords||0}</span></div>
+        </div>
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">RISK THRESHOLDS (predict_proba)</div>
+        ${Object.entries(d.risk_thresholds||{}).map(([k,v])=>`
+          <div style="display:flex;justify-content:space-between;font-family:var(--fm);font-size:.68rem;padding:5px 0;border-bottom:1px solid var(--bd)">
+            <span style="color:${k==='HIGH'?'var(--r)':k==='MEDIUM'?'var(--y)':'var(--g)'}">${k}</span>
+            <span style="color:var(--t2)">${v}</span>
+          </div>`).join('')}
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">ATTACK CATEGORIES</div>
+        <div class="kw-row">${(d.attack_types||[]).map(a=>`<span class="kw-tag" style="color:var(--b);border-color:var(--b20);background:var(--b10)">${a}</span>`).join('')}</div>
+      </div>
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">URL ENGINE STATS</div>
+        ${Object.entries(d.url_engine||{}).map(([k,v])=>`
+          <div style="display:flex;justify-content:space-between;font-family:var(--fm);font-size:.68rem;padding:4px 0;">
+            <span style="color:var(--t2)">${k}</span><span style="color:var(--c)">${v}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ── Visual: /stats ───────────────────────────────────── */
+function renderVisualStats(d){
+  document.getElementById('respBody').innerHTML = `
+    <div class="card-view">
+      <div class="cv-card">
+        <div class="cv-label" style="margin-bottom:8px">TRAINING REPORT</div>
+        <pre style="font-family:var(--fm);font-size:.64rem;color:var(--t2);line-height:1.6;white-space:pre-wrap;max-height:400px;overflow-y:auto">${d.report||'No report found. Run train_model.py first.'}</pre>
+      </div>
+    </div>`;
+}
+
+/* ─── JSON colorizer ─────────────────────── */
+function colorizeJSON(str){
+  return str
+    .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+\.?\d*)/g, m=>{
+      let cls='json-num';
+      if(/^"/.test(m)){ cls=/:\s*$/.test(m)?'json-key':'json-str'; }
+      else if(/true/.test(m))  cls='json-bool-t';
+      else if(/false/.test(m)) cls='json-bool-f';
+      else if(/null/.test(m))  cls='json-null';
+      return `<span class="${cls}">${m}</span>`;
+    })
+    .replace(/[{}[\],]/g, m=>`<span class="json-punc">${m}</span>`);
+}
+
+/* ─── History tab ────────────────────────── */
+function renderHistory(){
+  if(!history.length){
+    document.getElementById('respBody').innerHTML =
+      `<div style="font-family:var(--fm);font-size:.68rem;color:var(--t3);padding:20px;text-align:center">No requests yet</div>`;
+    return;
+  }
+  document.getElementById('respBody').innerHTML = `
+    <div class="hist-log">
+      ${history.map((h,i)=>`
+        <div class="hist-item" onclick="replayHistory(${i})">
+          <span class="hist-method ${h.method==='GET'?'get':'post'}">${h.method}</span>
+          <span class="hist-path">${h.path}</span>
+          <span class="hist-status" style="color:var(--g)">${h.status}</span>
+          <span style="font-family:var(--fm);font-size:.58rem;color:var(--t3);flex-shrink:0">${h.ts.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+function replayHistory(i){
+  lastResp = history[i];
+  setRespTab('visual');
+  renderResponse(history[i].data, history[i].path);
+  document.getElementById('respStatus').textContent = `${history[i].status} OK`;
+  document.getElementById('respStatus').className   = 'resp-status status-ok';
+}
+
+/* ═══════════════════════════════════════════
+   API HEALTH CHECK
+═══════════════════════════════════════════ */
+async function checkAPI(){
+  try{
+    const r = await fetch('/');
+    const d = await r.json();
+    const ok = d.model_ok;
+    const el = document.getElementById('apiBadge');
+    const sm = document.getElementById('sbModel');
+    el.textContent = ok ? '● API ONLINE' : '● MODEL NOT TRAINED';
+    el.className   = 'api-dot ' + (ok ? 'ok' : 'err');
+    document.getElementById('sbApi').textContent   = '● Online';
+    document.getElementById('sbApi').style.color   = 'var(--g)';
+    sm.textContent = ok ? '● Loaded' : '● Not loaded';
+    sm.style.color = ok ? 'var(--g)' : 'var(--r)';
+  } catch(e){
+    document.getElementById('apiBadge').className   = 'api-dot err';
+    document.getElementById('apiBadge').textContent = '● API OFFLINE';
+  }
+}
+checkAPI(); setInterval(checkAPI, 12000);
+
+/* ═══════════════════════════════════════════
+   BOOT
+═══════════════════════════════════════════ */
+selectEP('health');
+// Auto-load health check on boot
+setTimeout(async ()=>{
+  try{
+    const r = await fetch('/');
+    const d = await r.json();
+    lastResp = {method:'GET',path:'/',status:200,data:d,ts:new Date()};
+    history.unshift(lastResp);
+    document.getElementById('respStatus').textContent = '200 OK';
+    document.getElementById('respStatus').className   = 'resp-status status-ok';
+    renderResponse(d, '/');
+  } catch(e){}
+}, 600);
+</script>
+</body>
+</html>

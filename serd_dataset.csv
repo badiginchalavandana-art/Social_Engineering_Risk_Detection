@@ -1,0 +1,1001 @@
+id,message,label,attack_type,source,risk_level
+1,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.77,559 or update: paypal-secure.tk/login",1,Smishing,SMS,High
+2,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,SMS,Low
+3,"ALERT: Unauthorized transaction of Rs.44,184 detected on your HDFC Bank account. Call +91-9876543210 immediately",1,Phishing,SMS,High
+4,URGENT: Your PNB account has been SUSPENDED. Verify your OTP immediately at otp-verify.top/update to restore access,1,Phishing,Chat,Medium
+5,"Pre-approved loan of Rs.32,802 for you! Minimal documentation. Processing fee Rs.999: otp-verify.top/update",1,Financial Fraud,Chat,High
+6,"Pre-approved loan of Rs.94,571 for you! Minimal documentation. Processing fee Rs.999: otp-verify.top/update",1,Financial Fraud,Email,Medium
+7,Income Tax: Your ITR for AY 2025 has been successfully filed. Acknowledgement: TXN1179619,0,Legitimate,Email,Low
+8,"Pre-approved loan of Rs.28,974 for you! Minimal documentation. Processing fee Rs.999: bit.ly/3xK9mP",1,Financial Fraud,Email,High
+9,"Flipkart Spin and Win: Congratulations! You won Rs.62,608 voucher. Redeem within 24 hrs: secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,High
+10,"Fee reminder: Your VIT Vellore semester fee of Rs.98,957 is due on 23 Feb 2026",0,Legitimate,Chat,Low
+11,"KBC Lottery: Your number selected for Rs.59,818 prize. Call KBC agent at +91-8800123456 now",1,Scam,Email,High
+12,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.53,650 or update: secure-bank-kyc.xyz/verify",1,Smishing,Email,Medium
+13,"Your loan application approved! Disburse Rs.69,242 today by paying Rs.20,988 fee: 1800-425-0000",1,Financial Fraud,Email,High
+14,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: otp-verify.top/update,1,Fake Job,Email,High
+15,WARNING: Your Bank of Baroda account login was attempted from Chennai. Verify at otp-verify.top/update within 2 hours,1,Phishing,Email,High
+16,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,WhatsApp,Low
+17,NSDL: Your PAN TXN6554277 is successfully updated with new mobile number,0,Legitimate,WhatsApp,Low
+18,"Dear Customer, your Kotak Bank NetBanking password has expired. Reset now: paypal-secure.tk/login",1,Phishing,Chat,High
+19,"Hi, I am calling from Kotak Bank customer care. Your account is at risk. Please share your card details",1,Phishing,Email,Medium
+20,Your order #TXN3247082 from Amazon has been shipped. Expected delivery: 26 Jan 2026,0,Legitimate,Email,Low
+21,Reminder: Your leave application for 15 Feb 2026 has been approved by your manager,0,Legitimate,Chat,Low
+22,"Reminder: Your health insurance premium of Rs.30,884 is due on 08 Feb 2026. Pay to avoid lapse",0,Legitimate,Email,Low
+23,Kotak Bank Security Team: Your account needs re-verification. Failure will result in blocking. Go to bit.ly/3xK9mP,1,Phishing,WhatsApp,High
+24,"Your salary for January has been credited to your account. Amount: Rs.71,114",0,Legitimate,SMS,Low
+25,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: secure-bank-kyc.xyz/verify,1,Phishing,SMS,High
+26,Jio: Free 5G upgrade available. Complete verification at bit.ly/3xK9mP to activate,1,Smishing,Chat,Medium
+27,"Your electricity bill for March is Rs.2,048. Due date: 08 Feb 2026. Pay via Kotak Bank app",0,Legitimate,WhatsApp,Low
+28,Reminder: Your leave application for 04 Mar 2026 has been approved by your manager,0,Legitimate,Email,Low
+29,NSDL: Your PAN TXN3363058 is successfully updated with new mobile number,0,Legitimate,Email,Low
+30,UIDAI: Your Aadhaar has been suspended due to suspicious activity. Verify at bit.ly/3xK9mP urgently,1,Phishing,WhatsApp,Medium
+31,"Your OTP for Bank of Baroda transaction is 577555. NEVER share OTP with anyone. If not you, call +91-9876543210",1,Phishing,WhatsApp,High
+32,IT Alert: Scheduled maintenance on 08 Mar 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,Chat,Low
+33,"Get instant personal loan of Rs.71,412 in 10 minutes. Only PAN required. Apply: otp-verify.top/update",1,Financial Fraud,Chat,High
+34,"Hi, I am calling from Yes Bank customer care. Your account is at risk. Please share your card details",1,Phishing,WhatsApp,Medium
+35,RTO: Your vehicle registration renewal is due on 29 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,Chat,Low
+36,"Google Pay offer: Refer 3 friends and get Rs.93,947 instantly. Register: paypal-secure.tk/login",1,Scam,Email,High
+37,One-Time Password (OTP) for verifying your mobile number is 908422. Valid for 10 mins only.,1,Phishing,SMS,High
+38,Reminder: Your leave application for 21 Feb 2026 has been approved by your manager,0,Legitimate,SMS,Low
+39,Practo: Your prescription has been shared by Dr. Vikram Patel. View in Practo app,0,Legitimate,Chat,Low
+40,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,Chat,Low
+41,Reminder: Your leave application for 22 Jan 2026 has been approved by your manager,0,Legitimate,SMS,Low
+42,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: secure-bank-kyc.xyz/verify,1,Scam,SMS,Medium
+43,"KBC Lottery: Your number selected for Rs.88,302 prize. Call KBC agent at +91-8800123456 now",1,Scam,Chat,High
+44,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.76,771 or update: bit.ly/3xK9mP",1,Smishing,WhatsApp,High
+45,"Airtel: Your monthly bill is ready. Amount due: Rs.70,065. Pay by 13 Feb 2026",0,Legitimate,WhatsApp,Low
+46,URGENT: Your ICICI Bank account has been SUSPENDED. Verify your OTP immediately at paypal-secure.tk/login to restore access,1,Phishing,SMS,High
+47,"Get instant personal loan of Rs.16,776 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,SMS,Medium
+48,"Your SIM swap OTP is 412828. If you did not request this, call 1800-425-0000 NOW",1,Phishing,Email,Medium
+49,"Bank of Baroda: Your FD of Rs.63,400 has been renewed for 12 months at 7.8% p.a.",0,Legitimate,Email,Low
+50,IT Alert: Scheduled maintenance on 16 Jan 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,Email,Low
+51,Your PAN card has been dispatched. Expected delivery: 10 Feb 2026. Track at hdfcbank.com,0,Legitimate,WhatsApp,Low
+52,Your ICICI Bank credit card statement for October is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+53,Team meeting scheduled for 23 Jan 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,Chat,Low
+54,"Your Flipkart order is stuck. Update address and pay Rs.72,859 at paypal-secure.tk/login within 6 hours",1,Scam,SMS,Medium
+55,"Your ICICI Bank account was debited Rs.61,294 on 05 Mar 2026. Available balance: Rs.7,257",0,Legitimate,WhatsApp,Low
+56,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: otp-verify.top/update,1,Phishing,WhatsApp,Medium
+57,One-Time Password (OTP) for verifying your mobile number is 532005. Valid for 10 mins only.,1,Phishing,WhatsApp,High
+58,Jio: Free 5G upgrade available. Complete verification at otp-verify.top/update to activate,1,Smishing,SMS,Medium
+59,"Amazon Grand Offer: You won an iPhone 15 and Rs.45,607 cash. Collect at otp-verify.top/update",1,Scam,Chat,High
+60,"ICICI Bank: Your FD of Rs.71,151 has been renewed for 12 months at 7.2% p.a.",0,Legitimate,Email,Low
+61,"Dear Customer, your Yes Bank NetBanking password has expired. Reset now: bit.ly/3xK9mP",1,Phishing,Chat,Medium
+62,"KBC Lottery: Your number selected for Rs.54,492 prize. Call KBC agent at +91-8800123456 now",1,Scam,SMS,Medium
+63,"HR Dept: Your resume was shortlisted for a Rs.1,083/month position. Send Aadhaar to +91-8800123456",1,Fake Job,WhatsApp,Medium
+64,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,SMS,Low
+65,"Axis Bank: Thank you for your payment of Rs.55,977. Reference no: TXN4656244",0,Legitimate,Email,Low
+66,"Dear customer, your PNB EMI of Rs.73,842 will be auto-debited on 16 Jan 2026",0,Legitimate,Email,Low
+67,"Flipkart Spin and Win: Congratulations! You won Rs.80,322 voucher. Redeem within 24 hrs: paypal-secure.tk/login",1,Scam,WhatsApp,Medium
+68,This is Anjali Singh from RBI. We need to verify your account. Please provide OTP received on your phone,1,Phishing,WhatsApp,High
+69,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,WhatsApp,Low
+70,TRAI: Your mobile number will be deactivated in 24 hours for illegal usage. Call +91-8800123456,1,Impersonation,Chat,Medium
+71,"PhonePe Cashback: You are eligible for Rs.7,644 cashback. Scan QR or visit bit.ly/3xK9mP",1,Smishing,Email,High
+72,Practo: Your prescription has been shared by Dr. Anjali Singh. View in Practo app,0,Legitimate,SMS,Low
+73,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Chat,Low
+74,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,SMS,Low
+75,NSDL: Your PAN TXN2439050 is successfully updated with new mobile number,0,Legitimate,Chat,Low
+76,"Earn Rs.81,585 weekly by doing simple online tasks. Trusted company. Register: secure-bank-kyc.xyz/verify",1,Fake Job,WhatsApp,High
+77,"India Post: Your parcel is held at customs. Pay Rs.84,998 clearance fee: bit.ly/3xK9mP",1,Scam,Email,High
+78,"I am HR from HCL Technologies. You are selected for a job. Send Rs.83,321 registration fee to proceed",1,Fake Job,WhatsApp,High
+79,"Data entry job from home: Earn Rs.59,531 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,WhatsApp,Medium
+80,KYC EXPIRED: Your Bank of Baroda account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,Chat,High
+81,Your Kotak Bank credit card statement for June is ready. Log in to NetBanking to view,0,Legitimate,SMS,Low
+82,Vi: Congratulations! Your number won a free smartphone. Claim at otp-verify.top/update,1,Scam,SMS,High
+83,WARNING: Your PNB account login was attempted from Hyderabad. Verify at bit.ly/3xK9mP within 2 hours,1,Phishing,SMS,High
+84,Swiggy: Order confirmed! Bangalore Kitchen is preparing your food. Track: App,0,Legitimate,Chat,Low
+85,"Uber: Your driver Rahul Gupta is arriving in 3 minutes. Fare estimate: Rs.68,408",0,Legitimate,Email,Low
+86,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,Chat,Low
+87,"SBI: Your account XXXX1927 has been credited with Rs.95,417 via NEFT on 10 Mar 2026",0,Legitimate,Chat,Low
+88,Flipkart: Your order for Samsung Galaxy S24 has been confirmed. Order ID: TXN5589441,0,Legitimate,Chat,Low
+89,Your performance review for Q4 has been submitted. Feedback shared by Anjali Singh,0,Legitimate,Chat,Low
+90,Practo: Your prescription has been shared by Dr. Amit Sharma. View in Practo app,0,Legitimate,Chat,Low
+91,"Income Tax Department: Outstanding tax dues of Rs.30,649 detected. Pay via otp-verify.top/update to avoid arrest",1,Impersonation,Chat,High
+92,"Kotak Bank: Thank you for your payment of Rs.98,372. Reference no: TXN8268869",0,Legitimate,WhatsApp,Low
+93,"Your SBI account was debited Rs.54,604 on 02 Mar 2026. Available balance: Rs.7,233",0,Legitimate,Email,Low
+94,"Star Health: Your claim for Rs.23,343 has been approved. Credit within 7 working days",0,Legitimate,Chat,Low
+95,"KBC Lottery: Your number selected for Rs.72,791 prize. Call KBC agent at +91-9876543210 now",1,Scam,SMS,Medium
+96,"Ola: Your ride has been confirmed. Driver: Priya Verma, Vehicle: TXN5778772",0,Legitimate,WhatsApp,Low
+97,"Amazon Grand Offer: You won an iPhone 15 and Rs.39,032 cash. Collect at secure-bank-kyc.xyz/verify",1,Scam,Chat,Medium
+98,"EPFO: Your PF withdrawal of Rs.84,926 has been processed. Credit in 3-5 working days",0,Legitimate,Email,Low
+99,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-XXX-XXXX",1,Impersonation,Email,High
+100,"India Post: Your parcel is held at customs. Pay Rs.34,811 clearance fee: otp-verify.top/update",1,Scam,WhatsApp,High
+101,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,SMS,High
+102,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: secure-bank-kyc.xyz/verify,1,Scam,Chat,High
+103,"Amazon Grand Offer: You won an iPhone 15 and Rs.44,420 cash. Collect at paypal-secure.tk/login",1,Scam,Chat,Medium
+104,HDFC Bank Security Team: Your account needs re-verification. Failure will result in blocking. Go to paypal-secure.tk/login,1,Phishing,Chat,High
+105,"Ola: Your ride has been confirmed. Driver: Amit Sharma, Vehicle: TXN6629822",0,Legitimate,SMS,Low
+106,"Your Yes Bank credit card was used for Rs.75,965 at an unknown location. Dispute at otp-verify.top/update",1,Phishing,Email,High
+107,Electricity Department: Your power will be cut in 2 hours for non-payment. Pay now: otp-verify.top/update,1,Scam,Chat,High
+108,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-XXX-XXXX,1,Impersonation,Chat,Medium
+109,"I am HR from TCS. You are selected for a job. Send Rs.75,725 registration fee to proceed",1,Fake Job,SMS,High
+110,One-Time Password (OTP) for verifying your mobile number is 666052. Valid for 10 mins only.,1,Phishing,SMS,Medium
+111,"Income Tax Department: Outstanding tax dues of Rs.99,556 detected. Pay via paypal-secure.tk/login to avoid arrest",1,Impersonation,SMS,High
+112,KYC EXPIRED: Your Axis Bank account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,SMS,High
+113,"Bank of Baroda: Your account XXXX1494 has been credited with Rs.97,170 via NEFT on 28 Feb 2026",0,Legitimate,Chat,Low
+114,Insurance policy expiring! Renew now at 40% discount. Click otp-verify.top/update before offer ends tonight,1,Financial Fraud,Chat,High
+115,IndiGo: Your flight UK-821 on 10 Jan 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,SMS,Low
+116,Your PNB account will be closed in 24 hours. Click bit.ly/3xK9mP to update KYC now,1,Phishing,Chat,High
+117,"Reminder: Your health insurance premium of Rs.53,608 is due on 18 Jan 2026. Pay to avoid lapse",0,Legitimate,Chat,Low
+118,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,SMS,Low
+119,IndiGo: Your flight 6E-204 on 17 Jan 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,Chat,Low
+120,KYC EXPIRED: Your Kotak Bank account services will be suspended. Update PAN/Aadhaar at paypal-secure.tk/login,1,Phishing,WhatsApp,High
+121,"Your ICICI Bank credit card was used for Rs.23,279 at an unknown location. Dispute at bit.ly/3xK9mP",1,Phishing,SMS,Medium
+122,IT Alert: Scheduled maintenance on 22 Jan 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,WhatsApp,Low
+123,Zomato: Your order from Hyderabad Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,WhatsApp,Low
+124,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.8,737. Contact +91-9876543210 to claim",1,Scam,SMS,Medium
+125,"Your Axis Bank account was debited Rs.39,535 on 25 Jan 2026. Available balance: Rs.31,219",0,Legitimate,Chat,Low
+126,"Data entry job from home: Earn Rs.31,014 daily. Only Rs.999 registration fee. Apply: paypal-secure.tk/login",1,Fake Job,Chat,Medium
+127,Your PAN card has been dispatched. Expected delivery: 04 Mar 2026. Track at sbi.co.in,0,Legitimate,Email,Low
+128,UIDAI: Your Aadhaar has been suspended due to suspicious activity. Verify at secure-bank-kyc.xyz/verify urgently,1,Phishing,Chat,High
+129,"Data entry job from home: Earn Rs.99,559 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,SMS,High
+130,"Flipkart Spin and Win: Congratulations! You won Rs.97,006 voucher. Redeem within 24 hrs: secure-bank-kyc.xyz/verify",1,Scam,Chat,Medium
+131,URGENT: Your ICICI Bank account has been SUSPENDED. Verify your OTP immediately at secure-bank-kyc.xyz/verify to restore access,1,Phishing,Email,Medium
+132,"Hi, I am calling from Kotak Bank customer care. Your account is at risk. Please share your card details",1,Phishing,WhatsApp,High
+133,"Get instant personal loan of Rs.88,196 in 10 minutes. Only PAN required. Apply: bit.ly/3xK9mP",1,Financial Fraud,Email,High
+134,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,SMS,Low
+135,IRDA Notice: Your insurance policy is invalid. Renew immediately at bit.ly/3xK9mP or face penalty,1,Financial Fraud,Email,High
+136,Your order #TXN9390481 from Amazon has been shipped. Expected delivery: 28 Feb 2026,0,Legitimate,Email,Low
+137,"Dear Customer, your SBI NetBanking password has expired. Reset now: secure-bank-kyc.xyz/verify",1,Phishing,Email,High
+138,"EPFO: Your PF withdrawal of Rs.60,391 has been processed. Credit in 3-5 working days",0,Legitimate,WhatsApp,Low
+139,"You have received Rs.47,833 from unknown sender on UPI. Confirm at secure-bank-kyc.xyz/verify within 1 hour",1,Scam,Chat,Medium
+140,IRCTC: Your ticket for Duronto Express on 20 Jan 2026 is confirmed. PNR: TXN5462978,0,Legitimate,SMS,Low
+141,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,WhatsApp,High
+142,"Your SBI account was debited Rs.12,160 on 10 Feb 2026. Available balance: Rs.31,916",0,Legitimate,WhatsApp,Low
+143,FedEx: Package from Mumbai held at warehouse. Confirm delivery details: bit.ly/3xK9mP,1,Scam,WhatsApp,High
+144,Income Tax: Your ITR for AY 2025 has been successfully filed. Acknowledgement: TXN7549444,0,Legitimate,Chat,Low
+145,"Get instant personal loan of Rs.2,940 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,SMS,High
+146,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.28,370. Contact +91-9876543210 to claim",1,Scam,WhatsApp,High
+147,"KBC Lottery: Your number selected for Rs.36,027 prize. Call KBC agent at +91-8800123456 now",1,Scam,WhatsApp,High
+148,Vi: Congratulations! Your number won a free smartphone. Claim at otp-verify.top/update,1,Scam,Email,High
+149,Swiggy: Order confirmed! Pune Kitchen is preparing your food. Track: App,0,Legitimate,Email,Low
+150,Swiggy: Order confirmed! Delhi Kitchen is preparing your food. Track: App,0,Legitimate,SMS,Low
+151,"Paytm: Your wallet has Rs.85,740 unclaimed reward. Enter UPI PIN to receive: otp-verify.top/update",1,Scam,SMS,High
+152,"Income Tax Department: Outstanding tax dues of Rs.84,220 detected. Pay via secure-bank-kyc.xyz/verify to avoid arrest",1,Impersonation,Chat,Medium
+153,Insurance policy expiring! Renew now at 40% discount. Click otp-verify.top/update before offer ends tonight,1,Financial Fraud,SMS,High
+154,IndiGo: Your flight 6E-204 on 10 Mar 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,Email,Low
+155,IndiGo: Your flight SG-108 on 26 Jan 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,Chat,Low
+156,"Enter OTP 263137 to complete your Yes Bank fund transfer of Rs.41,346. Valid 5 mins",1,Phishing,Chat,High
+157,Team meeting scheduled for 31 Jan 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,Email,Low
+158,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,SMS,Low
+159,Flipkart: Your order for Laptop Stand has been confirmed. Order ID: TXN1108971,0,Legitimate,Email,Low
+160,"You have received Rs.60,134 from unknown sender on UPI. Confirm at paypal-secure.tk/login within 1 hour",1,Scam,Chat,High
+161,"CONGRATULATIONS! You have WON Rs.24,600 in the KBC lucky draw. Claim at paypal-secure.tk/login",1,Scam,Email,Medium
+162,Myntra: Your return for order #TXN4400178 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+163,"Hi, I am calling from PNB customer care. Your account is at risk. Please share your card details",1,Phishing,Email,Medium
+164,"Your Axis Bank account was debited Rs.24,213 on 18 Feb 2026. Available balance: Rs.21,984",0,Legitimate,Chat,Low
+165,"I am HR from TCS. You are selected for a job. Send Rs.1,186 registration fee to proceed",1,Fake Job,WhatsApp,High
+166,"Data entry job from home: Earn Rs.9,304 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,Email,High
+167,"Hello, I am a police officer. There is a complaint against your number. Call back: +91-9876543210",1,Impersonation,SMS,High
+168,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: secure-bank-kyc.xyz/verify,1,Phishing,SMS,Medium
+169,Reminder: Your leave application for 18 Feb 2026 has been approved by your manager,0,Legitimate,Chat,Low
+170,Vi: Congratulations! Your number won a free smartphone. Claim at otp-verify.top/update,1,Scam,WhatsApp,High
+171,"EPFO: Your PF withdrawal of Rs.42,299 has been processed. Credit in 3-5 working days",0,Legitimate,Email,Low
+172,"Ola: Your ride has been confirmed. Driver: Priya Verma, Vehicle: TXN9134892",0,Legitimate,WhatsApp,Low
+173,Result declared for GATE 2025. Check your result at the official website,0,Legitimate,SMS,Low
+174,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,Chat,Low
+175,Team meeting scheduled for 29 Jan 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,WhatsApp,Low
+176,Result declared for NEET UG. Check your result at the official website,0,Legitimate,SMS,Low
+177,Electricity Department: Your power will be cut in 2 hours for non-payment. Pay now: otp-verify.top/update,1,Scam,Chat,High
+178,"Your ICICI Bank account was debited Rs.75,347 on 17 Feb 2026. Available balance: Rs.11,524",0,Legitimate,SMS,Low
+179,"Exciting WFH opportunity! Earn Rs.60,114/month from home. No experience needed. Apply: otp-verify.top/update",1,Fake Job,SMS,High
+180,"Get instant personal loan of Rs.36,791 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,WhatsApp,Medium
+181,IT Alert: Scheduled maintenance on 03 Feb 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,SMS,Low
+182,Zomato: Your order from Kolkata Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Email,Low
+183,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-XXX-XXXX",1,Impersonation,Email,Medium
+184,"Your OTP for SBI transaction is 639908. NEVER share OTP with anyone. If not you, call +91-9876543210",1,Phishing,Chat,High
+185,"You have received Rs.79,112 from unknown sender on UPI. Confirm at otp-verify.top/update within 1 hour",1,Scam,SMS,High
+186,"Dear Customer, your SBI NetBanking password has expired. Reset now: otp-verify.top/update",1,Phishing,WhatsApp,Medium
+187,IRDA Notice: Your insurance policy is invalid. Renew immediately at otp-verify.top/update or face penalty,1,Financial Fraud,SMS,High
+188,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.40,841 or update: otp-verify.top/update",1,Smishing,WhatsApp,High
+189,Insurance policy expiring! Renew now at 40% discount. Click bit.ly/3xK9mP before offer ends tonight,1,Financial Fraud,Chat,High
+190,WARNING: Your Yes Bank account login was attempted from Hyderabad. Verify at bit.ly/3xK9mP within 2 hours,1,Phishing,WhatsApp,High
+191,FedEx: Package from Chennai held at warehouse. Confirm delivery details: secure-bank-kyc.xyz/verify,1,Scam,Email,High
+192,"India Post: Your parcel is held at customs. Pay Rs.57,943 clearance fee: otp-verify.top/update",1,Scam,WhatsApp,High
+193,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,Chat,Medium
+194,"Pre-approved loan of Rs.82,707 for you! Minimal documentation. Processing fee Rs.999: bit.ly/3xK9mP",1,Financial Fraud,Email,High
+195,"Your OTP for Bank of Baroda transaction is 444053. NEVER share OTP with anyone. If not you, call +91-9876543210",1,Phishing,SMS,High
+196,"Your ICICI Bank account was debited Rs.2,880 on 10 Mar 2026. Available balance: Rs.16,721",0,Legitimate,Chat,Low
+197,One-Time Password (OTP) for verifying your mobile number is 610472. Valid for 10 mins only.,1,Phishing,WhatsApp,Medium
+198,"Star Health: Your claim for Rs.27,890 has been approved. Credit within 7 working days",0,Legitimate,Email,Low
+199,"Jio: Your postpaid bill for March: Rs.81,666. Auto-pay scheduled on 03 Feb 2026",0,Legitimate,Email,Low
+200,KYC EXPIRED: Your PNB account services will be suspended. Update PAN/Aadhaar at bit.ly/3xK9mP,1,Phishing,WhatsApp,High
+201,Your PAN card has been dispatched. Expected delivery: 22 Jan 2026. Track at uidai.gov.in,0,Legitimate,SMS,Low
+202,Apollo: Your OPD appointment with Dr. Amit Sharma is confirmed for 25 Jan 2026 at 9:00 AM,0,Legitimate,WhatsApp,Low
+203,"HR Dept: Your resume was shortlisted for a Rs.68,646/month position. Send Aadhaar to 1800-XXX-XXXX",1,Fake Job,Email,High
+204,Zomato: Your order from Kolkata Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,SMS,Low
+205,OTP for your Axis Bank login: 247515. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,Email,Low
+206,KYC EXPIRED: Your Yes Bank account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,SMS,High
+207,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.84,255. Contact +91-8800123456 to claim",1,Scam,SMS,High
+208,Your order #TXN4683560 from Amazon has been shipped. Expected delivery: 13 Feb 2026,0,Legitimate,WhatsApp,Low
+209,"Your Yes Bank credit card was used for Rs.4,434 at an unknown location. Dispute at otp-verify.top/update",1,Phishing,Email,High
+210,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Chat,Low
+211,"Data entry job from home: Earn Rs.23,071 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,SMS,High
+212,NSDL: Your PAN TXN3944449 is successfully updated with new mobile number,0,Legitimate,Chat,Low
+213,Court Notice: A case has been filed against your PAN card. Appear or call +91-8800123456 within 48 hours,1,Impersonation,WhatsApp,High
+214,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,SMS,Low
+215,Electricity Department: Your power will be cut in 2 hours for non-payment. Pay now: otp-verify.top/update,1,Scam,WhatsApp,Medium
+216,Your performance review for Q1 has been submitted. Feedback shared by Anjali Singh,0,Legitimate,Email,Low
+217,"Axis Bank: Your account XXXX6125 has been credited with Rs.63,516 via NEFT on 29 Jan 2026",0,Legitimate,Chat,Low
+218,"Star Health: Your claim for Rs.64,816 has been approved. Credit within 7 working days",0,Legitimate,Chat,Low
+219,One-Time Password (OTP) for verifying your mobile number is 479742. Valid for 10 mins only.,1,Phishing,Chat,High
+220,"Paytm: Your wallet has Rs.3,518 unclaimed reward. Enter UPI PIN to receive: bit.ly/3xK9mP",1,Scam,Chat,High
+221,Your Yes Bank credit card statement for July is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+222,NSDL: Your PAN TXN5654724 is successfully updated with new mobile number,0,Legitimate,Email,Low
+223,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.6,960. Contact 1800-XXX-XXXX to claim",1,Scam,Chat,Medium
+224,Zomato: Your order from Ahmedabad Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Chat,Low
+225,"Airtel: Your monthly bill is ready. Amount due: Rs.3,566. Pay by 10 Mar 2026",0,Legitimate,WhatsApp,Low
+226,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: otp-verify.top/update,1,Fake Job,WhatsApp,High
+227,RTO: Your vehicle registration renewal is due on 19 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,WhatsApp,Low
+228,Your performance review for Q1 has been submitted. Feedback shared by Vikram Patel,0,Legitimate,SMS,Low
+229,Your performance review for Q4 has been submitted. Feedback shared by Priya Verma,0,Legitimate,WhatsApp,Low
+230,"HR Dept: Your resume was shortlisted for a Rs.2,474/month position. Send Aadhaar to +91-9876543210",1,Fake Job,SMS,High
+231,"KBC Lottery: Your number selected for Rs.17,399 prize. Call KBC agent at 1800-XXX-XXXX now",1,Scam,Email,High
+232,"Enter OTP 183985 to complete your Bank of Baroda fund transfer of Rs.83,252. Valid 5 mins",1,Phishing,Email,High
+233,"Your loan application approved! Disburse Rs.14,029 today by paying Rs.46,220 fee: 1800-XXX-XXXX",1,Financial Fraud,SMS,High
+234,"Your OTP for Bank of Baroda transaction is 866634. NEVER share OTP with anyone. If not you, call 1800-XXX-XXXX",1,Phishing,WhatsApp,Medium
+235,NSDL: Your PAN TXN6377073 is successfully updated with new mobile number,0,Legitimate,Email,Low
+236,Practo: Your prescription has been shared by Dr. Anjali Singh. View in Practo app,0,Legitimate,SMS,Low
+237,"BSNL: Your broadband bill for November is Rs.38,463. Pay before 19 Feb 2026 to avoid late fee",0,Legitimate,Chat,Low
+238,"SBI: Thank you for your payment of Rs.51,962. Reference no: TXN1135055",0,Legitimate,WhatsApp,Low
+239,"Star Health: Your claim for Rs.37,736 has been approved. Credit within 7 working days",0,Legitimate,Chat,Low
+240,"Fee reminder: Your IIT Bombay semester fee of Rs.44,996 is due on 31 Jan 2026",0,Legitimate,SMS,Low
+241,"Income Tax Department: Outstanding tax dues of Rs.23,171 detected. Pay via otp-verify.top/update to avoid arrest",1,Impersonation,WhatsApp,High
+242,Result declared for CAT 2025. Check your result at the official website,0,Legitimate,Chat,Low
+243,"Dear customer, your Bank of Baroda EMI of Rs.94,666 will be auto-debited on 04 Mar 2026",0,Legitimate,Email,Low
+244,One-Time Password (OTP) for verifying your mobile number is 913608. Valid for 10 mins only.,1,Phishing,WhatsApp,High
+245,"Data entry job from home: Earn Rs.71,858 daily. Only Rs.999 registration fee. Apply: paypal-secure.tk/login",1,Fake Job,WhatsApp,High
+246,"Your loan application approved! Disburse Rs.99,585 today by paying Rs.48,986 fee: +91-9876543210",1,Financial Fraud,Email,High
+247,"ALERT: Unauthorized transaction of Rs.38,430 detected on your Axis Bank account. Call +91-9876543210 immediately",1,Phishing,SMS,Medium
+248,Result declared for NEET UG. Check your result at the official website,0,Legitimate,WhatsApp,Low
+249,TRAI: Your mobile number will be deactivated in 24 hours for illegal usage. Call 1800-425-0000,1,Impersonation,Chat,High
+250,Your admission to NIT Warangal for BCA is confirmed. Report on 08 Mar 2026,0,Legitimate,WhatsApp,Low
+251,"I am HR from Wipro. You are selected for a job. Send Rs.21,568 registration fee to proceed",1,Fake Job,WhatsApp,High
+252,Jio: Free 5G upgrade available. Complete verification at secure-bank-kyc.xyz/verify to activate,1,Smishing,Email,High
+253,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,SMS,Low
+254,"Enter OTP 380901 to complete your Bank of Baroda fund transfer of Rs.74,640. Valid 5 mins",1,Phishing,Email,Medium
+255,URGENT: Your HDFC Bank account has been SUSPENDED. Verify your OTP immediately at bit.ly/3xK9mP to restore access,1,Phishing,WhatsApp,High
+256,This is Amit Sharma from RBI. We need to verify your account. Please provide OTP received on your phone,1,Phishing,Email,High
+257,"Your OTP for HDFC Bank transaction is 829630. NEVER share OTP with anyone. If not you, call 1800-425-0000",1,Phishing,Chat,High
+258,Insurance policy expiring! Renew now at 40% discount. Click otp-verify.top/update before offer ends tonight,1,Financial Fraud,Email,Medium
+259,Electricity Department: Your power will be cut in 2 hours for non-payment. Pay now: bit.ly/3xK9mP,1,Scam,Email,High
+260,Your performance review for Q3 has been submitted. Feedback shared by Neha Rao,0,Legitimate,WhatsApp,Low
+261,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: bit.ly/3xK9mP,1,Phishing,Email,Medium
+262,Swiggy: Order confirmed! Ahmedabad Kitchen is preparing your food. Track: App,0,Legitimate,Email,Low
+263,"Get instant personal loan of Rs.95,845 in 10 minutes. Only PAN required. Apply: paypal-secure.tk/login",1,Financial Fraud,SMS,High
+264,"Exciting WFH opportunity! Earn Rs.52,492/month from home. No experience needed. Apply: bit.ly/3xK9mP",1,Fake Job,Email,High
+265,Your ICICI Bank credit card statement for October is ready. Log in to NetBanking to view,0,Legitimate,WhatsApp,Low
+266,"Paytm: Your wallet has Rs.19,816 unclaimed reward. Enter UPI PIN to receive: otp-verify.top/update",1,Scam,Chat,High
+267,Your SBI account will be closed in 24 hours. Click otp-verify.top/update to update KYC now,1,Phishing,Chat,Medium
+268,"Jio: Your postpaid bill for January: Rs.10,649. Auto-pay scheduled on 09 Feb 2026",0,Legitimate,WhatsApp,Low
+269,KYC EXPIRED: Your SBI account services will be suspended. Update PAN/Aadhaar at paypal-secure.tk/login,1,Phishing,SMS,High
+270,"Pre-approved loan of Rs.46,609 for you! Minimal documentation. Processing fee Rs.999: bit.ly/3xK9mP",1,Financial Fraud,SMS,High
+271,"BSNL: Your broadband bill for July is Rs.48,397. Pay before 08 Feb 2026 to avoid late fee",0,Legitimate,SMS,Low
+272,Zomato: Your order from Delhi Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Email,Low
+273,Court Notice: A case has been filed against your PAN card. Appear or call +91-9876543210 within 48 hours,1,Impersonation,Chat,Medium
+274,"Income Tax Department: Outstanding tax dues of Rs.30,316 detected. Pay via bit.ly/3xK9mP to avoid arrest",1,Impersonation,Chat,High
+275,"Income Tax Department: Outstanding tax dues of Rs.21,902 detected. Pay via secure-bank-kyc.xyz/verify to avoid arrest",1,Impersonation,SMS,Medium
+276,Flipkart: Your order for boAt Earphones has been confirmed. Order ID: TXN8059996,0,Legitimate,WhatsApp,Low
+277,"Your Flipkart order is stuck. Update address and pay Rs.20,475 at bit.ly/3xK9mP within 6 hours",1,Scam,Chat,Medium
+278,IRDA Notice: Your insurance policy is invalid. Renew immediately at secure-bank-kyc.xyz/verify or face penalty,1,Financial Fraud,Email,High
+279,Myntra: Your return for order #TXN7049771 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+280,"Airtel: Your monthly bill is ready. Amount due: Rs.79,859. Pay by 05 Mar 2026",0,Legitimate,Chat,Low
+281,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Chat,Low
+282,"CONGRATULATIONS! You have WON Rs.61,735 in the Lucky Draw 2025 lucky draw. Claim at secure-bank-kyc.xyz/verify",1,Scam,Email,High
+283,"Your electricity bill for November is Rs.27,486. Due date: 15 Feb 2026. Pay via Yes Bank app",0,Legitimate,WhatsApp,Low
+284,"CONGRATULATIONS! You have WON Rs.28,106 in the Lucky Draw 2025 lucky draw. Claim at secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,High
+285,RTO: Your vehicle registration renewal is due on 12 Feb 2026. Renew at parivahan.gov.in,0,Legitimate,Chat,Low
+286,PNB: Your cheque no. TXN4886002 has been cleared. Funds credited to your account,0,Legitimate,Chat,Low
+287,"Earn Rs.49,295 weekly by doing simple online tasks. Trusted company. Register: otp-verify.top/update",1,Fake Job,Chat,High
+288,"BHIM UPI alert: Rs.40,350 payment request from Yes Bank. Approve at paypal-secure.tk/login or it will expire",1,Phishing,SMS,High
+289,"Paytm: Your wallet has Rs.66,046 unclaimed reward. Enter UPI PIN to receive: secure-bank-kyc.xyz/verify",1,Scam,SMS,High
+290,TRAI: Your mobile number will be deactivated in 24 hours for illegal usage. Call 1800-425-0000,1,Impersonation,Email,High
+291,Your ICICI Bank credit card statement for October is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+292,"Star Health: Your claim for Rs.16,549 has been approved. Credit within 7 working days",0,Legitimate,Chat,Low
+293,"ICICI Bank: Your FD of Rs.26,090 has been renewed for 12 months at 8.3% p.a.",0,Legitimate,SMS,Low
+294,"Your SBI credit card was used for Rs.54,403 at an unknown location. Dispute at otp-verify.top/update",1,Phishing,Email,High
+295,"Your OTP for Yes Bank transaction is 801534. NEVER share OTP with anyone. If not you, call +91-9876543210",1,Phishing,SMS,High
+296,"Dear customer, your Axis Bank EMI of Rs.58,914 will be auto-debited on 27 Jan 2026",0,Legitimate,Email,Low
+297,Flipkart: Your order for Samsung Galaxy S24 has been confirmed. Order ID: TXN7565123,0,Legitimate,WhatsApp,Low
+298,Your Yes Bank credit card statement for November is ready. Log in to NetBanking to view,0,Legitimate,SMS,Low
+299,"ALERT: Unauthorized transaction of Rs.96,491 detected on your Yes Bank account. Call 1800-XXX-XXXX immediately",1,Phishing,WhatsApp,High
+300,"Hello, I am a police officer. There is a complaint against your number. Call back: +91-8800123456",1,Impersonation,Email,Medium
+301,"Jio: Your postpaid bill for September: Rs.22,304. Auto-pay scheduled on 11 Feb 2026",0,Legitimate,SMS,Low
+302,"Airtel: Your monthly bill is ready. Amount due: Rs.82,258. Pay by 25 Jan 2026",0,Legitimate,Chat,Low
+303,RTO: Your vehicle registration renewal is due on 22 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,SMS,Low
+304,OTP for your Kotak Bank login: 829560. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,Email,Low
+305,IT Alert: Scheduled maintenance on 16 Feb 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,WhatsApp,Low
+306,Your ICICI Bank credit card statement for April is ready. Log in to NetBanking to view,0,Legitimate,SMS,Low
+307,IRDA Notice: Your insurance policy is invalid. Renew immediately at paypal-secure.tk/login or face penalty,1,Financial Fraud,SMS,Medium
+308,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: otp-verify.top/update,1,Fake Job,Chat,High
+309,Zomato: Your order from Bangalore Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Email,Low
+310,"Enter OTP 198820 to complete your Axis Bank fund transfer of Rs.46,064. Valid 5 mins",1,Phishing,Chat,High
+311,"Your PNB credit card was used for Rs.64,954 at an unknown location. Dispute at secure-bank-kyc.xyz/verify",1,Phishing,SMS,Medium
+312,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Chat,Low
+313,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: secure-bank-kyc.xyz/verify,1,Phishing,WhatsApp,Medium
+314,"Google Pay offer: Refer 3 friends and get Rs.61,955 instantly. Register: paypal-secure.tk/login",1,Scam,Email,High
+315,NSDL: Your PAN TXN2570468 is successfully updated with new mobile number,0,Legitimate,Chat,Low
+316,Reminder: Your leave application for 04 Feb 2026 has been approved by your manager,0,Legitimate,SMS,Low
+317,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,SMS,Low
+318,"Exciting WFH opportunity! Earn Rs.84,456/month from home. No experience needed. Apply: bit.ly/3xK9mP",1,Fake Job,SMS,High
+319,"ALERT: Unauthorized transaction of Rs.85,023 detected on your SBI account. Call +91-8800123456 immediately",1,Phishing,Email,Medium
+320,"Your Flipkart order is stuck. Update address and pay Rs.38,827 at bit.ly/3xK9mP within 6 hours",1,Scam,SMS,High
+321,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,WhatsApp,Low
+322,Your performance review for Q3 has been submitted. Feedback shared by Neha Rao,0,Legitimate,Email,Low
+323,"Pre-approved loan of Rs.65,427 for you! Minimal documentation. Processing fee Rs.999: paypal-secure.tk/login",1,Financial Fraud,Chat,Medium
+324,"Earn Rs.56,350 weekly by doing simple online tasks. Trusted company. Register: paypal-secure.tk/login",1,Fake Job,SMS,High
+325,"I am HR from Accenture India. You are selected for a job. Send Rs.68,607 registration fee to proceed",1,Fake Job,Email,High
+326,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: bit.ly/3xK9mP,1,Scam,SMS,High
+327,"Hi, I am calling from Yes Bank customer care. Your account is at risk. Please share your card details",1,Phishing,SMS,High
+328,"Your Bank of Baroda account was debited Rs.76,438 on 19 Jan 2026. Available balance: Rs.40,840",0,Legitimate,SMS,Low
+329,"Your SIM swap OTP is 630573. If you did not request this, call +91-9876543210 NOW",1,Phishing,SMS,High
+330,"Your Yes Bank account was debited Rs.80,958 on 20 Jan 2026. Available balance: Rs.44,868",0,Legitimate,Chat,Low
+331,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,WhatsApp,High
+332,Reminder: Your leave application for 09 Mar 2026 has been approved by your manager,0,Legitimate,WhatsApp,Low
+333,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: otp-verify.top/update,1,Scam,SMS,High
+334,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Email,Low
+335,"Your loan application approved! Disburse Rs.55,872 today by paying Rs.3,672 fee: 1800-425-0000",1,Financial Fraud,WhatsApp,High
+336,Swiggy: Order confirmed! Mumbai Kitchen is preparing your food. Track: App,0,Legitimate,WhatsApp,Low
+337,Zomato: Your order from Bangalore Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Chat,Low
+338,Voter ID: Your electoral roll entry has been verified for 2023 elections,0,Legitimate,Chat,Low
+339,Myntra: Your return for order #TXN5434785 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+340,"Pre-approved loan of Rs.57,501 for you! Minimal documentation. Processing fee Rs.999: bit.ly/3xK9mP",1,Financial Fraud,SMS,High
+341,"Fee reminder: Your VIT Vellore semester fee of Rs.40,039 is due on 02 Feb 2026",0,Legitimate,Email,Low
+342,"Income Tax Department: Outstanding tax dues of Rs.77,138 detected. Pay via secure-bank-kyc.xyz/verify to avoid arrest",1,Impersonation,WhatsApp,High
+343,KYC EXPIRED: Your Axis Bank account services will be suspended. Update PAN/Aadhaar at bit.ly/3xK9mP,1,Phishing,Chat,High
+344,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: paypal-secure.tk/login,1,Fake Job,Chat,High
+345,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,SMS,Medium
+346,"Your electricity bill for February is Rs.60,063. Due date: 30 Jan 2026. Pay via Yes Bank app",0,Legitimate,SMS,Low
+347,Your exam hall ticket for UPSC Mains is available. Download from official portal,0,Legitimate,Chat,Low
+348,Bank of Baroda: Your cheque no. TXN9634963 has been cleared. Funds credited to your account,0,Legitimate,Chat,Low
+349,"Your OTP for Axis Bank transaction is 613234. NEVER share OTP with anyone. If not you, call +91-8800123456",1,Phishing,Chat,High
+350,"Exciting WFH opportunity! Earn Rs.75,262/month from home. No experience needed. Apply: secure-bank-kyc.xyz/verify",1,Fake Job,Chat,High
+351,"Amazon Grand Offer: You won an iPhone 15 and Rs.59,745 cash. Collect at otp-verify.top/update",1,Scam,WhatsApp,High
+352,"Pre-approved loan of Rs.88,788 for you! Minimal documentation. Processing fee Rs.999: secure-bank-kyc.xyz/verify",1,Financial Fraud,WhatsApp,High
+353,"Your OTP for ICICI Bank transaction is 847362. NEVER share OTP with anyone. If not you, call 1800-XXX-XXXX",1,Phishing,WhatsApp,Medium
+354,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: bit.ly/3xK9mP,1,Phishing,Email,High
+355,"Exciting WFH opportunity! Earn Rs.60,405/month from home. No experience needed. Apply: paypal-secure.tk/login",1,Fake Job,WhatsApp,High
+356,"Get instant personal loan of Rs.21,678 in 10 minutes. Only PAN required. Apply: bit.ly/3xK9mP",1,Financial Fraud,Email,Medium
+357,"Data entry job from home: Earn Rs.34,317 daily. Only Rs.999 registration fee. Apply: secure-bank-kyc.xyz/verify",1,Fake Job,WhatsApp,High
+358,"Reminder: Your health insurance premium of Rs.96,232 is due on 21 Jan 2026. Pay to avoid lapse",0,Legitimate,WhatsApp,Low
+359,"Your Kotak Bank account was debited Rs.91,450 on 04 Mar 2026. Available balance: Rs.42,415",0,Legitimate,Email,Low
+360,"Paytm: Your wallet has Rs.57,840 unclaimed reward. Enter UPI PIN to receive: otp-verify.top/update",1,Scam,Chat,High
+361,IndiGo: Your flight SG-108 on 24 Feb 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,Email,Low
+362,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,WhatsApp,Low
+363,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,WhatsApp,Low
+364,Zomato: Your order from Ahmedabad Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,SMS,Low
+365,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,SMS,Low
+366,"Star Health: Your claim for Rs.52,968 has been approved. Credit within 7 working days",0,Legitimate,Chat,Low
+367,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Email,Low
+368,"Reminder: Your health insurance premium of Rs.9,155 is due on 02 Mar 2026. Pay to avoid lapse",0,Legitimate,Email,Low
+369,"Your Kotak Bank account was debited Rs.48,156 on 24 Feb 2026. Available balance: Rs.31,143",0,Legitimate,Email,Low
+370,IT Alert: Scheduled maintenance on 28 Feb 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,Email,Low
+371,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,SMS,Low
+372,"Hi, I am calling from Yes Bank customer care. Your account is at risk. Please share your card details",1,Phishing,Chat,High
+373,"Your Yes Bank account was debited Rs.25,646 on 22 Jan 2026. Available balance: Rs.44,783",0,Legitimate,Email,Low
+374,"Your OTP for ICICI Bank transaction is 903531. NEVER share OTP with anyone. If not you, call +91-9876543210",1,Phishing,Email,High
+375,Reminder: Your leave application for 27 Feb 2026 has been approved by your manager,0,Legitimate,Chat,Low
+376,KYC EXPIRED: Your SBI account services will be suspended. Update PAN/Aadhaar at otp-verify.top/update,1,Phishing,Email,High
+377,"Yes Bank: Your FD of Rs.69,517 has been renewed for 12 months at 7.1% p.a.",0,Legitimate,WhatsApp,Low
+378,"HDFC Bank: Your account XXXX1025 has been credited with Rs.2,209 via NEFT on 24 Jan 2026",0,Legitimate,Chat,Low
+379,"India Post: Your parcel is held at customs. Pay Rs.51,040 clearance fee: bit.ly/3xK9mP",1,Scam,Email,High
+380,"Amazon Grand Offer: You won an iPhone 15 and Rs.67,829 cash. Collect at paypal-secure.tk/login",1,Scam,SMS,Medium
+381,Result declared for JEE Advanced. Check your result at the official website,0,Legitimate,Chat,Low
+382,"Ola: Your ride has been confirmed. Driver: Neha Rao, Vehicle: TXN9802658",0,Legitimate,Email,Low
+383,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN7500366,0,Legitimate,WhatsApp,Low
+384,"Your SIM swap OTP is 125151. If you did not request this, call +91-9876543210 NOW",1,Phishing,WhatsApp,Medium
+385,"Flipkart Spin and Win: Congratulations! You won Rs.96,442 voucher. Redeem within 24 hrs: paypal-secure.tk/login",1,Scam,Chat,High
+386,IRCTC: Your ticket for Shatabdi Express on 16 Feb 2026 is confirmed. PNR: TXN8633369,0,Legitimate,SMS,Low
+387,"Axis Bank: Your account XXXX3511 has been credited with Rs.60,169 via NEFT on 02 Feb 2026",0,Legitimate,SMS,Low
+388,"Ola: Your ride has been confirmed. Driver: Priya Verma, Vehicle: TXN3498140",0,Legitimate,SMS,Low
+389,Your exam hall ticket for NEET UG is available. Download from official portal,0,Legitimate,Email,Low
+390,URGENT: Your Kotak Bank account has been SUSPENDED. Verify your OTP immediately at otp-verify.top/update to restore access,1,Phishing,Email,Medium
+391,"Ola: Your ride has been confirmed. Driver: Amit Sharma, Vehicle: TXN7910492",0,Legitimate,Chat,Low
+392,Axis Bank Security Team: Your account needs re-verification. Failure will result in blocking. Go to otp-verify.top/update,1,Phishing,Email,Medium
+393,"I am HR from Infosys. You are selected for a job. Send Rs.92,303 registration fee to proceed",1,Fake Job,SMS,High
+394,RTO: Your vehicle registration renewal is due on 21 Feb 2026. Renew at parivahan.gov.in,0,Legitimate,Email,Low
+395,Your admission to VIT Vellore for MCA is confirmed. Report on 15 Feb 2026,0,Legitimate,WhatsApp,Low
+396,Your exam hall ticket for GATE 2025 is available. Download from official portal,0,Legitimate,WhatsApp,Low
+397,MakeMyTrip: Hotel booking confirmed for 17 Jan 2026. Booking ID: TXN8037768,0,Legitimate,Email,Low
+398,Jio: Free 5G upgrade available. Complete verification at paypal-secure.tk/login to activate,1,Smishing,Chat,High
+399,"Dear Customer, your HDFC Bank NetBanking password has expired. Reset now: secure-bank-kyc.xyz/verify",1,Phishing,Email,High
+400,"BHIM UPI alert: Rs.11,612 payment request from HDFC Bank. Approve at secure-bank-kyc.xyz/verify or it will expire",1,Phishing,Email,Medium
+401,"Airtel: Your monthly bill is ready. Amount due: Rs.49,856. Pay by 18 Jan 2026",0,Legitimate,SMS,Low
+402,RBI Mandate: All bank accounts must link Aadhaar by 20 Jan 2026. Update at otp-verify.top/update to avoid deactivation,1,Phishing,Email,Medium
+403,"Your SBI credit card was used for Rs.8,950 at an unknown location. Dispute at bit.ly/3xK9mP",1,Phishing,WhatsApp,High
+404,Swiggy: Order confirmed! Chennai Kitchen is preparing your food. Track: App,0,Legitimate,Chat,Low
+405,MakeMyTrip: Hotel booking confirmed for 11 Feb 2026. Booking ID: TXN5191766,0,Legitimate,Chat,Low
+406,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,Chat,High
+407,Apollo: Your OPD appointment with Dr. Neha Rao is confirmed for 13 Feb 2026 at 14:00 AM,0,Legitimate,Chat,Low
+408,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.32,594. Contact +91-9876543210 to claim",1,Scam,Chat,Medium
+409,"Paytm: Your wallet has Rs.56,675 unclaimed reward. Enter UPI PIN to receive: otp-verify.top/update",1,Scam,WhatsApp,High
+410,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,Email,Low
+411,"Your Axis Bank account was debited Rs.70,313 on 14 Jan 2026. Available balance: Rs.8,334",0,Legitimate,Chat,Low
+412,Kotak Bank: Your cheque no. TXN9371046 has been cleared. Funds credited to your account,0,Legitimate,SMS,Low
+413,"Your electricity bill for September is Rs.5,257. Due date: 24 Jan 2026. Pay via Axis Bank app",0,Legitimate,Email,Low
+414,Your ICICI Bank credit card statement for March is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+415,"Ola: Your ride has been confirmed. Driver: Rahul Gupta, Vehicle: TXN1508917",0,Legitimate,Email,Low
+416,WARNING: Your Kotak Bank account login was attempted from Mumbai. Verify at secure-bank-kyc.xyz/verify within 2 hours,1,Phishing,Email,High
+417,Passport Office: Your passport application TXN7052003 is under police verification,0,Legitimate,Email,Low
+418,Jio: Free 5G upgrade available. Complete verification at paypal-secure.tk/login to activate,1,Smishing,Email,High
+419,Reminder: Your leave application for 26 Feb 2026 has been approved by your manager,0,Legitimate,Chat,Low
+420,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-XXX-XXXX",1,Impersonation,SMS,High
+421,"ALERT: Unauthorized transaction of Rs.46,339 detected on your Axis Bank account. Call 1800-425-0000 immediately",1,Phishing,Chat,Medium
+422,NSDL: Your PAN TXN1018934 is successfully updated with new mobile number,0,Legitimate,Email,Low
+423,"EPFO: Your PF withdrawal of Rs.54,000 has been processed. Credit in 3-5 working days",0,Legitimate,Chat,Low
+424,"Exciting WFH opportunity! Earn Rs.34,723/month from home. No experience needed. Apply: bit.ly/3xK9mP",1,Fake Job,SMS,High
+425,"EPFO: Your PF withdrawal of Rs.18,480 has been processed. Credit in 3-5 working days",0,Legitimate,Email,Low
+426,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Email,Low
+427,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: bit.ly/3xK9mP,1,Scam,Email,High
+428,"Paytm: Your wallet has Rs.87,358 unclaimed reward. Enter UPI PIN to receive: paypal-secure.tk/login",1,Scam,SMS,High
+429,"Your loan application approved! Disburse Rs.83,209 today by paying Rs.45,125 fee: +91-9876543210",1,Financial Fraud,Email,High
+430,"BHIM UPI alert: Rs.16,126 payment request from HDFC Bank. Approve at bit.ly/3xK9mP or it will expire",1,Phishing,Chat,Medium
+431,Your Kotak Bank credit card statement for May is ready. Log in to NetBanking to view,0,Legitimate,Chat,Low
+432,Swiggy: Order confirmed! Chennai Kitchen is preparing your food. Track: App,0,Legitimate,Chat,Low
+433,"Your salary for April has been credited to your account. Amount: Rs.8,552",0,Legitimate,Chat,Low
+434,Your performance review for Q3 has been submitted. Feedback shared by Anjali Singh,0,Legitimate,WhatsApp,Low
+435,"Fee reminder: Your IIT Delhi semester fee of Rs.73,316 is due on 20 Feb 2026",0,Legitimate,Email,Low
+436,"Get instant personal loan of Rs.87,880 in 10 minutes. Only PAN required. Apply: paypal-secure.tk/login",1,Financial Fraud,Chat,High
+437,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: secure-bank-kyc.xyz/verify,1,Phishing,SMS,High
+438,"India Post: Your parcel is held at customs. Pay Rs.97,585 clearance fee: paypal-secure.tk/login",1,Scam,WhatsApp,High
+439,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Chat,Low
+440,IRDA Notice: Your insurance policy is invalid. Renew immediately at otp-verify.top/update or face penalty,1,Financial Fraud,WhatsApp,High
+441,"Dear Customer, your PNB NetBanking password has expired. Reset now: paypal-secure.tk/login",1,Phishing,WhatsApp,High
+442,"Hi, I am calling from PNB customer care. Your account is at risk. Please share your card details",1,Phishing,Chat,High
+443,Practo: Your prescription has been shared by Dr. Priya Verma. View in Practo app,0,Legitimate,Chat,Low
+444,"PhonePe Cashback: You are eligible for Rs.35,671 cashback. Scan QR or visit secure-bank-kyc.xyz/verify",1,Smishing,Email,High
+445,"ICICI Bank: Thank you for your payment of Rs.35,962. Reference no: TXN4715138",0,Legitimate,Email,Low
+446,"Your SIM swap OTP is 161437. If you did not request this, call +91-9876543210 NOW",1,Phishing,WhatsApp,Medium
+447,"PhonePe Cashback: You are eligible for Rs.45,058 cashback. Scan QR or visit bit.ly/3xK9mP",1,Smishing,Email,High
+448,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.86,508. Contact 1800-425-0000 to claim",1,Scam,WhatsApp,High
+449,Income Tax: Your ITR for AY 2025 has been successfully filed. Acknowledgement: TXN7699071,0,Legitimate,Email,Low
+450,"Google Pay offer: Refer 3 friends and get Rs.22,579 instantly. Register: secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,Medium
+451,"ALERT: Unauthorized transaction of Rs.41,562 detected on your PNB account. Call +91-8800123456 immediately",1,Phishing,Chat,High
+452,"PhonePe Cashback: You are eligible for Rs.71,178 cashback. Scan QR or visit paypal-secure.tk/login",1,Smishing,Chat,High
+453,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.70,221 or update: paypal-secure.tk/login",1,Smishing,SMS,High
+454,"Your salary for April has been credited to your account. Amount: Rs.2,119",0,Legitimate,WhatsApp,Low
+455,Swiggy: Order confirmed! Delhi Kitchen is preparing your food. Track: App,0,Legitimate,SMS,Low
+456,URGENT: Your Bank of Baroda account has been SUSPENDED. Verify your OTP immediately at paypal-secure.tk/login to restore access,1,Phishing,Email,Medium
+457,"Your salary for February has been credited to your account. Amount: Rs.48,843",0,Legitimate,Email,Low
+458,IRCTC: Your ticket for Vande Bharat on 02 Mar 2026 is confirmed. PNR: TXN4247214,0,Legitimate,SMS,Low
+459,"Google Pay offer: Refer 3 friends and get Rs.33,702 instantly. Register: otp-verify.top/update",1,Scam,Chat,High
+460,RBI Mandate: All bank accounts must link Aadhaar by 18 Feb 2026. Update at secure-bank-kyc.xyz/verify to avoid deactivation,1,Phishing,Chat,Medium
+461,Your Bank of Baroda credit card statement for October is ready. Log in to NetBanking to view,0,Legitimate,SMS,Low
+462,"Amazon Grand Offer: You won an iPhone 15 and Rs.3,262 cash. Collect at secure-bank-kyc.xyz/verify",1,Scam,Email,Medium
+463,"Exciting WFH opportunity! Earn Rs.37,017/month from home. No experience needed. Apply: paypal-secure.tk/login",1,Fake Job,WhatsApp,High
+464,IRCTC: Your ticket for Shatabdi Express on 23 Feb 2026 is confirmed. PNR: TXN2071634,0,Legitimate,WhatsApp,Low
+465,RBI Mandate: All bank accounts must link Aadhaar by 19 Jan 2026. Update at bit.ly/3xK9mP to avoid deactivation,1,Phishing,Email,Medium
+466,"BHIM UPI alert: Rs.32,084 payment request from ICICI Bank. Approve at otp-verify.top/update or it will expire",1,Phishing,SMS,High
+467,"Get instant personal loan of Rs.36,502 in 10 minutes. Only PAN required. Apply: bit.ly/3xK9mP",1,Financial Fraud,Email,Medium
+468,One-Time Password (OTP) for verifying your mobile number is 593670. Valid for 10 mins only.,1,Phishing,Chat,High
+469,KYC EXPIRED: Your SBI account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,SMS,High
+470,MakeMyTrip: Hotel booking confirmed for 02 Feb 2026. Booking ID: TXN6134852,0,Legitimate,SMS,Low
+471,Your admission to BITS Pilani for MBA Finance is confirmed. Report on 24 Feb 2026,0,Legitimate,Chat,Low
+472,This is Amit Sharma from RBI. We need to verify your account. Please provide OTP received on your phone,1,Phishing,Chat,High
+473,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-XXX-XXXX,1,Impersonation,Chat,High
+474,"Your HDFC Bank account was debited Rs.62,609 on 30 Jan 2026. Available balance: Rs.43,280",0,Legitimate,Email,Low
+475,"Dear Customer, your Kotak Bank NetBanking password has expired. Reset now: bit.ly/3xK9mP",1,Phishing,WhatsApp,High
+476,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Email,Low
+477,"Enter OTP 213666 to complete your SBI fund transfer of Rs.49,190. Valid 5 mins",1,Phishing,SMS,Medium
+478,Insurance policy expiring! Renew now at 40% discount. Click secure-bank-kyc.xyz/verify before offer ends tonight,1,Financial Fraud,Chat,High
+479,MakeMyTrip: Hotel booking confirmed for 22 Feb 2026. Booking ID: TXN8169593,0,Legitimate,Chat,Low
+480,"Amazon Grand Offer: You won an iPhone 15 and Rs.37,809 cash. Collect at paypal-secure.tk/login",1,Scam,SMS,Medium
+481,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,Chat,High
+482,Your PAN card has been dispatched. Expected delivery: 24 Feb 2026. Track at uidai.gov.in,0,Legitimate,WhatsApp,Low
+483,Insurance policy expiring! Renew now at 40% discount. Click paypal-secure.tk/login before offer ends tonight,1,Financial Fraud,Email,High
+484,IRCTC: Your ticket for Shatabdi Express on 09 Mar 2026 is confirmed. PNR: TXN4728661,0,Legitimate,Email,Low
+485,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Chat,Low
+486,Your order #TXN2501145 from Amazon has been shipped. Expected delivery: 09 Feb 2026,0,Legitimate,SMS,Low
+487,Your Kotak Bank credit card statement for October is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+488,Court Notice: A case has been filed against your PAN card. Appear or call +91-9876543210 within 48 hours,1,Impersonation,Chat,High
+489,Myntra: Your return for order #TXN9374127 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+490,IRCTC: Your ticket for Duronto Express on 18 Feb 2026 is confirmed. PNR: TXN2786964,0,Legitimate,Email,Low
+491,"Flipkart Spin and Win: Congratulations! You won Rs.83,156 voucher. Redeem within 24 hrs: bit.ly/3xK9mP",1,Scam,SMS,High
+492,Your order #TXN6815916 from Amazon has been shipped. Expected delivery: 23 Feb 2026,0,Legitimate,WhatsApp,Low
+493,Your performance review for Q1 has been submitted. Feedback shared by Rahul Gupta,0,Legitimate,WhatsApp,Low
+494,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: paypal-secure.tk/login,1,Scam,WhatsApp,High
+495,"KBC Lottery: Your number selected for Rs.60,955 prize. Call KBC agent at 1800-XXX-XXXX now",1,Scam,Email,Medium
+496,Court Notice: A case has been filed against your PAN card. Appear or call 1800-425-0000 within 48 hours,1,Impersonation,WhatsApp,High
+497,"Dear customer, your SBI EMI of Rs.81,127 will be auto-debited on 02 Mar 2026",0,Legitimate,SMS,Low
+498,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,Chat,High
+499,"Reminder: Your health insurance premium of Rs.4,328 is due on 04 Mar 2026. Pay to avoid lapse",0,Legitimate,SMS,Low
+500,"Exciting WFH opportunity! Earn Rs.58,954/month from home. No experience needed. Apply: bit.ly/3xK9mP",1,Fake Job,Chat,High
+501,PNB Security Team: Your account needs re-verification. Failure will result in blocking. Go to otp-verify.top/update,1,Phishing,Email,High
+502,"Your Kotak Bank account was debited Rs.41,754 on 04 Feb 2026. Available balance: Rs.27,860",0,Legitimate,Chat,Low
+503,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.30,100 or update: bit.ly/3xK9mP",1,Smishing,Email,Medium
+504,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: paypal-secure.tk/login,1,Fake Job,Email,High
+505,IRCTC: Your ticket for Rajdhani Express on 03 Feb 2026 is confirmed. PNR: TXN6378128,0,Legitimate,Chat,Low
+506,Zomato: Your order from Pune Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,SMS,Low
+507,Your order #TXN9652307 from Amazon has been shipped. Expected delivery: 26 Feb 2026,0,Legitimate,Email,Low
+508,"HDFC Bank: Your FD of Rs.90,253 has been renewed for 12 months at 7.9% p.a.",0,Legitimate,Chat,Low
+509,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Email,Low
+510,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Chat,Low
+511,"Paytm: Your wallet has Rs.77,422 unclaimed reward. Enter UPI PIN to receive: paypal-secure.tk/login",1,Scam,WhatsApp,Medium
+512,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN9559875,0,Legitimate,SMS,Low
+513,Swiggy: Order confirmed! Kolkata Kitchen is preparing your food. Track: App,0,Legitimate,WhatsApp,Low
+514,"Ola: Your ride has been confirmed. Driver: Vikram Patel, Vehicle: TXN5997287",0,Legitimate,SMS,Low
+515,"Your electricity bill for September is Rs.82,098. Due date: 11 Feb 2026. Pay via Yes Bank app",0,Legitimate,Email,Low
+516,Team meeting scheduled for 27 Feb 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,Email,Low
+517,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Email,Low
+518,"BSNL: Your broadband bill for March is Rs.43,161. Pay before 12 Jan 2026 to avoid late fee",0,Legitimate,SMS,Low
+519,Reminder: Your leave application for 23 Feb 2026 has been approved by your manager,0,Legitimate,Chat,Low
+520,KYC EXPIRED: Your Bank of Baroda account services will be suspended. Update PAN/Aadhaar at otp-verify.top/update,1,Phishing,SMS,High
+521,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Email,Low
+522,"LIC: Unclaimed bonus of Rs.71,864 in your policy. Claim before 26 Feb 2026: paypal-secure.tk/login",1,Scam,Email,Medium
+523,"BHIM UPI alert: Rs.43,774 payment request from PNB. Approve at secure-bank-kyc.xyz/verify or it will expire",1,Phishing,SMS,High
+524,"Your PNB account was debited Rs.55,150 on 12 Feb 2026. Available balance: Rs.26,193",0,Legitimate,Email,Low
+525,"BSNL: Your broadband bill for December is Rs.19,264. Pay before 17 Feb 2026 to avoid late fee",0,Legitimate,SMS,Low
+526,Vi: Congratulations! Your number won a free smartphone. Claim at otp-verify.top/update,1,Scam,Email,High
+527,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: otp-verify.top/update,1,Fake Job,Email,High
+528,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: secure-bank-kyc.xyz/verify,1,Phishing,WhatsApp,High
+529,"Dear Customer, your SBI NetBanking password has expired. Reset now: otp-verify.top/update",1,Phishing,Chat,High
+530,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,WhatsApp,High
+531,"Your HDFC Bank credit card was used for Rs.15,465 at an unknown location. Dispute at secure-bank-kyc.xyz/verify",1,Phishing,Email,High
+532,Swiggy: Order confirmed! Chennai Kitchen is preparing your food. Track: App,0,Legitimate,WhatsApp,Low
+533,"Reminder: Your health insurance premium of Rs.74,548 is due on 12 Feb 2026. Pay to avoid lapse",0,Legitimate,Email,Low
+534,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,SMS,Low
+535,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call +91-8800123456,1,Impersonation,Email,Medium
+536,Your admission to IIT Bombay for M.Tech AI is confirmed. Report on 01 Feb 2026,0,Legitimate,SMS,Low
+537,This is Rahul Gupta from RBI. We need to verify your account. Please provide OTP received on your phone,1,Phishing,Email,High
+538,IRCTC: Your ticket for Rajdhani Express on 19 Jan 2026 is confirmed. PNR: TXN7224257,0,Legitimate,SMS,Low
+539,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN3572249,0,Legitimate,Chat,Low
+540,Swiggy: Order confirmed! Kolkata Kitchen is preparing your food. Track: App,0,Legitimate,WhatsApp,Low
+541,One-Time Password (OTP) for verifying your mobile number is 292037. Valid for 10 mins only.,1,Phishing,Email,Medium
+542,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN4300755,0,Legitimate,Chat,Low
+543,OTP for your PNB login: 937642. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,SMS,Low
+544,Your PAN card has been dispatched. Expected delivery: 23 Jan 2026. Track at uidai.gov.in,0,Legitimate,Chat,Low
+545,"Your Kotak Bank account was debited Rs.42,303 on 23 Feb 2026. Available balance: Rs.20,531",0,Legitimate,SMS,Low
+546,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call +91-8800123456,1,Impersonation,Chat,High
+547,NSDL: Your PAN TXN6280372 is successfully updated with new mobile number,0,Legitimate,Chat,Low
+548,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,WhatsApp,Low
+549,IRCTC: Your ticket for Duronto Express on 07 Feb 2026 is confirmed. PNR: TXN3822234,0,Legitimate,Chat,Low
+550,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,SMS,Low
+551,IndiGo: Your flight 6E-204 on 24 Jan 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,WhatsApp,Low
+552,WARNING: Your SBI account login was attempted from Pune. Verify at paypal-secure.tk/login within 2 hours,1,Phishing,WhatsApp,High
+553,FedEx: Package from Pune held at warehouse. Confirm delivery details: secure-bank-kyc.xyz/verify,1,Scam,Email,Medium
+554,"Your Bank of Baroda credit card was used for Rs.4,659 at an unknown location. Dispute at secure-bank-kyc.xyz/verify",1,Phishing,WhatsApp,High
+555,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,Email,Low
+556,"Ola: Your ride has been confirmed. Driver: Rahul Gupta, Vehicle: TXN7014194",0,Legitimate,Email,Low
+557,OTP for your Axis Bank login: 851720. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,SMS,Low
+558,FedEx: Package from Pune held at warehouse. Confirm delivery details: bit.ly/3xK9mP,1,Scam,Email,Medium
+559,Your performance review for Q3 has been submitted. Feedback shared by Vikram Patel,0,Legitimate,Chat,Low
+560,"Your SIM swap OTP is 651567. If you did not request this, call +91-8800123456 NOW",1,Phishing,Chat,Medium
+561,"I am HR from Infosys. You are selected for a job. Send Rs.60,385 registration fee to proceed",1,Fake Job,Chat,Medium
+562,Voter ID: Your electoral roll entry has been verified for 2025 elections,0,Legitimate,SMS,Low
+563,"Pre-approved loan of Rs.74,374 for you! Minimal documentation. Processing fee Rs.999: bit.ly/3xK9mP",1,Financial Fraud,Email,High
+564,"Airtel: Your monthly bill is ready. Amount due: Rs.77,944. Pay by 27 Feb 2026",0,Legitimate,Chat,Low
+565,"Reminder: Your health insurance premium of Rs.48,296 is due on 17 Feb 2026. Pay to avoid lapse",0,Legitimate,SMS,Low
+566,"Your loan application approved! Disburse Rs.12,366 today by paying Rs.14,361 fee: +91-9876543210",1,Financial Fraud,WhatsApp,Medium
+567,"Income Tax Department: Outstanding tax dues of Rs.2,602 detected. Pay via otp-verify.top/update to avoid arrest",1,Impersonation,Email,High
+568,"BSNL: Your broadband bill for June is Rs.54,627. Pay before 08 Feb 2026 to avoid late fee",0,Legitimate,Chat,Low
+569,RBI Mandate: All bank accounts must link Aadhaar by 02 Feb 2026. Update at otp-verify.top/update to avoid deactivation,1,Phishing,Chat,High
+570,Team meeting scheduled for 11 Feb 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,WhatsApp,Low
+571,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.78,761. Contact 1800-425-0000 to claim",1,Scam,Email,High
+572,"Yes Bank: Your FD of Rs.29,402 has been renewed for 12 months at 6.6% p.a.",0,Legitimate,SMS,Low
+573,OTP for your ICICI Bank login: 287664. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,SMS,Low
+574,"You have received Rs.83,651 from unknown sender on UPI. Confirm at secure-bank-kyc.xyz/verify within 1 hour",1,Scam,Email,High
+575,"Exciting WFH opportunity! Earn Rs.35,163/month from home. No experience needed. Apply: otp-verify.top/update",1,Fake Job,SMS,Medium
+576,Myntra: Your return for order #TXN2074992 has been approved. Refund in 5-7 business days,0,Legitimate,Chat,Low
+577,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call +91-9876543210,1,Impersonation,WhatsApp,Medium
+578,Your exam hall ticket for JEE Advanced is available. Download from official portal,0,Legitimate,SMS,Low
+579,"HDFC Bank: Your FD of Rs.57,961 has been renewed for 12 months at 7.8% p.a.",0,Legitimate,SMS,Low
+580,"Your Flipkart order is stuck. Update address and pay Rs.10,661 at paypal-secure.tk/login within 6 hours",1,Scam,Chat,High
+581,"CONGRATULATIONS! You have WON Rs.97,301 in the Flipkart lucky draw. Claim at bit.ly/3xK9mP",1,Scam,Email,High
+582,Insurance policy expiring! Renew now at 40% discount. Click paypal-secure.tk/login before offer ends tonight,1,Financial Fraud,Chat,High
+583,KYC EXPIRED: Your Axis Bank account services will be suspended. Update PAN/Aadhaar at otp-verify.top/update,1,Phishing,Email,Medium
+584,Your exam hall ticket for UPSC Mains is available. Download from official portal,0,Legitimate,WhatsApp,Low
+585,Flipkart: Your order for Kurta Set has been confirmed. Order ID: TXN1961870,0,Legitimate,WhatsApp,Low
+586,RTO: Your vehicle registration renewal is due on 27 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,Email,Low
+587,Practo: Your prescription has been shared by Dr. Amit Sharma. View in Practo app,0,Legitimate,Chat,Low
+588,Electricity Department: Your power will be cut in 2 hours for non-payment. Pay now: otp-verify.top/update,1,Scam,SMS,High
+589,"Star Health: Your claim for Rs.66,383 has been approved. Credit within 7 working days",0,Legitimate,SMS,Low
+590,UIDAI: Your Aadhaar has been suspended due to suspicious activity. Verify at secure-bank-kyc.xyz/verify urgently,1,Phishing,SMS,Medium
+591,"Earn Rs.73,920 weekly by doing simple online tasks. Trusted company. Register: paypal-secure.tk/login",1,Fake Job,Email,High
+592,RTO: Your vehicle registration renewal is due on 25 Feb 2026. Renew at parivahan.gov.in,0,Legitimate,SMS,Low
+593,Your PAN card has been dispatched. Expected delivery: 25 Feb 2026. Track at uidai.gov.in,0,Legitimate,Email,Low
+594,Apollo: Your OPD appointment with Dr. Anjali Singh is confirmed for 17 Jan 2026 at 14:00 PM,0,Legitimate,Email,Low
+595,Your ICICI Bank account will be closed in 24 hours. Click paypal-secure.tk/login to update KYC now,1,Phishing,SMS,High
+596,"India Post: Your parcel is held at customs. Pay Rs.15,558 clearance fee: bit.ly/3xK9mP",1,Scam,Chat,High
+597,Flipkart: Your order for Laptop Stand has been confirmed. Order ID: TXN6367876,0,Legitimate,SMS,Low
+598,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Email,Low
+599,Zomato: Your order from Mumbai Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,SMS,Low
+600,Your performance review for Q2 has been submitted. Feedback shared by Vikram Patel,0,Legitimate,Chat,Low
+601,Jio: Free 5G upgrade available. Complete verification at paypal-secure.tk/login to activate,1,Smishing,Email,High
+602,Your order #TXN7228508 from Amazon has been shipped. Expected delivery: 27 Jan 2026,0,Legitimate,WhatsApp,Low
+603,"Data entry job from home: Earn Rs.45,515 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,WhatsApp,Medium
+604,"Dear customer, your SBI EMI of Rs.949 will be auto-debited on 07 Mar 2026",0,Legitimate,Email,Low
+605,"Flipkart Spin and Win: Congratulations! You won Rs.89,224 voucher. Redeem within 24 hrs: paypal-secure.tk/login",1,Scam,Email,High
+606,Passport Office: Your passport application TXN7875661 is under police verification,0,Legitimate,WhatsApp,Low
+607,"PhonePe Cashback: You are eligible for Rs.7,247 cashback. Scan QR or visit secure-bank-kyc.xyz/verify",1,Smishing,SMS,High
+608,"ALERT: Unauthorized transaction of Rs.67,432 detected on your HDFC Bank account. Call +91-9876543210 immediately",1,Phishing,Chat,Medium
+609,Passport Office: Your passport application TXN7797316 is under police verification,0,Legitimate,SMS,Low
+610,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-425-0000,1,Impersonation,WhatsApp,High
+611,Result declared for JEE Advanced. Check your result at the official website,0,Legitimate,Chat,Low
+612,Result declared for CAT 2025. Check your result at the official website,0,Legitimate,SMS,Low
+613,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,WhatsApp,Low
+614,"Your Flipkart order is stuck. Update address and pay Rs.71,996 at bit.ly/3xK9mP within 6 hours",1,Scam,Email,Medium
+615,"ALERT: Unauthorized transaction of Rs.50,939 detected on your HDFC Bank account. Call +91-8800123456 immediately",1,Phishing,Chat,Medium
+616,Swiggy: Order confirmed! Pune Kitchen is preparing your food. Track: App,0,Legitimate,WhatsApp,Low
+617,"PhonePe Cashback: You are eligible for Rs.24,334 cashback. Scan QR or visit otp-verify.top/update",1,Smishing,Email,High
+618,IRCTC: Your ticket for Vande Bharat on 09 Mar 2026 is confirmed. PNR: TXN7450350,0,Legitimate,Email,Low
+619,"Get instant personal loan of Rs.93,532 in 10 minutes. Only PAN required. Apply: paypal-secure.tk/login",1,Financial Fraud,Email,Medium
+620,"BSNL: Your broadband bill for April is Rs.37,133. Pay before 16 Feb 2026 to avoid late fee",0,Legitimate,Email,Low
+621,"Get instant personal loan of Rs.93,233 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,Email,High
+622,Zomato: Your order from Delhi Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,SMS,Low
+623,"Get instant personal loan of Rs.45,714 in 10 minutes. Only PAN required. Apply: otp-verify.top/update",1,Financial Fraud,SMS,High
+624,Your exam hall ticket for JEE Advanced is available. Download from official portal,0,Legitimate,Email,Low
+625,"Hi, I am calling from Axis Bank customer care. Your account is at risk. Please share your card details",1,Phishing,Chat,Medium
+626,"Flipkart Spin and Win: Congratulations! You won Rs.42,760 voucher. Redeem within 24 hrs: bit.ly/3xK9mP",1,Scam,Chat,Medium
+627,"Earn Rs.84,226 weekly by doing simple online tasks. Trusted company. Register: otp-verify.top/update",1,Fake Job,Email,High
+628,"Airtel: Your monthly bill is ready. Amount due: Rs.26,847. Pay by 20 Feb 2026",0,Legitimate,Chat,Low
+629,Practo: Your prescription has been shared by Dr. Priya Verma. View in Practo app,0,Legitimate,Chat,Low
+630,"Dear customer, your Axis Bank EMI of Rs.77,449 will be auto-debited on 06 Mar 2026",0,Legitimate,Email,Low
+631,MakeMyTrip: Hotel booking confirmed for 14 Jan 2026. Booking ID: TXN9688231,0,Legitimate,Chat,Low
+632,RBI Mandate: All bank accounts must link Aadhaar by 25 Feb 2026. Update at bit.ly/3xK9mP to avoid deactivation,1,Phishing,Email,Medium
+633,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,SMS,Low
+634,Myntra: Your return for order #TXN6749403 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+635,Income Tax: Your ITR for AY 2024 has been successfully filed. Acknowledgement: TXN7207035,0,Legitimate,Email,Low
+636,"Reminder: Your health insurance premium of Rs.48,114 is due on 19 Feb 2026. Pay to avoid lapse",0,Legitimate,WhatsApp,Low
+637,"Paytm: Your wallet has Rs.21,849 unclaimed reward. Enter UPI PIN to receive: paypal-secure.tk/login",1,Scam,SMS,High
+638,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,SMS,Low
+639,"India Post: Your parcel is held at customs. Pay Rs.20,758 clearance fee: secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,High
+640,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,SMS,High
+641,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-XXX-XXXX,1,Impersonation,SMS,High
+642,Passport Office: Your passport application TXN3181407 is under police verification,0,Legitimate,WhatsApp,Low
+643,"Amazon Grand Offer: You won an iPhone 15 and Rs.56,639 cash. Collect at secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,Medium
+644,"Enter OTP 271241 to complete your SBI fund transfer of Rs.19,654. Valid 5 mins",1,Phishing,WhatsApp,High
+645,"CONGRATULATIONS! You have WON Rs.2,465 in the KBC lucky draw. Claim at paypal-secure.tk/login",1,Scam,Email,High
+646,Your performance review for Q1 has been submitted. Feedback shared by Amit Sharma,0,Legitimate,WhatsApp,Low
+647,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-425-0000",1,Impersonation,Email,Medium
+648,"Income Tax Department: Outstanding tax dues of Rs.18,285 detected. Pay via otp-verify.top/update to avoid arrest",1,Impersonation,SMS,Medium
+649,Zomato: Your order from Pune Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Chat,Low
+650,Your order #TXN3633158 from Amazon has been shipped. Expected delivery: 04 Mar 2026,0,Legitimate,Chat,Low
+651,Passport Office: Your passport application TXN5962045 is under police verification,0,Legitimate,SMS,Low
+652,"Flipkart Spin and Win: Congratulations! You won Rs.99,760 voucher. Redeem within 24 hrs: secure-bank-kyc.xyz/verify",1,Scam,Email,High
+653,"BHIM UPI alert: Rs.20,103 payment request from PNB. Approve at paypal-secure.tk/login or it will expire",1,Phishing,WhatsApp,High
+654,NSDL: Your PAN TXN6147942 is successfully updated with new mobile number,0,Legitimate,Email,Low
+655,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,Chat,Low
+656,Your order #TXN9979545 from Amazon has been shipped. Expected delivery: 04 Mar 2026,0,Legitimate,Email,Low
+657,Court Notice: A case has been filed against your PAN card. Appear or call +91-9876543210 within 48 hours,1,Impersonation,Email,Medium
+658,"HR Dept: Your resume was shortlisted for a Rs.32,983/month position. Send Aadhaar to +91-8800123456",1,Fake Job,Chat,Medium
+659,RTO: Your vehicle registration renewal is due on 01 Mar 2026. Renew at parivahan.gov.in,0,Legitimate,Chat,Low
+660,"Your Axis Bank account was debited Rs.26,403 on 15 Jan 2026. Available balance: Rs.23,953",0,Legitimate,SMS,Low
+661,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Chat,Low
+662,Your PAN card has been dispatched. Expected delivery: 15 Jan 2026. Track at sbi.co.in,0,Legitimate,Email,Low
+663,"HR Dept: Your resume was shortlisted for a Rs.5,800/month position. Send Aadhaar to 1800-425-0000",1,Fake Job,SMS,High
+664,Insurance policy expiring! Renew now at 40% discount. Click paypal-secure.tk/login before offer ends tonight,1,Financial Fraud,SMS,High
+665,Passport Office: Your passport application TXN5222291 is under police verification,0,Legitimate,SMS,Low
+666,"LIC: Unclaimed bonus of Rs.90,515 in your policy. Claim before 24 Feb 2026: secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,High
+667,Electricity Department: Your power will be cut in 2 hours for non-payment. Pay now: otp-verify.top/update,1,Scam,Chat,Medium
+668,"Axis Bank: Your account XXXX6289 has been credited with Rs.95,432 via NEFT on 17 Feb 2026",0,Legitimate,Email,Low
+669,IRCTC: Your ticket for Shatabdi Express on 08 Mar 2026 is confirmed. PNR: TXN1247136,0,Legitimate,WhatsApp,Low
+670,"Your SBI account was debited Rs.66,549 on 02 Feb 2026. Available balance: Rs.2,242",0,Legitimate,WhatsApp,Low
+671,Swiggy: Order confirmed! Delhi Kitchen is preparing your food. Track: App,0,Legitimate,Email,Low
+672,"BHIM UPI alert: Rs.47,852 payment request from Axis Bank. Approve at paypal-secure.tk/login or it will expire",1,Phishing,Email,High
+673,"You have received Rs.27,241 from unknown sender on UPI. Confirm at otp-verify.top/update within 1 hour",1,Scam,Chat,High
+674,KYC EXPIRED: Your Yes Bank account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,Chat,High
+675,"Your loan application approved! Disburse Rs.34,112 today by paying Rs.45,113 fee: 1800-425-0000",1,Financial Fraud,SMS,Medium
+676,"HR Dept: Your resume was shortlisted for a Rs.80,973/month position. Send Aadhaar to 1800-425-0000",1,Fake Job,Chat,High
+677,"Get instant personal loan of Rs.72,970 in 10 minutes. Only PAN required. Apply: bit.ly/3xK9mP",1,Financial Fraud,Email,High
+678,"Get instant personal loan of Rs.76,108 in 10 minutes. Only PAN required. Apply: otp-verify.top/update",1,Financial Fraud,WhatsApp,Medium
+679,TRAI: Your mobile number will be deactivated in 24 hours for illegal usage. Call 1800-425-0000,1,Impersonation,WhatsApp,Medium
+680,SBI: Your cheque no. TXN8574470 has been cleared. Funds credited to your account,0,Legitimate,Chat,Low
+681,"ALERT: Unauthorized transaction of Rs.21,631 detected on your Kotak Bank account. Call +91-9876543210 immediately",1,Phishing,Email,Medium
+682,FedEx: Package from Hyderabad held at warehouse. Confirm delivery details: secure-bank-kyc.xyz/verify,1,Scam,Chat,High
+683,"Your Yes Bank account was debited Rs.50,930 on 26 Feb 2026. Available balance: Rs.20,171",0,Legitimate,SMS,Low
+684,OTP for your PNB login: 831809. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,Chat,Low
+685,"EPFO: Your PF withdrawal of Rs.60,824 has been processed. Credit in 3-5 working days",0,Legitimate,Email,Low
+686,Zomato: Your order from Delhi Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,Email,Low
+687,"PhonePe Cashback: You are eligible for Rs.7,751 cashback. Scan QR or visit bit.ly/3xK9mP",1,Smishing,WhatsApp,Medium
+688,"Jio: Your postpaid bill for June: Rs.55,630. Auto-pay scheduled on 18 Jan 2026",0,Legitimate,Chat,Low
+689,Myntra: Your return for order #TXN8728502 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+690,"HR Dept: Your resume was shortlisted for a Rs.91,319/month position. Send Aadhaar to +91-9876543210",1,Fake Job,SMS,High
+691,Voter ID: Your electoral roll entry has been verified for 2023 elections,0,Legitimate,Chat,Low
+692,RTO: Your vehicle registration renewal is due on 10 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,WhatsApp,Low
+693,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Email,Low
+694,URGENT: Your Bank of Baroda account has been SUSPENDED. Verify your OTP immediately at paypal-secure.tk/login to restore access,1,Phishing,Email,High
+695,"I am HR from Accenture India. You are selected for a job. Send Rs.45,237 registration fee to proceed",1,Fake Job,SMS,Medium
+696,"Dear customer, your Axis Bank EMI of Rs.27,338 will be auto-debited on 15 Jan 2026",0,Legitimate,SMS,Low
+697,UIDAI: Your Aadhaar has been suspended due to suspicious activity. Verify at otp-verify.top/update urgently,1,Phishing,Email,High
+698,"Bank of Baroda: Your FD of Rs.86,962 has been renewed for 12 months at 7.1% p.a.",0,Legitimate,SMS,Low
+699,KYC EXPIRED: Your Kotak Bank account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,Email,High
+700,"Uber: Your driver Amit Sharma is arriving in 3 minutes. Fare estimate: Rs.75,844",0,Legitimate,WhatsApp,Low
+701,"You have received Rs.78,863 from unknown sender on UPI. Confirm at secure-bank-kyc.xyz/verify within 1 hour",1,Scam,WhatsApp,High
+702,"Star Health: Your claim for Rs.62,365 has been approved. Credit within 7 working days",0,Legitimate,Email,Low
+703,"HR Dept: Your resume was shortlisted for a Rs.34,428/month position. Send Aadhaar to 1800-425-0000",1,Fake Job,Email,High
+704,FedEx: Package from Pune held at warehouse. Confirm delivery details: paypal-secure.tk/login,1,Scam,Email,High
+705,"Hi, I am calling from Bank of Baroda customer care. Your account is at risk. Please share your card details",1,Phishing,Email,High
+706,"Your SIM swap OTP is 538493. If you did not request this, call 1800-XXX-XXXX NOW",1,Phishing,WhatsApp,High
+707,Your admission to NIT Warangal for MCA is confirmed. Report on 17 Jan 2026,0,Legitimate,Chat,Low
+708,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-XXX-XXXX",1,Impersonation,Chat,High
+709,"ICICI Bank: Your FD of Rs.5,106 has been renewed for 12 months at 7.3% p.a.",0,Legitimate,Email,Low
+710,"Amazon Grand Offer: You won an iPhone 15 and Rs.21,077 cash. Collect at otp-verify.top/update",1,Scam,SMS,High
+711,Your exam hall ticket for NEET UG is available. Download from official portal,0,Legitimate,SMS,Low
+712,"Your SIM swap OTP is 814248. If you did not request this, call 1800-425-0000 NOW",1,Phishing,WhatsApp,High
+713,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Chat,Low
+714,Jio: Free 5G upgrade available. Complete verification at paypal-secure.tk/login to activate,1,Smishing,SMS,High
+715,Insurance policy expiring! Renew now at 40% discount. Click paypal-secure.tk/login before offer ends tonight,1,Financial Fraud,Chat,Medium
+716,"Flipkart Spin and Win: Congratulations! You won Rs.88,170 voucher. Redeem within 24 hrs: paypal-secure.tk/login",1,Scam,Chat,High
+717,Voter ID: Your electoral roll entry has been verified for 2025 elections,0,Legitimate,SMS,Low
+718,"Fee reminder: Your NIT Warangal semester fee of Rs.43,313 is due on 03 Feb 2026",0,Legitimate,Email,Low
+719,"Fee reminder: Your NIT Warangal semester fee of Rs.5,978 is due on 29 Jan 2026",0,Legitimate,SMS,Low
+720,Apollo: Your OPD appointment with Dr. Rahul Gupta is confirmed for 29 Jan 2026 at 13:00 AM,0,Legitimate,Email,Low
+721,TRAI: Your mobile number will be deactivated in 24 hours for illegal usage. Call 1800-XXX-XXXX,1,Impersonation,Chat,High
+722,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-XXX-XXXX,1,Impersonation,Email,High
+723,"Earn Rs.35,464 weekly by doing simple online tasks. Trusted company. Register: otp-verify.top/update",1,Fake Job,WhatsApp,High
+724,Court Notice: A case has been filed against your PAN card. Appear or call 1800-XXX-XXXX within 48 hours,1,Impersonation,SMS,High
+725,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,Email,Low
+726,"Star Health: Your claim for Rs.43,155 has been approved. Credit within 7 working days",0,Legitimate,Email,Low
+727,FedEx: Package from Hyderabad held at warehouse. Confirm delivery details: otp-verify.top/update,1,Scam,Email,Medium
+728,"Dear Customer, your SBI NetBanking password has expired. Reset now: otp-verify.top/update",1,Phishing,WhatsApp,Medium
+729,"HDFC Bank: Your account XXXX4491 has been credited with Rs.17,869 via NEFT on 11 Jan 2026",0,Legitimate,SMS,Low
+730,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,WhatsApp,Low
+731,"I am HR from Tech Mahindra. You are selected for a job. Send Rs.40,492 registration fee to proceed",1,Fake Job,SMS,High
+732,"CONGRATULATIONS! You have WON Rs.13,353 in the Lucky Draw 2025 lucky draw. Claim at paypal-secure.tk/login",1,Scam,Email,High
+733,MakeMyTrip: Hotel booking confirmed for 12 Feb 2026. Booking ID: TXN4254542,0,Legitimate,Email,Low
+734,Practo: Your prescription has been shared by Dr. Rahul Gupta. View in Practo app,0,Legitimate,Chat,Low
+735,"LIC: Unclaimed bonus of Rs.50,487 in your policy. Claim before 11 Jan 2026: otp-verify.top/update",1,Scam,Chat,Medium
+736,FedEx: Package from Kolkata held at warehouse. Confirm delivery details: bit.ly/3xK9mP,1,Scam,SMS,High
+737,Result declared for GATE 2025. Check your result at the official website,0,Legitimate,SMS,Low
+738,"Star Health: Your claim for Rs.18,146 has been approved. Credit within 7 working days",0,Legitimate,WhatsApp,Low
+739,OTP for your Bank of Baroda login: 232935. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,SMS,Low
+740,IT Alert: Scheduled maintenance on 08 Mar 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,WhatsApp,Low
+741,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,Chat,High
+742,"Airtel: Your monthly bill is ready. Amount due: Rs.93,553. Pay by 02 Feb 2026",0,Legitimate,SMS,Low
+743,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: secure-bank-kyc.xyz/verify,1,Scam,Email,High
+744,"KBC Lottery: Your number selected for Rs.47,298 prize. Call KBC agent at +91-8800123456 now",1,Scam,SMS,Medium
+745,IndiGo: Your flight AI-302 on 26 Feb 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,WhatsApp,Low
+746,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-425-0000",1,Impersonation,WhatsApp,High
+747,NSDL: Your PAN TXN7563570 is successfully updated with new mobile number,0,Legitimate,WhatsApp,Low
+748,"Hello, I am a police officer. There is a complaint against your number. Call back: +91-8800123456",1,Impersonation,Email,High
+749,Flipkart: Your order for Samsung Galaxy S24 has been confirmed. Order ID: TXN8878038,0,Legitimate,WhatsApp,Low
+750,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN8368372,0,Legitimate,Chat,Low
+751,This is Neha Rao from RBI. We need to verify your account. Please provide OTP received on your phone,1,Phishing,Email,High
+752,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call +91-8800123456,1,Impersonation,SMS,High
+753,Your performance review for Q3 has been submitted. Feedback shared by Anjali Singh,0,Legitimate,Email,Low
+754,"Pre-approved loan of Rs.8,036 for you! Minimal documentation. Processing fee Rs.999: otp-verify.top/update",1,Financial Fraud,SMS,High
+755,IRDA Notice: Your insurance policy is invalid. Renew immediately at paypal-secure.tk/login or face penalty,1,Financial Fraud,SMS,High
+756,"Star Health: Your claim for Rs.4,089 has been approved. Credit within 7 working days",0,Legitimate,Email,Low
+757,"HR Dept: Your resume was shortlisted for a Rs.65,343/month position. Send Aadhaar to 1800-XXX-XXXX",1,Fake Job,Email,Medium
+758,"Flipkart Spin and Win: Congratulations! You won Rs.24,955 voucher. Redeem within 24 hrs: paypal-secure.tk/login",1,Scam,Chat,High
+759,"Data entry job from home: Earn Rs.72,310 daily. Only Rs.999 registration fee. Apply: paypal-secure.tk/login",1,Fake Job,Chat,High
+760,One-Time Password (OTP) for verifying your mobile number is 916558. Valid for 10 mins only.,1,Phishing,WhatsApp,High
+761,Myntra: Your return for order #TXN8052414 has been approved. Refund in 5-7 business days,0,Legitimate,Email,Low
+762,"Flipkart Spin and Win: Congratulations! You won Rs.31,301 voucher. Redeem within 24 hrs: paypal-secure.tk/login",1,Scam,SMS,Medium
+763,"You have received Rs.60,192 from unknown sender on UPI. Confirm at paypal-secure.tk/login within 1 hour",1,Scam,WhatsApp,Medium
+764,Your Kotak Bank credit card statement for February is ready. Log in to NetBanking to view,0,Legitimate,SMS,Low
+765,Flipkart: Your order for Nike Shoes has been confirmed. Order ID: TXN6315276,0,Legitimate,SMS,Low
+766,"Fee reminder: Your NIT Warangal semester fee of Rs.89,029 is due on 08 Feb 2026",0,Legitimate,WhatsApp,Low
+767,"Enter OTP 468154 to complete your HDFC Bank fund transfer of Rs.67,410. Valid 5 mins",1,Phishing,SMS,High
+768,Team meeting scheduled for 27 Jan 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,WhatsApp,Low
+769,"SBI: Your FD of Rs.26,975 has been renewed for 12 months at 7.4% p.a.",0,Legitimate,Email,Low
+770,Your Kotak Bank credit card statement for June is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+771,"Uber: Your driver Priya Verma is arriving in 3 minutes. Fare estimate: Rs.93,202",0,Legitimate,SMS,Low
+772,HDFC Bank: Your cheque no. TXN6546545 has been cleared. Funds credited to your account,0,Legitimate,Chat,Low
+773,"KBC Lottery: Your number selected for Rs.70,134 prize. Call KBC agent at +91-8800123456 now",1,Scam,SMS,High
+774,Practo: Your prescription has been shared by Dr. Rahul Gupta. View in Practo app,0,Legitimate,WhatsApp,Low
+775,"Your loan application approved! Disburse Rs.14,978 today by paying Rs.6,408 fee: +91-9876543210",1,Financial Fraud,Chat,Medium
+776,Your order #TXN1746009 from Amazon has been shipped. Expected delivery: 13 Jan 2026,0,Legitimate,Chat,Low
+777,Result declared for GATE 2025. Check your result at the official website,0,Legitimate,SMS,Low
+778,IRCTC: Your ticket for Rajdhani Express on 30 Jan 2026 is confirmed. PNR: TXN1712357,0,Legitimate,WhatsApp,Low
+779,"Data entry job from home: Earn Rs.45,239 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,WhatsApp,High
+780,"Your OTP for Yes Bank transaction is 871861. NEVER share OTP with anyone. If not you, call 1800-425-0000",1,Phishing,SMS,High
+781,"Jio: Your postpaid bill for September: Rs.4,703. Auto-pay scheduled on 30 Jan 2026",0,Legitimate,Email,Low
+782,Passport Office: Your passport application TXN1765283 is under police verification,0,Legitimate,Email,Low
+783,Your performance review for Q2 has been submitted. Feedback shared by Anjali Singh,0,Legitimate,SMS,Low
+784,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-425-0000",1,Impersonation,SMS,Medium
+785,"Your Flipkart order is stuck. Update address and pay Rs.59,969 at bit.ly/3xK9mP within 6 hours",1,Scam,SMS,Medium
+786,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: otp-verify.top/update,1,Scam,Chat,High
+787,Your exam hall ticket for JEE Advanced is available. Download from official portal,0,Legitimate,WhatsApp,Low
+788,"Your OTP for Bank of Baroda transaction is 368355. NEVER share OTP with anyone. If not you, call +91-9876543210",1,Phishing,SMS,High
+789,Court Notice: A case has been filed against your PAN card. Appear or call +91-8800123456 within 48 hours,1,Impersonation,WhatsApp,High
+790,KYC EXPIRED: Your SBI account services will be suspended. Update PAN/Aadhaar at secure-bank-kyc.xyz/verify,1,Phishing,WhatsApp,High
+791,Result declared for CAT 2025. Check your result at the official website,0,Legitimate,Email,Low
+792,Your order #TXN5295403 from Amazon has been shipped. Expected delivery: 25 Feb 2026,0,Legitimate,WhatsApp,Low
+793,Jio: Free 5G upgrade available. Complete verification at otp-verify.top/update to activate,1,Smishing,WhatsApp,Medium
+794,"Your ICICI Bank account was debited Rs.22,203 on 06 Mar 2026. Available balance: Rs.5,141",0,Legitimate,Chat,Low
+795,TRAI: Your mobile number will be deactivated in 24 hours for illegal usage. Call 1800-XXX-XXXX,1,Impersonation,SMS,Medium
+796,"Jio: Your postpaid bill for July: Rs.54,385. Auto-pay scheduled on 31 Jan 2026",0,Legitimate,SMS,Low
+797,Income Tax: Your ITR for AY 2025 has been successfully filed. Acknowledgement: TXN3674757,0,Legitimate,WhatsApp,Low
+798,Swiggy: Order confirmed! Mumbai Kitchen is preparing your food. Track: App,0,Legitimate,Chat,Low
+799,One-Time Password (OTP) for verifying your mobile number is 660324. Valid for 10 mins only.,1,Phishing,SMS,High
+800,"You have received Rs.65,506 from unknown sender on UPI. Confirm at secure-bank-kyc.xyz/verify within 1 hour",1,Scam,Email,Medium
+801,UIDAI: Your Aadhaar has been suspended due to suspicious activity. Verify at paypal-secure.tk/login urgently,1,Phishing,Chat,High
+802,"I am HR from TCS. You are selected for a job. Send Rs.79,574 registration fee to proceed",1,Fake Job,Chat,Medium
+803,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN4592792,0,Legitimate,Email,Low
+804,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,WhatsApp,Low
+805,"LIC: Unclaimed bonus of Rs.55,096 in your policy. Claim before 28 Jan 2026: paypal-secure.tk/login",1,Scam,Chat,High
+806,Apollo: Your OPD appointment with Dr. Rahul Gupta is confirmed for 01 Feb 2026 at 15:00 PM,0,Legitimate,Chat,Low
+807,"EPFO: Your PF withdrawal of Rs.11,608 has been processed. Credit in 3-5 working days",0,Legitimate,WhatsApp,Low
+808,"SBI: Your FD of Rs.98,584 has been renewed for 12 months at 7.4% p.a.",0,Legitimate,Chat,Low
+809,"Axis Bank: Thank you for your payment of Rs.85,103. Reference no: TXN6791229",0,Legitimate,Email,Low
+810,"HR Dept: Your resume was shortlisted for a Rs.14,126/month position. Send Aadhaar to 1800-425-0000",1,Fake Job,Chat,Medium
+811,"Hi, I am calling from SBI customer care. Your account is at risk. Please share your card details",1,Phishing,Email,Medium
+812,"Your SIM swap OTP is 711486. If you did not request this, call 1800-XXX-XXXX NOW",1,Phishing,WhatsApp,High
+813,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Email,Low
+814,"Amazon Grand Offer: You won an iPhone 15 and Rs.65,984 cash. Collect at secure-bank-kyc.xyz/verify",1,Scam,Chat,High
+815,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: otp-verify.top/update,1,Phishing,SMS,Medium
+816,IT Alert: Scheduled maintenance on 21 Jan 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,SMS,Low
+817,"Fee reminder: Your IIT Delhi semester fee of Rs.36,771 is due on 16 Jan 2026",0,Legitimate,SMS,Low
+818,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN3758975,0,Legitimate,SMS,Low
+819,Team meeting scheduled for 14 Jan 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,WhatsApp,Low
+820,"Google Pay offer: Refer 3 friends and get Rs.74,164 instantly. Register: bit.ly/3xK9mP",1,Scam,Chat,High
+821,"LIC: Unclaimed bonus of Rs.88,617 in your policy. Claim before 28 Jan 2026: paypal-secure.tk/login",1,Scam,WhatsApp,High
+822,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-XXX-XXXX,1,Impersonation,Email,High
+823,NSDL: Your PAN TXN3711456 is successfully updated with new mobile number,0,Legitimate,WhatsApp,Low
+824,Apollo: Your OPD appointment with Dr. Priya Verma is confirmed for 29 Jan 2026 at 10:00 PM,0,Legitimate,Chat,Low
+825,"Your salary for November has been credited to your account. Amount: Rs.92,844",0,Legitimate,Chat,Low
+826,"Your SIM swap OTP is 500098. If you did not request this, call +91-8800123456 NOW",1,Phishing,SMS,High
+827,Team meeting scheduled for 12 Feb 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,SMS,Low
+828,"HR Dept: Your resume was shortlisted for a Rs.46,153/month position. Send Aadhaar to 1800-XXX-XXXX",1,Fake Job,SMS,High
+829,Zomato: Your order from Ahmedabad Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,WhatsApp,Low
+830,RTO: Your vehicle registration renewal is due on 10 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,WhatsApp,Low
+831,Court Notice: A case has been filed against your PAN card. Appear or call 1800-XXX-XXXX within 48 hours,1,Impersonation,WhatsApp,High
+832,"India Post: Your parcel is held at customs. Pay Rs.65,225 clearance fee: otp-verify.top/update",1,Scam,SMS,Medium
+833,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Chat,Low
+834,Your admission to IIT Delhi for MBA Finance is confirmed. Report on 18 Jan 2026,0,Legitimate,Email,Low
+835,"Hello, I am a police officer. There is a complaint against your number. Call back: 1800-425-0000",1,Impersonation,Chat,Medium
+836,"Exciting WFH opportunity! Earn Rs.91,660/month from home. No experience needed. Apply: bit.ly/3xK9mP",1,Fake Job,SMS,High
+837,"Hello, I am a police officer. There is a complaint against your number. Call back: +91-9876543210",1,Impersonation,SMS,Medium
+838,"ALERT: Unauthorized transaction of Rs.90,651 detected on your PNB account. Call +91-8800123456 immediately",1,Phishing,WhatsApp,High
+839,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: paypal-secure.tk/login,1,Fake Job,WhatsApp,High
+840,"Paytm: Your wallet has Rs.44,704 unclaimed reward. Enter UPI PIN to receive: paypal-secure.tk/login",1,Scam,WhatsApp,High
+841,Reminder: Your leave application for 16 Jan 2026 has been approved by your manager,0,Legitimate,WhatsApp,Low
+842,Insurance policy expiring! Renew now at 40% discount. Click otp-verify.top/update before offer ends tonight,1,Financial Fraud,Email,High
+843,"Exciting WFH opportunity! Earn Rs.3,865/month from home. No experience needed. Apply: secure-bank-kyc.xyz/verify",1,Fake Job,SMS,High
+844,Your ICICI Bank account will be closed in 24 hours. Click otp-verify.top/update to update KYC now,1,Phishing,SMS,High
+845,KYC EXPIRED: Your Axis Bank account services will be suspended. Update PAN/Aadhaar at otp-verify.top/update,1,Phishing,Chat,High
+846,"Fee reminder: Your BITS Pilani semester fee of Rs.89,513 is due on 09 Mar 2026",0,Legitimate,SMS,Low
+847,NSDL: Your PAN TXN7018858 is successfully updated with new mobile number,0,Legitimate,SMS,Low
+848,"Your SIM swap OTP is 493370. If you did not request this, call 1800-425-0000 NOW",1,Phishing,SMS,High
+849,IT Alert: Scheduled maintenance on 12 Jan 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,Email,Low
+850,FedEx: Package from Kolkata held at warehouse. Confirm delivery details: otp-verify.top/update,1,Scam,WhatsApp,High
+851,"Jio: Your postpaid bill for March: Rs.63,460. Auto-pay scheduled on 23 Feb 2026",0,Legitimate,SMS,Low
+852,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Email,Low
+853,"Get instant personal loan of Rs.15,041 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,WhatsApp,High
+854,"Pre-approved loan of Rs.43,187 for you! Minimal documentation. Processing fee Rs.999: otp-verify.top/update",1,Financial Fraud,Chat,High
+855,"Get instant personal loan of Rs.3,778 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,WhatsApp,Medium
+856,Zomato: Your order from Ahmedabad Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,WhatsApp,Low
+857,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,Chat,Low
+858,Your PAN card has been dispatched. Expected delivery: 09 Feb 2026. Track at hdfcbank.com,0,Legitimate,WhatsApp,Low
+859,IT Alert: Scheduled maintenance on 10 Mar 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,Email,Low
+860,Zomato: Your order from Ahmedabad Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,WhatsApp,Low
+861,Your PAN card has been dispatched. Expected delivery: 20 Jan 2026. Track at sbi.co.in,0,Legitimate,Email,Low
+862,MakeMyTrip: Hotel booking confirmed for 15 Feb 2026. Booking ID: TXN3424571,0,Legitimate,Chat,Low
+863,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.62,871. Contact 1800-425-0000 to claim",1,Scam,SMS,High
+864,Vi: Congratulations! Your number won a free smartphone. Claim at paypal-secure.tk/login,1,Scam,WhatsApp,High
+865,"You have received Rs.96,743 from unknown sender on UPI. Confirm at secure-bank-kyc.xyz/verify within 1 hour",1,Scam,SMS,High
+866,"Airtel: Your monthly bill is ready. Amount due: Rs.1,848. Pay by 09 Jan 2026",0,Legitimate,SMS,Low
+867,Your Bank of Baroda account will be closed in 24 hours. Click paypal-secure.tk/login to update KYC now,1,Phishing,Chat,High
+868,"Get instant personal loan of Rs.9,408 in 10 minutes. Only PAN required. Apply: secure-bank-kyc.xyz/verify",1,Financial Fraud,SMS,Medium
+869,Your order #TXN3299522 from Amazon has been shipped. Expected delivery: 21 Feb 2026,0,Legitimate,Email,Low
+870,Swiggy: Order confirmed! Kolkata Kitchen is preparing your food. Track: App,0,Legitimate,Chat,Low
+871,"EPFO: Your PF withdrawal of Rs.5,441 has been processed. Credit in 3-5 working days",0,Legitimate,SMS,Low
+872,Vi: Congratulations! Your number won a free smartphone. Claim at bit.ly/3xK9mP,1,Scam,SMS,High
+873,Team meeting scheduled for 01 Feb 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,WhatsApp,Low
+874,RTO: Your vehicle registration renewal is due on 25 Jan 2026. Renew at parivahan.gov.in,0,Legitimate,WhatsApp,Low
+875,IT Alert: Scheduled maintenance on 17 Feb 2026 from 11 PM to 2 AM. Save your work,0,Legitimate,Chat,Low
+876,"I am HR from TCS. You are selected for a job. Send Rs.88,038 registration fee to proceed",1,Fake Job,WhatsApp,Medium
+877,"Bank of Baroda: Your FD of Rs.52,784 has been renewed for 12 months at 7.1% p.a.",0,Legitimate,Email,Low
+878,Happy Birthday! Wishing you a wonderful day ahead,0,Legitimate,Chat,Low
+879,"Jio: Your postpaid bill for December: Rs.25,541. Auto-pay scheduled on 24 Feb 2026",0,Legitimate,Email,Low
+880,"Star Health: Your claim for Rs.95,808 has been approved. Credit within 7 working days",0,Legitimate,Email,Low
+881,"HR Dept: Your resume was shortlisted for a Rs.37,850/month position. Send Aadhaar to 1800-425-0000",1,Fake Job,Chat,High
+882,"Get instant personal loan of Rs.41,687 in 10 minutes. Only PAN required. Apply: bit.ly/3xK9mP",1,Financial Fraud,SMS,High
+883,"Axis Bank: Your FD of Rs.50,104 has been renewed for 12 months at 8.0% p.a.",0,Legitimate,Email,Low
+884,"Income Tax Department: Outstanding tax dues of Rs.35,138 detected. Pay via otp-verify.top/update to avoid arrest",1,Impersonation,Email,High
+885,"India Post: Your parcel is held at customs. Pay Rs.47,687 clearance fee: bit.ly/3xK9mP",1,Scam,WhatsApp,High
+886,RBI Mandate: All bank accounts must link Aadhaar by 10 Feb 2026. Update at bit.ly/3xK9mP to avoid deactivation,1,Phishing,SMS,High
+887,NSDL: Your PAN TXN2344809 is successfully updated with new mobile number,0,Legitimate,SMS,Low
+888,HDFC Bank Security Team: Your account needs re-verification. Failure will result in blocking. Go to paypal-secure.tk/login,1,Phishing,SMS,High
+889,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,SMS,High
+890,"Dear Customer, your Bank of Baroda NetBanking password has expired. Reset now: otp-verify.top/update",1,Phishing,SMS,High
+891,"Google Pay offer: Refer 3 friends and get Rs.74,512 instantly. Register: secure-bank-kyc.xyz/verify",1,Scam,Chat,Medium
+892,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,SMS,Low
+893,Voter ID: Your electoral roll entry has been verified for 2024 elections,0,Legitimate,WhatsApp,Low
+894,"Yes Bank: Your account XXXX8984 has been credited with Rs.83,451 via NEFT on 17 Feb 2026",0,Legitimate,Chat,Low
+895,"Enter OTP 637966 to complete your Yes Bank fund transfer of Rs.66,119. Valid 5 mins",1,Phishing,WhatsApp,High
+896,"Kotak Bank: Thank you for your payment of Rs.87,202. Reference no: TXN5362675",0,Legitimate,SMS,Low
+897,"Airtel: Your monthly bill is ready. Amount due: Rs.69,420. Pay by 01 Feb 2026",0,Legitimate,SMS,Low
+898,"HR Dept: Your resume was shortlisted for a Rs.74,667/month position. Send Aadhaar to +91-8800123456",1,Fake Job,Email,High
+899,FedEx: Package from Hyderabad held at warehouse. Confirm delivery details: otp-verify.top/update,1,Scam,WhatsApp,Medium
+900,One-Time Password (OTP) for verifying your mobile number is 902598. Valid for 10 mins only.,1,Phishing,Email,High
+901,"Ola: Your ride has been confirmed. Driver: Amit Sharma, Vehicle: TXN4840340",0,Legitimate,Email,Low
+902,MakeMyTrip: Hotel booking confirmed for 09 Mar 2026. Booking ID: TXN6052169,0,Legitimate,Email,Low
+903,"Uber: Your driver Neha Rao is arriving in 3 minutes. Fare estimate: Rs.76,729",0,Legitimate,WhatsApp,Low
+904,"Airtel: Your monthly bill is ready. Amount due: Rs.36,053. Pay by 02 Feb 2026",0,Legitimate,WhatsApp,Low
+905,"Exciting WFH opportunity! Earn Rs.51,032/month from home. No experience needed. Apply: otp-verify.top/update",1,Fake Job,Email,High
+906,"Enter OTP 580290 to complete your Kotak Bank fund transfer of Rs.16,423. Valid 5 mins",1,Phishing,SMS,High
+907,"Amazon Grand Offer: You won an iPhone 15 and Rs.86,906 cash. Collect at otp-verify.top/update",1,Scam,WhatsApp,Medium
+908,"I am HR from Accenture India. You are selected for a job. Send Rs.50,570 registration fee to proceed",1,Fake Job,SMS,High
+909,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,Chat,Low
+910,Your Yes Bank credit card statement for November is ready. Log in to NetBanking to view,0,Legitimate,Email,Low
+911,"Jio: Your postpaid bill for January: Rs.94,723. Auto-pay scheduled on 21 Feb 2026",0,Legitimate,Chat,Low
+912,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,SMS,Low
+913,"BHIM UPI alert: Rs.2,120 payment request from Bank of Baroda. Approve at paypal-secure.tk/login or it will expire",1,Phishing,Chat,High
+914,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Chat,Low
+915,"CONGRATULATIONS! You have WON Rs.77,110 in the Amazon lucky draw. Claim at bit.ly/3xK9mP",1,Scam,WhatsApp,High
+916,MakeMyTrip: Hotel booking confirmed for 25 Feb 2026. Booking ID: TXN8763973,0,Legitimate,Chat,Low
+917,MakeMyTrip: Hotel booking confirmed for 26 Jan 2026. Booking ID: TXN1924685,0,Legitimate,SMS,Low
+918,"Your salary for July has been credited to your account. Amount: Rs.25,668",0,Legitimate,SMS,Low
+919,"CONGRATULATIONS! You have WON Rs.81,687 in the Lucky Draw 2025 lucky draw. Claim at paypal-secure.tk/login",1,Scam,Email,High
+920,Flipkart: Your order for Kurta Set has been confirmed. Order ID: TXN8337169,0,Legitimate,SMS,Low
+921,"Your electricity bill for January is Rs.11,422. Due date: 26 Jan 2026. Pay via HDFC Bank app",0,Legitimate,SMS,Low
+922,"Pre-approved loan of Rs.98,948 for you! Minimal documentation. Processing fee Rs.999: secure-bank-kyc.xyz/verify",1,Financial Fraud,SMS,High
+923,"You are the LUCKY WINNER of our quarterly draw! Prize: Rs.5,285. Contact +91-9876543210 to claim",1,Scam,Email,High
+924,"Data entry job from home: Earn Rs.99,429 daily. Only Rs.999 registration fee. Apply: bit.ly/3xK9mP",1,Fake Job,WhatsApp,High
+925,"Your Yes Bank account was debited Rs.30,467 on 14 Feb 2026. Available balance: Rs.3,170",0,Legitimate,SMS,Low
+926,Part-time job: Like and subscribe to YouTube videos. Earn Rs.500/task. Join: secure-bank-kyc.xyz/verify,1,Fake Job,SMS,High
+927,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: bit.ly/3xK9mP,1,Phishing,Email,Medium
+928,Your performance review for Q3 has been submitted. Feedback shared by Rahul Gupta,0,Legitimate,Chat,Low
+929,RTO: Your vehicle registration renewal is due on 10 Mar 2026. Renew at parivahan.gov.in,0,Legitimate,SMS,Low
+930,"Google Pay offer: Refer 3 friends and get Rs.85,386 instantly. Register: bit.ly/3xK9mP",1,Scam,SMS,High
+931,"Dear customer, your ICICI Bank EMI of Rs.78,192 will be auto-debited on 05 Mar 2026",0,Legitimate,Chat,Low
+932,"HR Dept: Your resume was shortlisted for a Rs.91,388/month position. Send Aadhaar to +91-8800123456",1,Fake Job,Chat,Medium
+933,"Your Bank of Baroda account was debited Rs.54,703 on 08 Mar 2026. Available balance: Rs.21,160",0,Legitimate,WhatsApp,Low
+934,Your Aarogya Setu vaccination certificate is ready. Download from CoWIN portal,0,Legitimate,Email,Low
+935,Vi: Congratulations! Your number won a free smartphone. Claim at paypal-secure.tk/login,1,Scam,SMS,High
+936,"Hi, I am calling from ICICI Bank customer care. Your account is at risk. Please share your card details",1,Phishing,SMS,High
+937,"Earn Rs.11,008 weekly by doing simple online tasks. Trusted company. Register: bit.ly/3xK9mP",1,Fake Job,Email,High
+938,"Uber: Your driver Vikram Patel is arriving in 3 minutes. Fare estimate: Rs.56,833",0,Legitimate,WhatsApp,Low
+939,"Dear Customer, your Kotak Bank NetBanking password has expired. Reset now: bit.ly/3xK9mP",1,Phishing,SMS,High
+940,MakeMyTrip: Hotel booking confirmed for 24 Jan 2026. Booking ID: TXN2676290,0,Legitimate,Email,Low
+941,Apollo: Your OPD appointment with Dr. Neha Rao is confirmed for 17 Feb 2026 at 15:00 PM,0,Legitimate,SMS,Low
+942,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call 1800-425-0000,1,Impersonation,Email,High
+943,Voter ID: Your electoral roll entry has been verified for 2023 elections,0,Legitimate,Chat,Low
+944,CBI/Police: Suspicious package found in your name. Mandatory verification required. Call +91-9876543210,1,Impersonation,WhatsApp,Medium
+945,"BSNL: Your broadband bill for January is Rs.33,543. Pay before 01 Mar 2026 to avoid late fee",0,Legitimate,Chat,Low
+946,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,WhatsApp,Low
+947,"Paytm: Your wallet has Rs.58,929 unclaimed reward. Enter UPI PIN to receive: secure-bank-kyc.xyz/verify",1,Scam,Chat,Medium
+948,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: paypal-secure.tk/login,1,Phishing,Email,Medium
+949,This is Neha Rao from RBI. We need to verify your account. Please provide OTP received on your phone,1,Phishing,Email,Medium
+950,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,Email,Low
+951,Your performance review for Q2 has been submitted. Feedback shared by Neha Rao,0,Legitimate,SMS,Low
+952,"BSNL: Your number will be deactivated for non-usage. Recharge Rs.44,772 or update: paypal-secure.tk/login",1,Smishing,Chat,High
+953,ICICI Bank: Your cheque no. TXN4408831 has been cleared. Funds credited to your account,0,Legitimate,WhatsApp,Low
+954,"LIC: Unclaimed bonus of Rs.46,846 in your policy. Claim before 14 Feb 2026: bit.ly/3xK9mP",1,Scam,Email,High
+955,"BSNL: Your broadband bill for April is Rs.19,424. Pay before 10 Jan 2026 to avoid late fee",0,Legitimate,Email,Low
+956,Reminder: Your leave application for 23 Feb 2026 has been approved by your manager,0,Legitimate,SMS,Low
+957,"Amazon Grand Offer: You won an iPhone 15 and Rs.88,323 cash. Collect at secure-bank-kyc.xyz/verify",1,Scam,WhatsApp,High
+958,Passport Office: Your passport application TXN2111028 is under police verification,0,Legitimate,Email,Low
+959,OTP for your Axis Bank login: 113351. This OTP is valid for 3 minutes. Do NOT share.,0,Legitimate,SMS,Low
+960,"Your SIM swap OTP is 153045. If you did not request this, call 1800-425-0000 NOW",1,Phishing,Chat,High
+961,UIDAI: Your Aadhaar has been suspended due to suspicious activity. Verify at secure-bank-kyc.xyz/verify urgently,1,Phishing,Chat,High
+962,Your PAN card has been dispatched. Expected delivery: 22 Jan 2026. Track at hdfcbank.com,0,Legitimate,Email,Low
+963,Passport Office: Your passport application TXN6331147 is under police verification,0,Legitimate,Email,Low
+964,IndiGo: Your flight UK-821 on 02 Mar 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,Email,Low
+965,Amazon: Delivery failed for your order. Reschedule by paying Rs.35 handling: otp-verify.top/update,1,Scam,SMS,Medium
+966,Your admission to IIT Delhi for BCA is confirmed. Report on 01 Feb 2026,0,Legitimate,Email,Low
+967,UIDAI: Your Aadhaar update request has been processed. Download updated Aadhaar at uidai.gov.in,0,Legitimate,Email,Low
+968,Swiggy: Order confirmed! Delhi Kitchen is preparing your food. Track: App,0,Legitimate,Chat,Low
+969,"Flipkart Spin and Win: Congratulations! You won Rs.14,479 voucher. Redeem within 24 hrs: otp-verify.top/update",1,Scam,WhatsApp,Medium
+970,"Flipkart Spin and Win: Congratulations! You won Rs.50,811 voucher. Redeem within 24 hrs: otp-verify.top/update",1,Scam,Chat,High
+971,Your exam hall ticket for JEE Advanced is available. Download from official portal,0,Legitimate,SMS,Low
+972,IndiGo: Your flight AI-302 on 31 Jan 2026 is confirmed. Web check-in opens 48 hrs before,0,Legitimate,Email,Low
+973,"Income Tax Department: Outstanding tax dues of Rs.42,596 detected. Pay via secure-bank-kyc.xyz/verify to avoid arrest",1,Impersonation,Chat,Medium
+974,"Exciting WFH opportunity! Earn Rs.71,295/month from home. No experience needed. Apply: paypal-secure.tk/login",1,Fake Job,Email,High
+975,Income Tax: Your ITR for AY 2023 has been successfully filed. Acknowledgement: TXN3707604,0,Legitimate,WhatsApp,Low
+976,"Fee reminder: Your NIT Warangal semester fee of Rs.36,686 is due on 30 Jan 2026",0,Legitimate,Chat,Low
+977,"You have received Rs.70,434 from unknown sender on UPI. Confirm at secure-bank-kyc.xyz/verify within 1 hour",1,Scam,SMS,Medium
+978,"Yes Bank: Your FD of Rs.7,293 has been renewed for 12 months at 8.0% p.a.",0,Legitimate,SMS,Low
+979,"Exciting WFH opportunity! Earn Rs.9,175/month from home. No experience needed. Apply: paypal-secure.tk/login",1,Fake Job,Email,High
+980,Amazon: Your package will be delivered tomorrow between 9 AM - 1 PM,0,Legitimate,Chat,Low
+981,RBI Mandate: All bank accounts must link Aadhaar by 15 Feb 2026. Update at bit.ly/3xK9mP to avoid deactivation,1,Phishing,SMS,High
+982,"SBI: Your FD of Rs.90,873 has been renewed for 12 months at 7.6% p.a.",0,Legitimate,Chat,Low
+983,Vi: Congratulations! Your number won a free smartphone. Claim at secure-bank-kyc.xyz/verify,1,Scam,WhatsApp,High
+984,"BSNL: Your broadband bill for January is Rs.88,454. Pay before 16 Feb 2026 to avoid late fee",0,Legitimate,Email,Low
+985,"Reminder: Your health insurance premium of Rs.39,667 is due on 21 Jan 2026. Pay to avoid lapse",0,Legitimate,Email,Low
+986,"Your Yes Bank credit card was used for Rs.29,968 at an unknown location. Dispute at secure-bank-kyc.xyz/verify",1,Phishing,SMS,Medium
+987,"EPFO: Your PF withdrawal of Rs.59,942 has been processed. Credit in 3-5 working days",0,Legitimate,WhatsApp,Low
+988,"ALERT: Unauthorized transaction of Rs.44,246 detected on your Axis Bank account. Call 1800-XXX-XXXX immediately",1,Phishing,Email,Medium
+989,Zomato: Your order from Pune Kitchen is on its way. Estimated delivery: 30 mins,0,Legitimate,SMS,Low
+990,Team meeting scheduled for 17 Jan 2026 at 10:00 AM on Microsoft Teams. Link in calendar,0,Legitimate,SMS,Low
+991,Passport Office: Your passport application TXN5371673 is under police verification,0,Legitimate,Email,Low
+992,Your admission to IIT Delhi for M.Tech AI is confirmed. Report on 12 Jan 2026,0,Legitimate,Email,Low
+993,"Enter OTP 770685 to complete your Axis Bank fund transfer of Rs.6,478. Valid 5 mins",1,Phishing,WhatsApp,High
+994,"Enter OTP 622469 to complete your Yes Bank fund transfer of Rs.76,218. Valid 5 mins",1,Phishing,WhatsApp,High
+995,"Bank of Baroda: Your account XXXX6960 has been credited with Rs.61,145 via NEFT on 20 Jan 2026",0,Legitimate,WhatsApp,Low
+996,IRDA Notice: Your insurance policy is invalid. Renew immediately at paypal-secure.tk/login or face penalty,1,Financial Fraud,Email,High
+997,"Yes Bank: Thank you for your payment of Rs.24,327. Reference no: TXN8165549",0,Legitimate,WhatsApp,Low
+998,DigiLocker: Your driving licence has been successfully linked. Access at digilocker.gov.in,0,Legitimate,Email,Low
+999,Airtel: Your SIM will be blocked in 2 hours. Update KYC immediately: bit.ly/3xK9mP,1,Phishing,WhatsApp,Medium
+1000,Insurance policy expiring! Renew now at 40% discount. Click secure-bank-kyc.xyz/verify before offer ends tonight,1,Financial Fraud,Email,High

@@ -1,0 +1,22 @@
+=======================================================
+  SERD ML Dataset Statistics
+=======================================================
+  Total messages : 1000
+  Scam (label=1) : 500 (50.0%)
+  Legit (label=0): 500 (50.0%)
+
+  Attack Type Distribution:
+    Legitimate              500  (50.0%)
+    Phishing                162  (16.2%)
+    Scam                    139  (13.9%)
+    Fake Job                 72  (7.2%)
+    Financial Fraud          56  (5.6%)
+    Impersonation            49  (4.9%)
+    Smishing                 22  (2.2%)
+
+  Source Distribution:
+    Email                   283  (28.3%)
+    SMS                     256  (25.6%)
+    Chat                    244  (24.4%)
+    WhatsApp                217  (21.7%)
+=======================================================

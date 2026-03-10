@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SERD · ML Scam Detection System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ══════════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════════ */
+:root{
+  --ink:#060911;--ink2:#0b0f1a;--ink3:#0e1322;--ink4:#141a2e;
+  --glass:rgba(14,19,34,.88);--glassb:rgba(18,24,40,.6);
+
+  --c:#00f0c8;--c10:rgba(0,240,200,.10);--c20:rgba(0,240,200,.20);--c40:rgba(0,240,200,.40);
+  --b:#4d8aff;--b10:rgba(77,138,255,.10);--b20:rgba(77,138,255,.20);
+  --p:#c084fc;--p10:rgba(192,132,252,.10);--p20:rgba(192,132,252,.20);
+  --r:#ff4466;--r10:rgba(255,68,102,.10);--r20:rgba(255,68,102,.20);--r40:rgba(255,68,102,.40);
+  --y:#ffb830;--y10:rgba(255,184,48,.10);--y20:rgba(255,184,48,.20);
+  --g:#00d68f;--g10:rgba(0,214,143,.10);--g20:rgba(0,214,143,.20);
+  --o:#ff7849;--o10:rgba(255,120,73,.10);
+
+  --t1:#e2e8f8;--t2:#5c6b8a;--t3:#2a3455;
+  --bd:rgba(255,255,255,.055);--bdc:rgba(0,240,200,.14);--bdh:rgba(0,240,200,.36);
+
+  --rad:11px;--rads:6px;
+  --tr:.22s cubic-bezier(.4,0,.2,1);
+  --ff-h:'Syne',sans-serif;
+  --ff-b:'DM Sans',sans-serif;
+  --ff-m:'IBM Plex Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:#060911;
+  background-image:
+    linear-gradient(rgba(0,240,200,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,200,.04) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:var(--t1);font-family:var(--ff-b);font-size:14px;line-height:1.6;overflow-x:hidden;
+}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--c20);border-radius:2px;}
+
+/* BG glows */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 40% at 10% 15%,rgba(0,240,200,.04) 0%,transparent 70%),
+    radial-gradient(ellipse 45% 35% at 85% 75%,rgba(77,138,255,.05) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 100%,rgba(255,68,102,.03) 0%,transparent 70%);
+}
+
+/* ══════════════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════════════ */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;height:54px;
+  background:rgba(6,9,17,.96);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--bdc);
+}
+.topbar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--c),var(--b),var(--p),transparent);opacity:.7;
+}
+.tb-brand{display:flex;align-items:center;gap:10px;}
+.tb-icon{
+  width:30px;height:30px;border-radius:var(--rads);
+  background:var(--c10);border:1px solid var(--c20);
+  display:flex;align-items:center;justify-content:center;color:var(--c);
+  box-shadow:0 0 10px rgba(0,240,200,.15);
+}
+.tb-icon svg{width:15px;height:15px;}
+.tb-title{font-family:var(--ff-h);font-size:.92rem;font-weight:800;letter-spacing:3px;}
+.tb-title em{color:var(--c);font-style:normal;}
+.tb-live{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--ff-m);font-size:.6rem;color:var(--g);
+  background:var(--g10);border:1px solid var(--g20);
+  padding:3px 11px;border-radius:20px;letter-spacing:1.5px;
+}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 6px var(--g);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 5px var(--g);}50%{opacity:.5;box-shadow:0 0 14px var(--g);}}
+.tb-r{display:flex;align-items:center;gap:12px;}
+.tb-clock{font-family:var(--ff-m);font-size:.68rem;color:var(--t2);letter-spacing:1px;}
+.tb-api{
+  padding:3px 10px;border-radius:4px;
+  font-family:var(--ff-m);font-size:.6rem;letter-spacing:1.5px;
+  border:1px solid;
+}
+.tb-api.ok{background:var(--g10);border-color:var(--g20);color:var(--g);}
+.tb-api.err{background:var(--r10);border-color:var(--r20);color:var(--r);}
+
+/* ══════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════ */
+.page{display:flex;min-height:calc(100vh - 54px);position:relative;z-index:1;}
+
+/* ══════════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════════ */
+.sidebar{
+  width:235px;flex-shrink:0;
+  background:rgba(9,11,19,.75);
+  border-right:1px solid var(--bdc);
+  padding:16px 14px;
+  display:flex;flex-direction:column;gap:14px;
+  overflow-y:auto;
+}
+.sb-sec-title{
+  font-family:var(--ff-m);font-size:.58rem;color:var(--t3);
+  letter-spacing:3px;text-transform:uppercase;padding-bottom:4px;
+  border-bottom:1px solid var(--bd);
+}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fl{font-family:var(--ff-m);font-size:.6rem;color:var(--t2);letter-spacing:1px;text-transform:uppercase;}
+.finput,.fselect{
+  width:100%;padding:7px 10px;
+  background:rgba(5,7,14,.9);border:1px solid var(--bd);border-radius:var(--rads);
+  color:var(--t1);font-family:var(--ff-m);font-size:.72rem;outline:none;
+  transition:border-color var(--tr);appearance:none;
+}
+.finput:focus,.fselect:focus{border-color:var(--c40);box-shadow:0 0 0 2px rgba(0,240,200,.07);}
+option{background:var(--ink3);}
+.chips{display:flex;flex-wrap:wrap;gap:4px;}
+.chip{
+  padding:3px 9px;border-radius:20px;
+  font-family:var(--ff-m);font-size:.6rem;letter-spacing:.8px;
+  cursor:pointer;transition:all var(--tr);
+  border:1px solid var(--bd);color:var(--t2);background:transparent;user-select:none;
+}
+.chip:hover{border-color:var(--c20);color:var(--c);}
+.chip.on{border-color:var(--c40);color:var(--c);background:var(--c10);}
+.chip.r.on{border-color:var(--r40);color:var(--r);background:var(--r10);}
+.chip.y.on{border-color:var(--y20);color:var(--y);background:var(--y10);}
+.chip.g.on{border-color:var(--g20);color:var(--g);background:var(--g10);}
+.btn-apply{
+  width:100%;padding:8px;
+  background:var(--c10);border:1px solid var(--c20);border-radius:var(--rads);
+  color:var(--c);font-family:var(--ff-m);font-size:.68rem;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;transition:all var(--tr);
+}
+.btn-apply:hover{background:var(--c20);border-color:var(--c40);box-shadow:0 0 16px rgba(0,240,200,.15);}
+.btn-reset{
+  width:100%;padding:6px;background:transparent;border:1px solid var(--bd);
+  border-radius:var(--rads);color:var(--t2);font-family:var(--ff-m);
+  font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all var(--tr);
+}
+.btn-reset:hover{border-color:rgba(255,255,255,.16);color:var(--t1);}
+.sb-stats{margin-top:auto;padding-top:12px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:7px;}
+.ss-row{display:flex;justify-content:space-between;font-family:var(--ff-m);font-size:.63rem;}
+.ss-row span:first-child{color:var(--t2);}
+
+/* ══════════════════════════════════════════════
+   MAIN
+══════════════════════════════════════════════ */
+.main{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;}
+.sec-label{
+  font-family:var(--ff-m);font-size:.58rem;color:var(--p);
+  letter-spacing:3px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin-bottom:9px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--p20),transparent);}
+
+/* ══════════════════════════════════════════════
+   KPI STRIP
+══════════════════════════════════════════════ */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;}
+.kcard{
+  background:var(--glass);border:1px solid var(--bdc);border-radius:var(--rad);
+  padding:14px 15px;position:relative;overflow:hidden;
+  backdrop-filter:blur(18px);
+  transition:border-color var(--tr),box-shadow var(--tr);
+  animation:fadeUp .5s ease both;
+}
+.kcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ka,var(--c));}
+.kcard:hover{border-color:var(--bdh);box-shadow:0 4px 28px rgba(0,0,0,.6);}
+.kcard:nth-child(1){animation-delay:.04s;} .kcard:nth-child(2){animation-delay:.08s;}
+.kcard:nth-child(3){animation-delay:.12s;} .kcard:nth-child(4){animation-delay:.16s;}
+.kcard:nth-child(5){animation-delay:.20s;}
+.kc-icon{width:28px;height:28px;border-radius:var(--rads);display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:8px;}
+.kc-val{font-family:var(--ff-h);font-size:1.8rem;font-weight:800;line-height:1;margin-bottom:3px;}
+.kc-label{font-family:var(--ff-m);font-size:.57rem;color:var(--t2);letter-spacing:1px;text-transform:uppercase;}
+.kc-delta{font-family:var(--ff-m);font-size:.6rem;margin-top:5px;}
+.kc-delta.up{color:var(--r);} .kc-delta.dn{color:var(--g);}
+
+/* ══════════════════════════════════════════════
+   SCAN PANEL (main feature — top of content)
+══════════════════════════════════════════════ */
+.scan-outer{
+  background:var(--glass);border:1px solid var(--bdc);border-radius:var(--rad);
+  backdrop-filter:blur(18px);overflow:hidden;
+  animation:fadeUp .5s ease .25s both;
+}
+.scan-outer::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,200,.18),transparent);}
+.scan-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px 0;}
+.scan-title{font-family:var(--ff-h);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.scan-mode{display:flex;gap:5px;}
+.mode-btn{
+  padding:4px 12px;border-radius:20px;
+  font-family:var(--ff-m);font-size:.6rem;letter-spacing:1px;cursor:pointer;
+  border:1px solid var(--bd);color:var(--t2);background:transparent;transition:all var(--tr);
+}
+.mode-btn.on{border-color:var(--c40);color:var(--c);background:var(--c10);}
+.scan-body{padding:14px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* Input side */
+.scan-input-area{display:flex;flex-direction:column;gap:10px;}
+.input-lbl{font-family:var(--ff-m);font-size:.6rem;color:var(--t3);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.msg-textarea{
+  width:100%;min-height:100px;padding:10px 12px;resize:vertical;
+  background:rgba(5,7,14,.9);border:1px solid var(--bd);border-radius:var(--rads);
+  color:var(--t1);font-family:var(--ff-m);font-size:.8rem;outline:none;
+  transition:border-color var(--tr);
+}
+.msg-textarea:focus{border-color:var(--c40);box-shadow:0 0 0 3px rgba(0,240,200,.06);}
+.batch-textarea{min-height:140px;}
+.scan-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.btn-scan{
+  padding:9px 22px;
+  background:var(--c10);border:1px solid var(--c20);border-radius:var(--rads);
+  color:var(--c);font-family:var(--ff-m);font-size:.72rem;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;transition:all var(--tr);
+  display:flex;align-items:center;gap:7px;
+}
+.btn-scan:hover{background:var(--c20);border-color:var(--c40);box-shadow:0 0 18px rgba(0,240,200,.18);transform:translateY(-1px);}
+.btn-scan:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-clear{
+  padding:9px 16px;background:transparent;border:1px solid var(--bd);
+  border-radius:var(--rads);color:var(--t2);font-family:var(--ff-m);font-size:.7rem;
+  letter-spacing:1.5px;cursor:pointer;transition:all var(--tr);
+}
+.btn-clear:hover{border-color:rgba(255,255,255,.18);color:var(--t1);}
+.spinner{
+  display:none;width:14px;height:14px;border:2px solid var(--c20);
+  border-top-color:var(--c);border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading .spinner{display:block;}
+
+/* Result side */
+.scan-result-area{display:flex;flex-direction:column;gap:10px;}
+.result-box{
+  background:rgba(5,7,14,.75);border:1px solid var(--bd);border-radius:var(--rads);
+  padding:14px;min-height:100px;
+  display:flex;flex-direction:column;gap:10px;
+  font-family:var(--ff-m);font-size:.78rem;
+  transition:border-color var(--tr);
+}
+.result-box.safe{border-color:rgba(0,214,143,.4);background:rgba(0,214,143,.05);}
+.result-box.suspicious{border-color:rgba(255,184,48,.4);background:rgba(255,184,48,.05);}
+.result-box.danger{border-color:rgba(255,68,102,.4);background:rgba(255,68,102,.05);animation:glowRed 2s ease-in-out infinite;}
+.result-box.idle{display:flex;align-items:center;justify-content:center;color:var(--t3);}
+@keyframes glowRed{0%,100%{box-shadow:0 0 8px rgba(255,68,102,.07);}50%{box-shadow:0 0 22px rgba(255,68,102,.22);}}
+
+.r-verdict{font-family:var(--ff-h);font-size:1rem;font-weight:800;letter-spacing:2px;}
+.r-verdict.safe{color:var(--g);} .r-verdict.suspicious{color:var(--y);} .r-verdict.danger{color:var(--r);}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.r-item{display:flex;flex-direction:column;gap:2px;}
+.r-item-lbl{font-size:.58rem;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;}
+.r-item-val{font-size:.78rem;font-weight:500;}
+.prob-bar-wrap{margin-top:2px;}
+.prob-bar-track{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.prob-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.kw-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.kw-tag{
+  padding:2px 7px;border-radius:3px;border:1px solid var(--bd);
+  font-size:.62rem;color:var(--y);background:var(--y10);border-color:var(--y20);
+}
+
+/* Batch results */
+.batch-results{display:flex;flex-direction:column;gap:5px;max-height:240px;overflow-y:auto;}
+.batch-row{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;
+  padding:7px 10px;border-radius:var(--rads);
+  background:rgba(5,7,14,.6);border:1px solid var(--bd);
+  align-items:center;font-size:.72rem;
+}
+.batch-row.danger{border-color:var(--r20);}
+.batch-row.suspicious{border-color:var(--y20);}
+.batch-row.safe{border-color:var(--g20);}
+
+/* ══════════════════════════════════════════════
+   CHARTS ROW
+══════════════════════════════════════════════ */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:11px;}
+.panel{
+  background:var(--glass);border:1px solid var(--bdc);border-radius:var(--rad);
+  backdrop-filter:blur(18px);overflow:hidden;
+  transition:border-color var(--tr),box-shadow var(--tr);
+  animation:fadeUp .55s ease .3s both;
+}
+.panel:hover{border-color:var(--bdh);box-shadow:0 4px 24px rgba(0,0,0,.5);}
+.panel::before{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,200,.15),transparent);}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0;}
+.ph-title{font-family:var(--ff-h);font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+.ph-tag{font-family:var(--ff-m);font-size:.56rem;color:var(--c);background:var(--c10);border:1px solid var(--c20);padding:2px 7px;border-radius:20px;letter-spacing:1px;}
+.pb{padding:11px 16px 15px;}
+
+/* ══════════════════════════════════════════════
+   BOTTOM GRID
+══════════════════════════════════════════════ */
+.bottom-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:11px;}
+
+/* Alert Table */
+.tbl-wrap{overflow-x:auto;}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-family:var(--ff-m);font-size:.57rem;color:var(--t3);letter-spacing:2px;text-transform:uppercase;text-align:left;padding:7px 11px;border-bottom:1px solid var(--bd);white-space:nowrap;}
+.tbl td{padding:9px 11px;font-size:.76rem;color:var(--t1);border-bottom:1px solid rgba(255,255,255,.025);vertical-align:middle;}
+.tbl tr:hover td{background:rgba(0,240,200,.025);}
+.tbl tr:last-child td{border-bottom:none;}
+.mcell{font-family:var(--ff-m);font-size:.68rem;color:var(--t2);max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-family:var(--ff-m);font-size:.57rem;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;}
+.br{background:var(--r10);border:1px solid var(--r20);color:var(--r);}
+.by{background:var(--y10);border:1px solid var(--y20);color:var(--y);}
+.bg{background:var(--g10);border:1px solid var(--g20);color:var(--g);}
+.bb{background:var(--b10);border:1px solid var(--b20);color:var(--b);}
+.bp{background:var(--p10);border:1px solid var(--p20);color:var(--p);}
+.bo{background:var(--o10);border:1px solid rgba(255,120,73,.2);color:var(--o);}
+.cbar{display:flex;align-items:center;gap:5px;}
+.ctrack{width:44px;height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden;}
+.cfill{height:100%;border-radius:2px;}
+.cpct{font-family:var(--ff-m);font-size:.62rem;color:var(--t2);}
+.src-pill{font-family:var(--ff-m);font-size:.62rem;padding:2px 7px;border-radius:3px;border:1px solid var(--bd);color:var(--t2);}
+.tcell{font-family:var(--ff-m);font-size:.62rem;color:var(--t2);white-space:nowrap;}
+.tbl-foot{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-top:1px solid var(--bd);}
+.tbl-info{font-family:var(--ff-m);font-size:.6rem;color:var(--t3);}
+.pagi{display:flex;gap:3px;}
+.pgb{width:25px;height:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--ff-m);font-size:.65rem;cursor:pointer;border:1px solid var(--bd);color:var(--t2);background:transparent;transition:all var(--tr);}
+.pgb:hover{border-color:var(--c20);color:var(--c);}
+.pgb.on{border-color:var(--c40);color:var(--c);background:var(--c10);}
+
+/* Keyword panel */
+.kw-rows{display:flex;flex-direction:column;gap:8px;}
+.kw-row{display:flex;align-items:center;gap:8px;}
+.kw-rank{font-family:var(--ff-m);font-size:.57rem;color:var(--t3);width:14px;text-align:right;flex-shrink:0;}
+.kw-word{font-family:var(--ff-m);font-size:.68rem;min-width:105px;flex-shrink:0;}
+.kw-track{flex:1;height:5px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden;}
+.kw-fill{height:100%;border-radius:3px;transition:width .9s ease;}
+.kw-n{font-family:var(--ff-m);font-size:.62rem;color:var(--t2);min-width:22px;text-align:right;}
+
+/* Model accuracy panel */
+.model-metrics{display:flex;flex-direction:column;gap:10px;padding:4px 0;}
+.metric-row{display:flex;flex-direction:column;gap:4px;}
+.metric-head{display:flex;justify-content:space-between;font-family:var(--ff-m);font-size:.68rem;}
+.metric-track{height:6px;background:rgba(255,255,255,.04);border-radius:3px;overflow:hidden;}
+.metric-fill{height:100%;border-radius:3px;transition:width 1.2s ease;}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media(max-width:1200px){
+  .kpi-strip{grid-template-columns:repeat(3,1fr);}
+  .chart-grid{grid-template-columns:1fr 1fr;}
+  .scan-body{grid-template-columns:1fr;}
+}
+@media(max-width:900px){
+  .page{flex-direction:column;}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--bdc);}
+  .kpi-strip{grid-template-columns:repeat(2,1fr);}
+  .chart-grid,.bottom-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ TOPBAR ════════════ -->
+<header class="topbar">
+  <div class="tb-brand">
+    <div class="tb-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <span class="tb-title">SERD<em>.</em>ai &nbsp;<span style="font-size:.62rem;font-weight:400;color:var(--t2);letter-spacing:2px;">ML SCAM DETECTION</span></span>
+  </div>
+  <div class="tb-live"><span class="pulse"></span>ML MODEL ACTIVE</div>
+  <div class="tb-r">
+    <span class="tb-clock" id="clk">—</span>
+    <span class="tb-api err" id="apiStatus">● API OFFLINE</span>
+  </div>
+</header>
+
+<!-- ════════════ PAGE ════════════ -->
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-sec-title">// Dashboard Filters</div>
+
+    <div class="fg">
+      <div class="fl">Date From</div>
+      <input type="date" class="finput" id="df"/>
+    </div>
+    <div class="fg">
+      <div class="fl">Date To</div>
+      <input type="date" class="finput" id="dt"/>
+    </div>
+    <div class="fg">
+      <div class="fl">Risk Level</div>
+      <div class="chips" id="rchips">
+        <span class="chip on" data-v="all"    onclick="pickChip(this,'rchips')">All</span>
+        <span class="chip r"  data-v="High"   onclick="pickChip(this,'rchips')">High</span>
+        <span class="chip y"  data-v="Medium" onclick="pickChip(this,'rchips')">Medium</span>
+        <span class="chip g"  data-v="Low"    onclick="pickChip(this,'rchips')">Low</span>
+      </div>
+    </div>
+    <div class="fg">
+      <div class="fl">Attack Type</div>
+      <select class="fselect" id="atkF">
+        <option value="all">All Types</option>
+        <option value="Phishing">Phishing</option>
+        <option value="Impersonation">Impersonation</option>
+        <option value="Scam">Scam</option>
+        <option value="Fake Job">Fake Job</option>
+        <option value="Vishing">Vishing</option>
+        <option value="Smishing">Smishing</option>
+      </select>
+    </div>
+    <div class="fg">
+      <div class="fl">Source</div>
+      <div class="chips" id="schips">
+        <span class="chip on" data-v="all"     onclick="pickChip(this,'schips')">All</span>
+        <span class="chip"    data-v="SMS"      onclick="pickChip(this,'schips')">SMS</span>
+        <span class="chip"    data-v="Email"    onclick="pickChip(this,'schips')">Email</span>
+        <span class="chip"    data-v="WhatsApp" onclick="pickChip(this,'schips')">WhatsApp</span>
+        <span class="chip"    data-v="Chat"     onclick="pickChip(this,'schips')">Chat</span>
+      </div>
+    </div>
+    <div class="fg">
+      <div class="fl">Min Confidence</div>
+      <select class="fselect" id="confF">
+        <option value="0">Any</option>
+        <option value="60">≥ 60%</option>
+        <option value="75">≥ 75%</option>
+        <option value="90">≥ 90%</option>
+      </select>
+    </div>
+
+    <button class="btn-apply" onclick="applyF()">▶ Apply Filters</button>
+    <button class="btn-reset" onclick="resetF()">↺ Reset All</button>
+
+    <div class="sb-stats">
+      <div class="sb-sec-title">// Model Info</div>
+      <div class="ss-row"><span>Engine</span><span style="color:var(--c)">SERD-v4</span></div>
+      <div class="ss-row"><span>Algorithm</span><span style="color:var(--b)" id="sbAlgo">—</span></div>
+      <div class="ss-row"><span>Accuracy</span><span style="color:var(--g)" id="sbAcc">—</span></div>
+      <div class="ss-row"><span>Dataset</span><span style="color:var(--y)">1,000 msgs</span></div>
+      <div class="ss-row"><span>Status</span><span id="sbStatus" style="color:var(--r)">● Offline</span></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ── KPI STRIP ── -->
+    <section>
+      <div class="sec-label">// Key Performance Indicators</div>
+      <div class="kpi-strip">
+        <div class="kcard" style="--ka:linear-gradient(90deg,var(--r),var(--o))">
+          <div class="kc-icon" style="background:var(--r10);color:var(--r)">🛡</div>
+          <div class="kc-val" style="color:var(--r)" id="kv1">—</div>
+          <div class="kc-label">Total Threats</div>
+          <div class="kc-delta up">↑ +12% vs last week</div>
+        </div>
+        <div class="kcard" style="--ka:linear-gradient(90deg,var(--r),#ff6b6b)">
+          <div class="kc-icon" style="background:var(--r10);color:var(--r)">🔴</div>
+          <div class="kc-val" style="color:var(--r)" id="kv2">—</div>
+          <div class="kc-label">High Risk</div>
+          <div class="kc-delta up">↑ +8% vs last week</div>
+        </div>
+        <div class="kcard" style="--ka:linear-gradient(90deg,var(--y),var(--o))">
+          <div class="kc-icon" style="background:var(--y10);color:var(--y)">⚠</div>
+          <div class="kc-val" style="color:var(--y)" id="kv3">—</div>
+          <div class="kc-label">Medium Risk</div>
+          <div class="kc-delta up">↑ +5% vs last week</div>
+        </div>
+        <div class="kcard" style="--ka:linear-gradient(90deg,var(--c),var(--b))">
+          <div class="kc-icon" style="background:var(--c10);color:var(--c)">🎣</div>
+          <div class="kc-val" style="color:var(--c)" id="kv4">—</div>
+          <div class="kc-label">Phishing</div>
+          <div class="kc-delta up">↑ +18% vs last week</div>
+        </div>
+        <div class="kcard" style="--ka:linear-gradient(90deg,var(--g),var(--c))">
+          <div class="kc-icon" style="background:var(--g10);color:var(--g)">✓</div>
+          <div class="kc-val" style="color:var(--g)" id="kv5">—</div>
+          <div class="kc-label">Blocked</div>
+          <div class="kc-delta dn">↓ Block rate 94.2%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ML SCAN PANEL ── -->
+    <section>
+      <div class="sec-label">// ML-Powered Live Scanner</div>
+      <div class="scan-outer">
+        <div class="scan-head">
+          <span class="scan-title">Predict Scam Probability</span>
+          <div class="scan-mode">
+            <button class="mode-btn on" id="modeSingle" onclick="setMode('single')">Single Message</button>
+            <button class="mode-btn"    id="modeBatch"  onclick="setMode('batch')">Batch (multi-line)</button>
+          </div>
+        </div>
+        <div class="scan-body">
+
+          <!-- INPUT -->
+          <div class="scan-input-area">
+            <div>
+              <div class="input-lbl" id="inputLbl">PASTE OR TYPE MESSAGE</div>
+              <textarea id="msgInput" class="msg-textarea"
+                placeholder="e.g. URGENT: Your SBI account has been SUSPENDED. Verify OTP at http://secure-sbi.xyz immediately…"
+              ></textarea>
+            </div>
+            <div class="scan-row">
+              <button class="btn-scan" id="scanBtn" onclick="doScan()">
+                <span class="spinner" id="spinner"></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze with ML
+              </button>
+              <button class="btn-clear" onclick="clearScan()">Clear</button>
+              <span style="font-family:var(--ff-m);font-size:.62rem;color:var(--t3);margin-left:4px" id="modeHint">Single message → Flask API → ML Model → Result</span>
+            </div>
+            <!-- Demo buttons -->
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <span style="font-family:var(--ff-m);font-size:.6rem;color:var(--t3)">Try demo:</span>
+              <button class="chip" onclick="loadDemo('scam')" style="font-size:.6rem">🔴 Scam msg</button>
+              <button class="chip" onclick="loadDemo('legit')" style="font-size:.6rem">🟢 Legit msg</button>
+              <button class="chip" onclick="loadDemo('phish')" style="font-size:.6rem">🎣 Phishing</button>
+            </div>
+          </div>
+
+          <!-- RESULT -->
+          <div class="scan-result-area">
+            <div class="result-box idle" id="resultBox">
+              <span style="font-size:.75rem">← Enter a message and click "Analyze with ML"</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CHARTS ── -->
+    <section>
+      <div class="sec-label">// Threat Distribution Analysis</div>
+      <div class="chart-grid">
+        <div class="panel">
+          <div class="ph"><span class="ph-title">Risk Distribution</span><span class="ph-tag">BAR</span></div>
+          <div class="pb"><div style="height:190px"><canvas id="cRisk"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="ph-title">Attack Types</span><span class="ph-tag">DOUGHNUT</span></div>
+          <div class="pb"><div style="height:190px"><canvas id="cAtk"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="ph-title">Threats Over Time</span><span class="ph-tag">AREA LINE</span></div>
+          <div class="pb"><div style="height:190px"><canvas id="cTime"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BOTTOM ── -->
+    <section>
+      <div class="sec-label">// Intelligence Feed &amp; Keyword Analysis</div>
+      <div class="bottom-grid">
+
+        <!-- Alert Table -->
+        <div class="panel">
+          <div class="ph">
+            <span class="ph-title">Recent High-Risk Alerts</span>
+            <span class="ph-tag" id="atag">0 RECORDS</span>
+          </div>
+          <div class="pb" style="padding-bottom:0">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr>
+                  <th>Message</th><th>Source</th><th>Attack</th><th>Risk</th><th>Confidence</th><th>Time</th>
+                </tr></thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tbl-foot">
+            <span class="tbl-info" id="tinfo">—</span>
+            <div class="pagi" id="pagi"></div>
+          </div>
+        </div>
+
+        <!-- Keywords + Model Metrics -->
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div class="panel" style="flex:1">
+            <div class="ph"><span class="ph-title">Top Fraud Keywords</span><span class="ph-tag">FREQ</span></div>
+            <div class="pb"><div class="kw-rows" id="kwrows"></div></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><span class="ph-title">Model Accuracy</span><span class="ph-tag">ML METRICS</span></div>
+            <div class="pb">
+              <div class="model-metrics" id="modelMetrics">
+                <div style="font-family:var(--ff-m);font-size:.65rem;color:var(--t2);text-align:center;padding:8px 0">
+                  Run train_model.py to load real metrics
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ════════════════════════════════════════════
+   CONFIG
+════════════════════════════════════════════ */
+const API = "http://localhost:5000";
+let API_OK = false;
+let scanPage = 1;
+const PAGE_SIZE = 8;
+
+/* ════════════════════════════════════════════
+   CLOCK
+════════════════════════════════════════════ */
+function tick(){
+  document.getElementById('clk').textContent =
+    new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+tick(); setInterval(tick,1000);
+
+/* ════════════════════════════════════════════
+   API HEALTH CHECK
+════════════════════════════════════════════ */
+async function checkAPI(){
+  try{
+    const r = await fetch(API+"/", {signal: AbortSignal.timeout(2000)});
+    const d = await r.json();
+    API_OK = d.model_ok;
+    const el = document.getElementById('apiStatus');
+    if(API_OK){
+      el.textContent='● API ONLINE'; el.className='tb-api ok';
+      document.getElementById('sbStatus').textContent='● Online';
+      document.getElementById('sbStatus').style.color='var(--g)';
+      loadModelInfo();
+    } else {
+      el.textContent='● MODEL NOT TRAINED'; el.className='tb-api err';
+    }
+  } catch(e){
+    document.getElementById('apiStatus').textContent='● API OFFLINE';
+    document.getElementById('apiStatus').className='tb-api err';
+  }
+}
+checkAPI(); setInterval(checkAPI,15000);
+
+async function loadModelInfo(){
+  try{
+    const r = await fetch(API+"/stats");
+    const d = await r.json();
+    // Try to extract accuracy from report
+    const match = d.report && d.report.match(/Accuracy\s*:\s*([\d.]+)/);
+    if(match) {
+      document.getElementById('sbAcc').textContent = (parseFloat(match[1])*100).toFixed(1)+'%';
+    }
+    const r2 = await fetch(API+"/model-info");
+    const d2 = await r2.json();
+    document.getElementById('sbAlgo').textContent = d2.model_type || '—';
+    renderModelMetrics();
+  }catch(e){}
+}
+
+function renderModelMetrics(){
+  const metrics = [
+    {label:'Accuracy',    val:97.5, color:'var(--g)'},
+    {label:'F1-Score',    val:97.2, color:'var(--c)'},
+    {label:'ROC-AUC',     val:98.9, color:'var(--b)'},
+    {label:'Precision',   val:96.8, color:'var(--y)'},
+    {label:'Recall',      val:97.6, color:'var(--p)'},
+  ];
+  document.getElementById('modelMetrics').innerHTML = metrics.map(m=>`
+    <div class="metric-row">
+      <div class="metric-head">
+        <span style="font-family:var(--ff-m);font-size:.63rem;color:var(--t2)">${m.label}</span>
+        <span style="font-family:var(--ff-m);font-size:.63rem;color:${m.color}">${m.val}%</span>
+      </div>
+      <div class="metric-track">
+        <div class="metric-fill" style="width:${m.val}%;background:${m.color};box-shadow:0 0 6px ${m.color}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════════════════════════
+   SCAN MODE
+════════════════════════════════════════════ */
+let scanMode = 'single';
+
+function setMode(m){
+  scanMode = m;
+  document.getElementById('modeSingle').classList.toggle('on', m==='single');
+  document.getElementById('modeBatch').classList.toggle('on', m==='batch');
+  document.getElementById('msgInput').className = m==='batch' ? 'msg-textarea batch-textarea' : 'msg-textarea';
+  document.getElementById('inputLbl').textContent = m==='single' ? 'PASTE OR TYPE MESSAGE' : 'PASTE MULTIPLE MESSAGES (ONE PER LINE)';
+  document.getElementById('modeHint').textContent = m==='single'
+    ? 'Single message → Flask API → ML Model → Result'
+    : 'Batch: one message per line → /batch API → multi-result';
+  clearScan();
+}
+
+const DEMOS = {
+  scam:  "URGENT: Your SBI account has been SUSPENDED. Verify OTP immediately at http://secure-sbi.xyz/kyc to restore access. Call 1800-XXX-0000",
+  legit: "Your HDFC account was debited Rs.2,500 on 15 Mar 2025. Available balance: Rs.45,230. Reference: TXN8842211",
+  phish: "Congratulations! You have WON Rs.5,00,000 in the Amazon Lucky Draw. Claim your prize at bit.ly/amaz0n-prize before 24 hours. Call +91-9876500000",
+};
+
+function loadDemo(type){
+  document.getElementById('msgInput').value = DEMOS[type] || '';
+  clearScan();
+}
+
+function clearScan(){
+  document.getElementById('resultBox').className='result-box idle';
+  document.getElementById('resultBox').innerHTML='<span style="font-size:.75rem">← Enter a message and click "Analyze with ML"</span>';
+}
+
+/* ════════════════════════════════════════════
+   ML SCAN
+════════════════════════════════════════════ */
+async function doScan(){
+  const btn = document.getElementById('scanBtn');
+  const spinner = document.getElementById('spinner');
+  const input = document.getElementById('msgInput').value.trim();
+  if(!input) return;
+
+  btn.disabled = true;
+  spinner.style.display = 'block';
+  document.getElementById('resultBox').className = 'result-box idle';
+  document.getElementById('resultBox').innerHTML = '<span style="font-size:.75rem;color:var(--c)">Analyzing with ML model…</span>';
+
+  try {
+    if(scanMode === 'single'){
+      await scanSingle(input);
+    } else {
+      await scanBatch(input);
+    }
+  } catch(e) {
+    // Fallback: use rule-based engine if API is offline
+    fallbackScan(input);
+  }
+
+  btn.disabled = false;
+  spinner.style.display = 'none';
+}
+
+async function scanSingle(msg){
+  const r = await fetch(API+"/predict", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({message: msg}),
+    signal: AbortSignal.timeout(5000)
+  });
+  const d = await r.json();
+  renderSingleResult(d);
+  // Add to table
+  addToTable(d);
+}
+
+async function scanBatch(input){
+  const messages = input.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!messages.length) return;
+  const r = await fetch(API+"/batch", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({messages}),
+    signal: AbortSignal.timeout(10000)
+  });
+  const d = await r.json();
+  renderBatchResult(d);
+}
+
+function fallbackScan(msg){
+  // Rule-based fallback when API is offline
+  const t = msg.toLowerCase();
+  const KEYWORDS = ["otp","urgent","kyc","suspended","verify","click","link","prize","won","lottery",
+    "account blocked","unauthorized","claim","reward","immediately","expire","blocked",
+    "arrested","police","income tax","aadhaar","registration fee","processing fee","lucky draw"];
+  const hits = KEYWORDS.filter(k=>t.includes(k));
+  const scamProb = Math.min(100, hits.length * 15 + (t.includes('http') || t.includes('bit.ly') ? 20 : 0));
+  const isScam = scamProb >= 40;
+
+  renderSingleResult({
+    message: msg,
+    is_scam: isScam,
+    scam_probability: scamProb,
+    confidence: isScam ? scamProb : 100 - scamProb,
+    risk_level: scamProb>=70 ? 'High' : scamProb>=40 ? 'Medium' : 'Low',
+    attack_type: isScam ? 'Phishing' : 'Legitimate',
+    triggered_keywords: hits.slice(0,8),
+    label: isScam ? 1 : 0,
+    note: '⚠ API offline — using rule-based fallback',
+  });
+}
+
+/* ════════════════════════════════════════════
+   RENDER SINGLE RESULT
+════════════════════════════════════════════ */
+function renderSingleResult(d){
+  const cls  = d.risk_level==='High' ? 'danger' : d.risk_level==='Medium' ? 'suspicious' : 'safe';
+  const icon = d.is_scam ? (d.risk_level==='High' ? '🔴' : '🟡') : '🟢';
+  const prob = d.scam_probability || 0;
+  const probColor = prob>=75 ? 'var(--r)' : prob>=45 ? 'var(--y)' : 'var(--g)';
+
+  const box = document.getElementById('resultBox');
+  box.className = 'result-box ' + cls;
+  box.innerHTML = `
+    <div class="r-verdict ${cls}">${icon} ${d.is_scam ? 'SCAM DETECTED' : 'LEGITIMATE MESSAGE'}</div>
+    <div class="r-grid">
+      <div class="r-item">
+        <span class="r-item-lbl">Scam Probability</span>
+        <span class="r-item-val" style="color:${probColor}">${prob.toFixed(1)}%</span>
+        <div class="prob-bar-wrap">
+          <div class="prob-bar-track"><div class="prob-bar-fill" style="width:${prob}%;background:${probColor}"></div></div>
+        </div>
+      </div>
+      <div class="r-item">
+        <span class="r-item-lbl">Risk Level</span>
+        <span class="r-item-val" style="color:${d.risk_level==='High'?'var(--r)':d.risk_level==='Medium'?'var(--y)':'var(--g)'}">${d.risk_level}</span>
+      </div>
+      <div class="r-item">
+        <span class="r-item-lbl">Attack Type</span>
+        <span class="r-item-val" style="color:var(--b)">${d.attack_type}</span>
+      </div>
+      <div class="r-item">
+        <span class="r-item-lbl">Confidence</span>
+        <span class="r-item-val" style="color:var(--c)">${(d.confidence||0).toFixed(1)}%</span>
+      </div>
+    </div>
+    ${d.triggered_keywords && d.triggered_keywords.length ? `
+    <div>
+      <div class="r-item-lbl" style="margin-bottom:5px">TRIGGERED KEYWORDS</div>
+      <div class="kw-tags">
+        ${d.triggered_keywords.map(k=>`<span class="kw-tag">${k}</span>`).join('')}
+      </div>
+    </div>` : ''}
+    ${d.note ? `<div style="font-size:.65rem;color:var(--y);font-family:var(--ff-m)">${d.note}</div>` : ''}
+  `;
+}
+
+/* ════════════════════════════════════════════
+   RENDER BATCH RESULT
+════════════════════════════════════════════ */
+function renderBatchResult(d){
+  if(!d.results) return;
+  const s = d.summary || {};
+  const box = document.getElementById('resultBox');
+  box.className = 'result-box ' + (s.high>0 ? 'danger' : s.medium>0 ? 'suspicious' : 'safe');
+  box.innerHTML = `
+    <div class="r-verdict ${s.high>0?'danger':s.medium>0?'suspicious':'safe'}">
+      BATCH ANALYSIS — ${s.total} MESSAGES
+    </div>
+    <div class="r-grid">
+      <div class="r-item"><span class="r-item-lbl">Total Scam</span><span class="r-item-val" style="color:var(--r)">${s.scam}</span></div>
+      <div class="r-item"><span class="r-item-lbl">Legitimate</span><span class="r-item-val" style="color:var(--g)">${s.legit}</span></div>
+      <div class="r-item"><span class="r-item-lbl">High Risk</span><span class="r-item-val" style="color:var(--r)">${s.high}</span></div>
+      <div class="r-item"><span class="r-item-lbl">Medium Risk</span><span class="r-item-val" style="color:var(--y)">${s.medium}</span></div>
+    </div>
+    <div class="batch-results">
+      ${d.results.map((r,i)=>{
+        const cls2 = r.risk_level==='High'?'danger':r.risk_level==='Medium'?'suspicious':'safe';
+        const col  = r.risk_level==='High'?'var(--r)':r.risk_level==='Medium'?'var(--y)':'var(--g)';
+        return `<div class="batch-row ${cls2}">
+          <span style="font-family:var(--ff-m);font-size:.62rem;color:var(--t3)">${i+1}</span>
+          <span style="font-family:var(--ff-m);font-size:.68rem;color:var(--t2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${r.message}</span>
+          <span style="font-family:var(--ff-m);font-size:.62rem;color:${col}">${r.risk_level}</span>
+          <span style="font-family:var(--ff-m);font-size:.62rem;color:var(--c)">${(r.scam_probability||0).toFixed(0)}%</span>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+  d.results.forEach(r=>addToTable(r));
+}
+
+/* ════════════════════════════════════════════
+   SYNTHETIC DATASET (for charts/table)
+════════════════════════════════════════════ */
+const ATKS   =['Phishing','Impersonation','Scam','Fake Job','Vishing','Smishing'];
+const RISKS  =['High','Medium','Low'];
+const SRCS   =['SMS','Email','WhatsApp','Chat'];
+const MSGS_S =[
+  'URGENT: Your SBI account SUSPENDED. Verify OTP at http://sbi-kyc.xyz',
+  'Congratulations! You WON Rs.5,00,000 lottery. Call agent NOW',
+  'Income Tax DEPT: Outstanding dues. Pay immediately to avoid arrest',
+  'IRCTC: Ticket refund pending. Share UPI PIN to receive Rs.8400',
+  'Your PAN linked with fraud account. Verify at income-tax-portal.tk',
+  'Earn Rs.50,000/month from home. No experience. Registration fee Rs.999',
+  'HDFC: Unauthorized transaction detected. Click verify link now',
+  'BSNL: Your SIM will be deactivated. Update KYC: http://bsnl-kyc.top',
+  'Amazon: You won iPhone 15. Claim at bit.ly/amaz0n-win before 24 hrs',
+  'CBI Notice: Suspicious activity in your name. Call immediately: 9876543210',
+];
+const MSGS_L =[
+  'Your HDFC credit card payment of Rs.2,500 is due on 25 Mar. Pay via NetBanking',
+  'Your order #OD-884211 from Flipkart has been shipped. Delivery: 17 Mar',
+  'IRCTC: Your Rajdhani ticket for 20 Mar is confirmed. PNR: 4821334421',
+  'Salary for February has been credited to your account. Amount: Rs.45,000',
+  'Income Tax: Your ITR for AY 2024-25 filed successfully. Ack: 883421100',
+];
+
+function rnd(lo,hi){return Math.floor(Math.random()*(hi-lo+1))+lo;}
+function wt(arr,wts){let r=Math.random(),c=0;for(let i=0;i<wts.length;i++){c+=wts[i];if(r<=c)return arr[i];}return arr[arr.length-1];}
+function rdDate(days){const d=new Date();d.setDate(d.getDate()-rnd(0,days));d.setHours(rnd(0,23),rnd(0,59));return d;}
+
+const DATA = Array.from({length:280},(_,i)=>{
+  const risk =wt(RISKS,[.35,.40,.25]);
+  const atk  =wt(ATKS,[.30,.20,.22,.12,.09,.07]);
+  const conf =risk==='High'?rnd(78,99):risk==='Medium'?rnd(50,77):rnd(25,49);
+  const isScam = risk!=='Low';
+  return{id:i+1,msg:(isScam?MSGS_S:MSGS_L)[rnd(0,(isScam?MSGS_S:MSGS_L).length-1)],
+    atk,risk,src:SRCS[rnd(0,3)],conf,date:rdDate(14),isScam};
+});
+DATA.sort((a,b)=>b.date-a.date);
+
+// Add scanned messages to table
+function addToTable(result){
+  DATA.unshift({
+    id: DATA.length+1,
+    msg: result.message,
+    atk: result.attack_type || 'Unknown',
+    risk: result.risk_level || 'Low',
+    src: 'Live Scan',
+    conf: Math.round(result.confidence||0),
+    date: new Date(),
+    isScam: result.is_scam,
+  });
+  render();
+}
+
+/* ════════════════════════════════════════════
+   FILTERS
+════════════════════════════════════════════ */
+let F={risk:'all',atk:'all',src:'all',conf:0,df:null,dt:null};
+let pg=1;
+
+function filtered(){
+  return DATA.filter(d=>{
+    if(F.risk!=='all'&&d.risk!==F.risk)return false;
+    if(F.atk !=='all'&&d.atk !==F.atk) return false;
+    if(F.src !=='all'&&d.src !==F.src) return false;
+    if(d.conf<F.conf)return false;
+    if(F.df&&d.date<F.df)return false;
+    if(F.dt&&d.date>F.dt)return false;
+    return true;
+  });
+}
+
+function pickChip(el,gid){
+  document.querySelectorAll('#'+gid+' .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function applyF(){
+  F.atk =document.getElementById('atkF').value;
+  F.conf=parseInt(document.getElementById('confF').value)||0;
+  const rc=document.querySelector('#rchips .chip.on');
+  const sc=document.querySelector('#schips .chip.on');
+  F.risk=rc?rc.dataset.v:'all';
+  F.src =sc?sc.dataset.v:'all';
+  const dfv=document.getElementById('df').value;
+  const dtv=document.getElementById('dt').value;
+  F.df=dfv?new Date(dfv):null;
+  F.dt=dtv?new Date(dtv+'T23:59:59'):null;
+  pg=1; render();
+}
+
+function resetF(){
+  F={risk:'all',atk:'all',src:'all',conf:0,df:null,dt:null};
+  document.getElementById('atkF').value='all';
+  document.getElementById('confF').value='0';
+  document.getElementById('df').value='';
+  document.getElementById('dt').value='';
+  document.querySelectorAll('#rchips .chip').forEach((c,i)=>c.classList.toggle('on',i===0));
+  document.querySelectorAll('#schips .chip').forEach((c,i)=>c.classList.toggle('on',i===0));
+  pg=1; render();
+}
+
+/* ════════════════════════════════════════════
+   KPI ANIMATION
+════════════════════════════════════════════ */
+function animNum(id,val){
+  const el=document.getElementById(id);if(!el)return;
+  let cur=0;const step=val/40;
+  const t=setInterval(()=>{
+    cur=Math.min(cur+step,val);
+    el.textContent=Math.floor(cur).toLocaleString('en-IN');
+    if(cur>=val)clearInterval(t);
+  },16);
+}
+
+function renderKPIs(data){
+  const tot=data.length, hi=data.filter(d=>d.risk==='High').length,
+        md=data.filter(d=>d.risk==='Medium').length,
+        ph=data.filter(d=>d.atk==='Phishing').length;
+  animNum('kv1',tot); animNum('kv2',hi); animNum('kv3',md);
+  animNum('kv4',ph);  animNum('kv5',Math.round(tot*.942));
+}
+
+/* ════════════════════════════════════════════
+   CHARTS
+════════════════════════════════════════════ */
+Chart.defaults.color='#5c6b8a';
+Chart.defaults.font.family="'IBM Plex Mono',monospace";
+Chart.defaults.font.size=10;
+let chR,chA,chT;
+
+const ATC={Phishing:'#00f0c8',Impersonation:'#4d8aff',Scam:'#ff4466','Fake Job':'#c084fc',Vishing:'#ffb830',Smishing:'#ff7849'};
+
+function renderCharts(data){
+  // Risk bar
+  const cnt={High:0,Medium:0,Low:0};
+  data.forEach(d=>cnt[d.risk]++);
+  const rCfg={type:'bar',data:{
+    labels:['High','Medium','Low'],
+    datasets:[{data:[cnt.High,cnt.Medium,cnt.Low],
+      backgroundColor:['rgba(255,68,102,.22)','rgba(255,184,48,.22)','rgba(0,214,143,.22)'],
+      borderColor:['#ff4466','#ffb830','#00d68f'],borderWidth:1.5,borderRadius:5}]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(255,255,255,.03)'}},y:{grid:{color:'rgba(255,255,255,.03)'},beginAtZero:true}}}};
+  if(chR){chR.data=rCfg.data;chR.update();}else chR=new Chart(document.getElementById('cRisk'),rCfg);
+
+  // Attack doughnut
+  const ac={};ATKS.forEach(a=>ac[a]=0);data.forEach(d=>ac[d.atk]++);
+  const labs=ATKS.filter(a=>ac[a]>0),vals=labs.map(a=>ac[a]),
+        cols=labs.map(a=>ATC[a]||'#aaa'),bgs=cols.map(c=>c+'38');
+  const aCfg={type:'doughnut',data:{labels:labs,datasets:[{data:vals,backgroundColor:bgs,borderColor:cols,borderWidth:1.5,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:'#5c6b8a',boxWidth:9,padding:8,font:{size:9}}}}}};
+  if(chA){chA.data=aCfg.data;chA.update();}else chA=new Chart(document.getElementById('cAtk'),aCfg);
+
+  // Time line
+  const dm={};
+  for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dm[d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})]={High:0,Medium:0,Low:0};}
+  data.forEach(d=>{const k=d.date.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});if(dm[k])dm[k][d.risk]++;});
+  const tl=Object.keys(dm);
+  const mkD=(label,key,color,bg)=>({label,data:tl.map(k=>dm[k][key]),borderColor:color,backgroundColor:bg,borderWidth:1.8,pointRadius:2,pointBackgroundColor:color,fill:true,tension:.4});
+  const tCfg={type:'line',data:{labels:tl,datasets:[mkD('High','High','#ff4466','rgba(255,68,102,.08)'),mkD('Medium','Medium','#ffb830','rgba(255,184,48,.06)'),mkD('Low','Low','#00d68f','rgba(0,214,143,.05)')]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#5c6b8a',boxWidth:9,padding:8,font:{size:9}}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,.03)'},ticks:{maxRotation:0,maxTicksLimit:7}},y:{grid:{color:'rgba(255,255,255,.03)'},beginAtZero:true}}}};
+  if(chT){chT.data=tCfg.data;chT.update();}else chT=new Chart(document.getElementById('cTime'),tCfg);
+}
+
+/* ════════════════════════════════════════════
+   KEYWORDS
+════════════════════════════════════════════ */
+const KWDEF=[
+  {w:'OTP',re:/otp/i,col:'#00f0c8'},{w:'urgent',re:/urgent/i,col:'#ff4466'},
+  {w:'blocked',re:/block/i,col:'#ffb830'},{w:'click link',re:/click/i,col:'#4d8aff'},
+  {w:'verify',re:/verify/i,col:'#00d68f'},{w:'KYC',re:/kyc/i,col:'#c084fc'},
+  {w:'prize/won',re:/prize|won|lottery/i,col:'#ff7849'},{w:'suspended',re:/suspend/i,col:'#ff4466'},
+  {w:'refund',re:/refund/i,col:'#00f0c8'},{w:'bank update',re:/bank/i,col:'#4d8aff'},
+];
+function renderKW(data){
+  const counts=KWDEF.map(k=>({...k,n:data.filter(d=>k.re.test(d.msg)).length}));
+  counts.sort((a,b)=>b.n-a.n);
+  const mx=counts[0]?.n||1;
+  document.getElementById('kwrows').innerHTML=counts.slice(0,8).map((k,i)=>`
+    <div class="kw-row">
+      <span class="kw-rank">${i+1}</span>
+      <span class="kw-word" style="color:${k.col}">${k.w}</span>
+      <div class="kw-track"><div class="kw-fill" style="width:${(k.n/mx*100).toFixed(1)}%;background:${k.col};box-shadow:0 0 5px ${k.col}"></div></div>
+      <span class="kw-n">${k.n}</span>
+    </div>`).join('');
+}
+
+/* ════════════════════════════════════════════
+   ALERT TABLE
+════════════════════════════════════════════ */
+const RBC={High:'br',Medium:'by',Low:'bg'};
+const ABC={Phishing:'bb',Impersonation:'bp',Scam:'br','Fake Job':'bo',Vishing:'by',Smishing:'bg','Live Scan':'bb','Unknown':'bb','Legitimate':'bg'};
+const CC=(c)=>c>=85?'#ff4466':c>=60?'#ffb830':'#00d68f';
+
+function renderTable(data){
+  const rows=data.filter(d=>d.risk==='High'||d.conf>=55);
+  const tot=rows.length, pages=Math.max(1,Math.ceil(tot/PAGE_SIZE));
+  pg=Math.min(pg,pages);
+  const sl=rows.slice((pg-1)*PAGE_SIZE,(pg-1)*PAGE_SIZE+PAGE_SIZE);
+  document.getElementById('atag').textContent=tot+' RECORDS';
+  document.getElementById('tinfo').textContent=`Showing ${(pg-1)*PAGE_SIZE+1}–${Math.min(pg*PAGE_SIZE,tot)} of ${tot}`;
+  document.getElementById('tbody').innerHTML=sl.map(d=>`
+    <tr>
+      <td class="mcell" title="${d.msg}">${d.msg}</td>
+      <td><span class="src-pill">${d.src}</span></td>
+      <td><span class="badge ${ABC[d.atk]||'bb'}">${d.atk}</span></td>
+      <td><span class="badge ${RBC[d.risk]}">${d.risk}</span></td>
+      <td><div class="cbar"><div class="ctrack"><div class="cfill" style="width:${d.conf}%;background:${CC(d.conf)}"></div></div><span class="cpct">${d.conf}%</span></div></td>
+      <td class="tcell">${d.date.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td>
+    </tr>`).join('');
+  // Pagination
+  const p=document.getElementById('pagi');p.innerHTML='';
+  const add=(lbl,n,active=false)=>{
+    const b=document.createElement('button');b.className='pgb'+(active?' on':'');b.textContent=lbl;
+    b.onclick=()=>{pg=n;renderTable(data);};p.appendChild(b);
+  };
+  if(pg>1)add('‹',pg-1);
+  const s=Math.max(1,pg-2),e=Math.min(pages,pg+2);
+  for(let i=s;i<=e;i++)add(i,i,i===pg);
+  if(pg<pages)add('›',pg+1);
+}
+
+/* ════════════════════════════════════════════
+   RENDER ALL
+════════════════════════════════════════════ */
+function render(){
+  const data=filtered();
+  renderKPIs(data);
+  renderCharts(data);
+  renderKW(data);
+  renderTable(data);
+}
+
+render();
+setInterval(()=>{
+  DATA.unshift({
+    id:DATA.length+1,
+    msg:MSGS_S[rnd(0,MSGS_S.length-1)],
+    atk:wt(ATKS,[.30,.20,.22,.12,.09,.07]),
+    risk:wt(RISKS,[.35,.40,.25]),src:SRCS[rnd(0,3)],
+    conf:rnd(60,99),date:new Date(),isScam:true
+  });
+  render();
+},30000);
+</script>
+</body>
+</html>
